@@ -76,6 +76,10 @@ offered as evidence for or against any conjecture about it.
 
 ## License
 
-[LICENSE-DECISION-PENDING — see repository owner. Recommended: code and
-scripts under the MIT License, paper and cached data under CC BY 4.0,
-matching the Zenodo record.]
+The code — all scripts in `satz1/`, the tools in `lib/`, and `run_all.sh` —
+is released under the MIT License; see [LICENSE](LICENSE).
+
+The paper (`satz1/*.tex`, `satz1/*.pdf`) and the cached data in `data/`
+are released under the Creative Commons Attribution 4.0 International
+License ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)),
+matching the Zenodo record.
