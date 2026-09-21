@@ -1,0 +1,9 @@
+Interlacing-Kontrolle: chi_J(z) == prod(z-lam_i) ? True
+  [OK ] (a) j=0: pi_j prod(lam_i-lam_j) - prod(mu_k-lam_j) = 0
+  [OK ] (a) j=1: pi_j prod(lam_i-lam_j) - prod(mu_k-lam_j) = 0
+  [OK ] (a) j=2: pi_j prod(lam_i-lam_j) - prod(mu_k-lam_j) = 0
+  [OK ] (a) j=3: pi_j prod(lam_i-lam_j) - prod(mu_k-lam_j) = 0
+  [OK ] (c) sum pi_j/(lam_j-z) == -chi_J1(z)/chi_J(z): 0
+  [OK ] (b) d eta_j/d mu_k = 1/(mu_k-lam_j): 12 Faelle
+
+== 17/17 exakt ==

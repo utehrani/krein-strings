@@ -1,0 +1,12 @@
+== H1: Signatur-Relation, N=4, m_0 frei ==
+  M^-1/2 K M^-1/2 - J      == 0 ? False  (Nebendiag. z.B. -4*sqrt(25534565)/10655 )
+  M^-1/2 K M^-1/2 - S J S  == 0 ? True
+  Diagonale stimmt in beiden: True
+
+== Prop. 2.5: W(z) = 1/(m0 s0) * sum w_j/(lam_j - z), z symbolisch ==
+  Differenz: 0
+  kanonisch (m0 = 1/s0): 0
+
+== Pkt. 5: Spektralmass von J bei e_0 ==
+  p_0 = 6*sqrt(74585)/2131 = s_0^{-1/2} ? True
+  e0^T(J-z)^-1 e0 - sum_j w_j p0^2/(lam_j-z): 0

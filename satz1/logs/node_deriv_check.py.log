@@ -1,0 +1,18 @@
+  [OK ] n=1 shift=0 j=0: 0
+  [OK ] n=1 shift=0 j=1: 0
+  [OK ] n=1 shift=0 j=2: 0
+  [OK ] n=1 shift=0 j=3: 0
+  [OK ] n=1 shift=1 j=0: 0
+  [OK ] n=1 shift=1 j=1: 0
+  [OK ] n=1 shift=1 j=2: 0
+  [OK ] n=1 shift=1 j=3: 0
+  [OK ] n=2 shift=0 j=0: 0
+  [OK ] n=2 shift=0 j=1: 0
+  [OK ] n=2 shift=0 j=2: 0
+  [OK ] n=2 shift=0 j=3: 0
+  [OK ] n=2 shift=1 j=0: 0
+  [OK ] n=2 shift=1 j=1: 0
+  [OK ] n=2 shift=1 j=2: 0
+  [OK ] n=2 shift=1 j=3: 0
+
+== 16/16 exakt null ==

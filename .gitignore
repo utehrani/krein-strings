@@ -1,0 +1,19 @@
+# local environments -- never commit
+venvs/
+venv/
+.venv/
+
+# output of run_all.sh (the committed reference logs are satz1/logs/)
+runlogs/
+
+# Python
+__pycache__/
+*.pyc
+
+# LaTeX build files next to the paper -- NOT satz1/logs/*.log
+satz1/*.aux
+satz1/*.log
+satz1/*.out
+satz1/*.synctex.gz
+satz1/*.fls
+satz1/*.fdb_latexmk

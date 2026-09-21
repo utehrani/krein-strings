@@ -1,0 +1,16 @@
+== canonical gauge ==
+  [OK ] grad log l_e j=0: difference = 0
+  [OK ] grad log l_e j=1: difference = 0
+  [OK ] grad log l_e j=2: difference = 0
+  [OK ] grad log l_e j=3: difference = 0
+  [OK ] Hess log l_e (0,0): difference = 0
+  [OK ] Hess log l_e (1,3): difference = 0
+== total-mass gauge ==
+  [OK ] grad log l_e j=0: difference = 0
+  [OK ] grad log l_e j=1: difference = 0
+  [OK ] grad log l_e j=2: difference = 0
+  [OK ] grad log l_e j=3: difference = 0
+  [OK ] Hess log l_e (0,0): difference = 0
+  [OK ] Hess log l_e (1,3): difference = 0
+
+== summary: 12 checks, 12 exact zeros, 0 FAILURES ==

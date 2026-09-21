@@ -1,0 +1,60 @@
+== satz1_check :: exact rational verification, N = 7 ==
+   Delta_n nonzero for n <= 6;  Delta_7 = 0
+  [OK ] A  Lemma 0: S-fraction reproduces the moment series to z^13: difference = 0  
+  [OK ] B1 contraction alpha_0 = c_1: difference = 0  
+  [OK ] B2 contraction alpha_1 = c_2 + c_3: difference = 0  
+  [OK ] B3 contraction beta_1  = c_1 c_2: difference = 0  
+  [OK ] B2 contraction alpha_2 = c_4 + c_5: difference = 0  
+  [OK ] B3 contraction beta_2  = c_3 c_4: difference = 0  
+  [OK ] B2 contraction alpha_3 = c_6 + c_7: difference = 0  
+  [OK ] B3 contraction beta_3  = c_5 c_6: difference = 0  
+  [OK ] B2 contraction alpha_4 = c_8 + c_9: difference = 0  
+  [OK ] B3 contraction beta_4  = c_7 c_8: difference = 0  
+  [OK ] B2 contraction alpha_5 = c_10 + c_11: difference = 0  
+  [OK ] B3 contraction beta_5  = c_9 c_10: difference = 0  
+  [OK ] B2 contraction alpha_6 = c_12 + c_13: difference = 0  
+  [OK ] B3 contraction beta_6  = c_11 c_12: difference = 0  
+  [OK ] C1 (M_1): m_1/m_0 = D_0 D'^2_{0}/(D_{0} D_1): difference = 0  
+  [OK ] C2 (L_1): l_1/l_0 = D_1^2 D'_0/(D_0^2 D'_{0} D'_1): difference = 0  
+  [OK ] C1 (M_2): m_2/m_0 = D_0 D'^2_{1}/(D_{1} D_2): difference = 0  
+  [OK ] C2 (L_2): l_2/l_0 = D_2^2 D'_0/(D_0^2 D'_{1} D'_2): difference = 0  
+  [OK ] C1 (M_3): m_3/m_0 = D_0 D'^2_{2}/(D_{2} D_3): difference = 0  
+  [OK ] C2 (L_3): l_3/l_0 = D_3^2 D'_0/(D_0^2 D'_{2} D'_3): difference = 0  
+  [OK ] C1 (M_4): m_4/m_0 = D_0 D'^2_{3}/(D_{3} D_4): difference = 0  
+  [OK ] C2 (L_4): l_4/l_0 = D_4^2 D'_0/(D_0^2 D'_{3} D'_4): difference = 0  
+  [OK ] C1 (M_5): m_5/m_0 = D_0 D'^2_{4}/(D_{4} D_5): difference = 0  
+  [OK ] C2 (L_5): l_5/l_0 = D_5^2 D'_0/(D_0^2 D'_{4} D'_5): difference = 0  
+  [OK ] C1 (M_6): m_6/m_0 = D_0 D'^2_{5}/(D_{5} D_6): difference = 0  
+  [OK ] C2 (L_6): l_6/l_0 = D_6^2 D'_0/(D_0^2 D'_{5} D'_6): difference = 0  
+  [OK ] C3 P(1): 1/(l_0 m_0) = c_1: difference = 0  
+  [OK ] C3 P(2): 1/(l_1 m_1) = c_3: difference = 0  
+  [OK ] C3 P(3): 1/(l_2 m_2) = c_5: difference = 0  
+  [OK ] C3 P(4): 1/(l_3 m_3) = c_7: difference = 0  
+  [OK ] C3 P(5): 1/(l_4 m_4) = c_9: difference = 0  
+  [OK ] C3 P(6): 1/(l_5 m_5) = c_11: difference = 0  
+  [OK ] C4 Z(1): 1/(l_0 m_1) = c_2: difference = 0  
+  [OK ] C4 Z(2): 1/(l_1 m_2) = c_4: difference = 0  
+  [OK ] C4 Z(3): 1/(l_2 m_3) = c_6: difference = 0  
+  [OK ] C4 Z(4): 1/(l_3 m_4) = c_8: difference = 0  
+  [OK ] C4 Z(5): 1/(l_4 m_5) = c_10: difference = 0  
+  [OK ] C4 Z(6): 1/(l_5 m_6) = c_12: difference = 0  
+  [OK ] D1 leverage n=0, j=0: difference = 0  
+  [OK ] D1 leverage n=0, j=3: difference = 0  
+  [OK ] D2 sum rule n=0: sum_j l0_{n,j} = 1: difference = 0  
+  [OK ] D1 leverage n=2, j=0: difference = 0  
+  [OK ] D1 leverage n=2, j=3: difference = 0  
+  [OK ] D2 sum rule n=2: sum_j l0_{n,j} = 3: difference = 0  
+  [OK ] D1 leverage n=4, j=0: difference = 0  
+  [OK ] D1 leverage n=4, j=3: difference = 0  
+  [OK ] D2 sum rule n=4: sum_j l0_{n,j} = 5: difference = 0  
+  [OK ] E1 Hessian n=0, (j,k)=(1,1): difference = 0  
+  [OK ] E1 Hessian n=0, (j,k)=(1,4): difference = 0  
+  [OK ] E1 Hessian n=0, (j,k)=(0,5): difference = 0  
+  [OK ] E1 Hessian n=2, (j,k)=(1,1): difference = 0  
+  [OK ] E1 Hessian n=2, (j,k)=(1,4): difference = 0  
+  [OK ] E1 Hessian n=2, (j,k)=(0,5): difference = 0  
+  [OK ] E1 Hessian n=3, (j,k)=(1,1): difference = 0  
+  [OK ] E1 Hessian n=3, (j,k)=(1,4): difference = 0  
+  [OK ] E1 Hessian n=3, (j,k)=(0,5): difference = 0  
+
+== summary: 56 checks, 56 exact zeros, 0 FAILURES ==

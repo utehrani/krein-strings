@@ -1,0 +1,1425 @@
+% ============================================================
+% An Exact Derivative Calculus for Discrete Krein Strings:
+% Hankel Quotients, Leverage Telescopes, and Weight Sensitivities
+% Author:   Ulrich Tehrani
+% Date:     September 2026
+% Version:  1.0
+% Zenodo:   https://doi.org/10.5281/zenodo.22847188
+% License:  CC BY 4.0
+
+\documentclass[11pt]{article}
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+
+\emergencystretch=1em
+
+\hypersetup{colorlinks=true,
+  linkcolor=blue!50!black,
+  urlcolor=blue!50!black,
+  citecolor=blue!50!black}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\onehalfspacing
+
+% --------------------------------------------------------
+% Theorem environments (numbered within section)
+% --------------------------------------------------------
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem*{remark}{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+% --------------------------------------------------------
+% Macros (decollision enforced at macro level)
+% --------------------------------------------------------
+\newcommand{\gradF}{\nabla F}
+\newcommand{\Lr}[1]{\mathcal{L}_{#1}}
+\newcommand{\Lmass}[1]{\mathcal{L}^{m}_{#1}}
+\newcommand{\Llen}[1]{\mathcal{L}^{\ell}_{#1}}
+\newcommand{\HF}{H_F}
+\newcommand{\Hank}[1]{\Delta_{#1}}
+\newcommand{\Hankp}[1]{{\Delta'}_{#1}}
+\newcommand{\levz}[2]{\ell^{\,0}_{#1,#2}}
+\newcommand{\levo}[2]{\ell^{\,1}_{#1,#2}}
+\newcommand{\Rplus}{\mathbb{R}^N_{>0}}
+
+\title{\vspace{-1.5em}\bfseries An Exact Derivative Calculus for Discrete
+Krein Strings: Hankel Quotients, Leverage Telescopes,
+and Weight Sensitivities}
+\author{Ulrich Tehrani}
+\date{Research Note \textperiodcentered\ September 2026
+      \textperiodcentered\ v1.0}
+
+% ============================================================
+\begin{document}
+\maketitle
+% ============================================================
+
+\begin{abstract}
+For a finite discrete Stieltjes measure with distinct positive nodes and
+positive weights, the associated Krein--Stieltjes string is determined by
+the moments through classical continued-fraction algebra, up to one scale
+freedom. This paper computes the derivative structure of that
+correspondence: closed first- and second-order formulas for the
+logarithmic string coordinates as functions of the individual spectral
+weights, in independent atomic weight variables, with the nodes held
+fixed.
+
+\textbf{What is proved.}
+The defining equations fix the string only up to the one-parameter
+rescaling $(l,m)\mapsto(l/c,cm)$; a choice of $c$ is called a gauge, and
+the gauge in which the string's principal spectral measure is exactly the
+given measure is identified (\S\,2). The string ratios are
+Hankel-determinant quotients, and the logarithmic string coordinates are
+log-linear combinations of Hankel determinants (\S\,3). Differentiating
+these term by term yields a gradient and a Hessian in closed form, each
+splitting into a gauge-invariant telescope of Christoffel--Darboux
+leverages and a gauge term that depends only on the normalization
+(\S\,4). In the canonical gauge the gauge term of the gradient is $-\pi$,
+the negative of the normalized weight vector, and that of the Hessian is
+$-(\operatorname{diag}\pi - \pi\pi^{\!\top})$; in the total-mass gauge the
+gauge term of the gradient is $\pi - \bar g$, where $\bar g$ is the
+softmax-weighted average of the telescope gradients.
+
+\textbf{What is numerical.}
+The closed formulas are certified against independent computations in
+exact rational arithmetic, and validated against difference quotients on
+a benchmark measure (\S\,5).
+
+\textbf{What remains open.}
+The first derivatives of the Hankel determinants in the nodes are given in
+closed form; whether they telescope as the weight derivatives do, and
+whether a comparable second-order formula follows, is open (\S\,7). The
+normalized weights are a classical explicit function of the two spectra;
+whether the resulting derivative in the second spectrum collapses
+structurally is open (\S\,7).
+
+\textbf{Structure.}
+The formal core in \S\S\,2--5 is independent of the wider programme and
+non-circular: it uses
+no input beyond a finite positive measure on $(0,\infty)$. \S\,6 declares
+one class of measures of independent interest as an input class only, and
+\S\,8 states what the numerical benchmark of \S\,5 consumes. No
+weight-derived quantity is used anywhere to infer the position of a node.
+\end{abstract}
+
+% --------------------------------------------------------
+\section*{Notation and Conventions}
+\label{sec:notation}
+
+\emph{Measure and string.}
+Throughout, $\nu = \sum_{j=1}^{N} w_j\,\delta_{\lambda_j}$ denotes a finite
+discrete measure with distinct nodes $0 < \lambda_1 < \cdots < \lambda_N$
+and weights $w_j > 0$; its support lies in $(0,\infty)$, so that $\nu$ is a
+Stieltjes measure, and $(l,m)$ denotes an associated Krein--Stieltjes
+string in a declared normalization (Definition~\ref{def:string}).
+
+\emph{Global parameters.}
+All statements are finite: $N$ atoms, string index range $r = 0,\dots,N-1$,
+Hankel index range $n = -1,\dots,N-1$. Exact statements are verified in
+rational arithmetic; the floating-point validation of \S\,5 uses
+\texttt{mpmath} at $120$ decimal digits for the cancellation-critical
+steps and double precision for assembly and summary statistics, as stated
+there.
+
+\emph{Main objects.}
+$s_k = \sum_j w_j \lambda_j^{\,k}$ are the moments;
+$\Hank{n} = \det (s_{i+j})_{i,j=0}^{n}$ and
+$\Hankp{n} = \det (s_{i+j+1})_{i,j=0}^{n}$ are the two Hankel families,
+with the boundary convention $\Hank{-1} = \Hankp{-1} = 1$;
+$(\alpha_r,\beta_r)$ are the Jacobi data of $\nu$ and $J$ the Jacobi
+matrix;
+$(l_r, m_r)$ are the string lengths and masses;
+$\eta_j = \log w_j$ are the logarithmic weight coordinates;
+$\Lmass{r}$ and $\Llen{r}$ are the mass and length telescopes of \S\,4;
+$\levz{n}{j}$ and $\levo{n}{j}$ are the leverages of the two families.
+
+\emph{Continued-fraction coefficients.}
+We write $c_k$ for the coefficients of the Stieltjes continued fraction of
+the moment generating function; this is our own notation, adopted for
+uniformity.\footnote{Wall \cite{Wall} parametrizes the underlying Stieltjes
+fraction of Ch.~VI, \S\,28 by a sequence $k_p$ and introduces $c_p$ only in
+the contracted representation; Eckhardt \cite{Eckhardt2022} works in
+string-native quantities instead. A reader consulting either source should
+not expect $c_k$ there in the present sense.}
+
+\emph{Analytical foundations.}
+The proofs use the classical Stieltjes continued-fraction expansion of a
+finite positive measure and its even contraction to a Jacobi fraction
+\cite{Stieltjes1894,Stieltjes1895,Wall}, the Cholesky factorization of a
+positive definite tridiagonal matrix, and Jacobi's formula for the
+derivative of a determinant. No Hankel determinant identity of
+Sylvester--Desnanot type is used anywhere.
+
+\emph{Numerical computations.}
+Cancellation-critical reconstruction, leverage tables and all function
+evaluations entering the difference quotients use \texttt{mpmath} at
+$120$ decimal digits. The closed-Hessian assembly and the reported summary
+statistics use double precision as specified in \S\,5. Exact
+certification uses rational arithmetic, with the standard that the
+reported difference is exactly zero. Verification code is
+available at \url{https://github.com/utehrani/krein-strings}.
+
+\emph{Not to be confused with.}
+$\Hankp{n}$ is the shifted Hankel determinant of the measure
+$\lambda \, d\nu$, not a derivative of $\Hank{n}$;
+$\pi$ denotes the normalized weight vector of \S\,4 and never the circle
+constant; $\sigma_r$ are softmax weights and not a spectral parameter;
+$\mathcal{L}$ carries a superscript $m$ or $\ell$ throughout, according to
+which string family is being telescoped.
+
+\vspace{1em}
+
+% ============================================================
+\section{Introduction}
+
+% --------------------------------------------------------
+\subsection{Background and Motivation}
+% --------------------------------------------------------
+
+A finite positive measure on the half-line determines, and is determined
+by, a vibrating string with finitely many point masses. The correspondence
+is classical. Stieltjes solved the moment problem for such measures through
+continued fractions \cite{Stieltjes1894,Stieltjes1895}; Kac and Krein made
+the string picture the canonical spectral model \cite{KacKrein}; Akhiezer
+gave the moment-theoretic account that is still standard \cite{Akhiezer}.
+On the algorithmic side, the reconstruction of finite Jacobi data from
+nodes and weights has been available in numerically stable form since de
+Boor and Golub \cite{deBoorGolub} and Gragg and Harrod \cite{GraggHarrod},
+and the continued-fraction route to Krein's inverse problem was set out by
+Tourigny \cite{Tourigny}. In the modern literature the same objects sit
+inside the theory of generalized indefinite strings and canonical systems
+\cite{EckhardtKostenko2018,EckhardtKostenko2024,Remling}, and Eckhardt
+\cite{Eckhardt2022} writes the coefficients of the relevant continued
+fractions explicitly as quotients of Hankel determinants.
+
+What is not classical is the \emph{derivative} of this correspondence in
+the weights. The inverse spectral map is known to be well behaved:
+P\"oschel and Trubowitz treat spectral data as coordinates on spaces of
+potentials \cite{PoeschelTrubowitz}, Hryniv establishes analyticity and
+uniform stability of the reconstruction \cite{Hryniv}, the
+Gel'fand--Levitan--Marchenko tradition reconstructs by integral equations
+\cite{Marchenko}, and McLaughlin surveys the analytic recovery methodology
+\cite{McLaughlin}. These results concern regularity of a map between
+infinite-dimensional data spaces. They do not produce entrywise formulas.
+Closer to the present setting, Uvarov describes exactly how orthogonal
+polynomials change under a modification of the measure \cite{Uvarov},
+Gautschi analyses the sensitivity of recurrence coefficients to
+perturbations of the moments \cite{Gautschi}, and Beals, Sattinger and
+Szmigielski exhibit explicit inverse formulas for discrete strings in the
+integrable-systems setting \cite{BSS2000}. Each of these is a genuine
+precursor of a different kind: a single-mass modification, a conditioning
+analysis in moment variables, and a special deformation.
+
+The present paper takes the finite, explicitly solvable case and computes
+the closed first- and second-order derivative tables in the atomic
+weights, the variables that are natural for a measurement problem, with
+the nodes held fixed.
+
+% --------------------------------------------------------
+\subsection{Main Results}
+% --------------------------------------------------------
+
+\S\,2 fixes the string convention as three defining equations and makes
+the remaining scale freedom explicit. The defining equations determine
+$(l,m)$ only up to $(l,m)\mapsto(l/c,cm)$; we call a choice of $c$ a
+\emph{gauge}. Two gauges are used throughout: the \emph{total-mass gauge}
+$\sum_r m_r = s_0$ and the \emph{canonical gauge} $m_0 = 1/s_0$. The
+second is distinguished:
+Proposition~\ref{prop:ident} shows that in the canonical gauge the Weyl
+function of the string reproduces $\nu$ exactly, so that $\nu$ is the
+string's principal spectral measure; in a general gauge the Weyl function
+is the same object multiplied by $1/(m_0 s_0)$. Ratios, products $l_a m_b$
+and the spectrum are gauge-independent (Lemma~\ref{lem:gauge}).
+
+\S\,3 assembles the known determinantal layer in the closed ratio form the
+calculus requires. That the individual continued-fraction and string
+coefficients are Hankel quotients is classical in substance and explicit in
+the recent literature \cite{Eckhardt2022}; what is stated here is the
+normalized form $m_r/m_0$ and $l_r/l_0$, together with an invariant
+induction that derives it directly from the three defining equations. Both
+lemmas are proved in full; the proof of Lemma~\ref{lem:L0} proceeds through
+the bidiagonal Cholesky factorization of the Jacobi matrix and uses no
+determinant identity.
+
+\S\,4 contains the main results. In logarithmic weight coordinates the
+string coordinates are log-linear in the Hankel determinants, and
+differentiating term by term produces a gradient built from
+Christoffel--Darboux leverages that telescopes across the string index
+(\S\,4, gradient theorem) and a Hessian that adds a leverage-square kernel
+block (\S\,4, Hessian theorem). Both split as
+\[
+\text{(gauge-invariant telescope)} \;+\; \text{(gauge term)},
+\]
+where the gauge term is the derivative of $\log m_0$ alone: $-\pi$, the
+negated normalized weight vector, in the canonical gauge, and
+$\pi - \bar g$ in the total-mass gauge, $\bar g$ being the softmax-weighted
+average of the telescope gradients. The length coordinates obey the
+corresponding formulas (Corollary~\ref{cor:len}). All statements are exact
+identities on the open positive weight orthant, for fixed nodes.
+
+\S\,5 gives the certification protocol, \S\,6 declares one input class of
+independent interest, and \S\,7 states two open problems.
+
+The contribution is deliberately narrowly stated. It is not a new
+correspondence between measures and strings, not a new Hankel
+reconstruction, and not the first sensitivity analysis of any of these
+objects. It is an exact first- \emph{and} second-order calculus in
+independent atomic spectral-weight coordinates for a classically explicit
+discrete inverse spectral map. In particular, no claim of a first
+derivative formula is made: Eckhardt already differentiates Hankel
+determinants along a distinguished one-parameter deformation of the measure
+\cite{Eckhardt2022}. Nor is any novelty claimed for leverage or softmax
+structure as such; the connection between Christoffel functions and
+statistical leverage is established \cite{BPSS}, and softmax derivatives
+arise generically from exponentially normalized weights. What is new is
+that these standard structures \emph{telescope exactly} in the string
+coordinates once the Hankel quotients are substituted.
+
+Three neighbouring lines of work should be distinguished explicitly.
+Makarov and Poltoratski \cite{MakarovPoltoratski}, and Poltoratski and
+Zhang \cite{PoltoratskiZhang}, develop inverse algorithms for canonical
+systems; those algorithms reconstruct a system from a spectral measure,
+whereas the present paper differentiates an already explicit
+reconstruction. Mikhaylov and Mikhaylov \cite{MikhaylovMikhaylov} recover
+finite Krein--Stieltjes strings from dynamic Dirichlet-to-Neumann data;
+the data there are a boundary response in time, not the spectral weights
+that are the variables here. Beckermann, Putinar, Saff and Stylianopoulos
+\cite{BPSS} study perturbations of Christoffel--Darboux kernels as a
+detection problem; the leverages of \S\,4 are the same objects used for a
+different purpose.
+
+% --------------------------------------------------------
+\subsection{Reader Contract}
+% --------------------------------------------------------
+
+This paper \emph{proves} the identification of the canonical gauge
+(\S\,2), the determinantal representation of the string ratios (\S\,3),
+and the closed gradient and Hessian formulas for the logarithmic string
+coordinates (\S\,4). These are unconditional statements about finite
+discrete Stieltjes measures with distinct nodes.
+
+This paper \emph{establishes numerically} that the closed formulas agree
+with independent computations, in exact rational arithmetic where the
+comparison is algebraic and against difference quotients where it is
+analytic (\S\,5). The numerics confirm the theorems; they do not carry
+them.
+
+This paper \emph{leaves open} the telescoping and second-order node
+calculus, and whether the explicit first derivative with respect to the
+second spectrum admits a comparably closed Christoffel--Darboux or leverage
+form (\S\,7).
+
+% ============================================================
+\section{Setting: discrete Stieltjes measures, the string, and the gauge}
+\label{sec:setting}
+
+\begin{definition}[Measure class]
+\label{def:class}
+Fix $N \ge 2$. Let $\mathcal{S}_N$ denote the set of measures
+$\nu = \sum_{j=1}^{N} w_j \delta_{\lambda_j}$ with
+$0 < \lambda_1 < \cdots < \lambda_N$ and $w = (w_1,\dots,w_N)$ in the open
+positive orthant $\Rplus$. Throughout, the nodes are held fixed and $w$ is
+the variable.
+\end{definition}
+
+The moments are $s_k = \sum_j w_j \lambda_j^{\,k}$, and the two Hankel
+families are
+\begin{equation}
+\label{eq:hankel}
+\Hank{n} = \det \big(s_{i+j}\big)_{i,j=0}^{n},
+\qquad
+\Hankp{n} = \det \big(s_{i+j+1}\big)_{i,j=0}^{n},
+\qquad
+\Hank{-1} = \Hankp{-1} = 1 .
+\end{equation}
+
+Let $(\alpha_r)_{r=0}^{N-1}$ and $(\beta_r)_{r=1}^{N-1}$ be the Jacobi data
+of $\nu$, with the convention $\beta_0 = s_0$, and let $J$ be the
+corresponding symmetric tridiagonal matrix, $J_{rr} = \alpha_r$,
+$J_{r-1,r} = J_{r,r-1} = \sqrt{\beta_r}$. These are obtained from the nodes
+and weights by the standard stable reconstruction
+\cite{deBoorGolub,GraggHarrod}; equivalently $J$ is the matrix of
+multiplication by $\lambda$ in the orthonormal polynomial basis of
+$L^2(\nu)$.
+
+\begin{definition}[String convention and gauge]
+\label{def:string}
+String data $(l_r)_{r=0}^{N-1}$, $(m_r)_{r=0}^{N-1}$ for $\nu$ are positive
+numbers satisfying
+\begin{align}
+\alpha_0 &= \frac{1}{l_0 m_0}, \label{eq:D1}\\[2pt]
+\beta_r &= \frac{1}{l_{r-1}^{2}\, m_{r-1} m_r},
+&& r = 1,\dots,N-1, \label{eq:D2}\\[2pt]
+\alpha_r\, m_r &= \frac{1}{l_{r-1}} + \frac{1}{l_r},
+&& r = 1,\dots,N-1. \label{eq:D3}
+\end{align}
+Equations \eqref{eq:D1}--\eqref{eq:D3} determine $(l,m)$ exactly up to the
+one-parameter family $(l,m) \mapsto (l/c,\, cm)$, $c>0$. A choice of $c$ is
+called a \emph{gauge}. Two are used here:
+\begin{equation}
+\label{eq:gauges}
+\text{(total-mass gauge)}\quad \sum_{r=0}^{N-1} m_r = s_0,
+\qquad\qquad
+\text{(canonical gauge)}\quad m_0 = \frac{1}{s_0} .
+\end{equation}
+\end{definition}
+
+\begin{lemma}[Positivity]
+\label{lem:pos}
+For $\nu \in \mathcal{S}_N$ and $-1 \le n \le N-1$ one has $\Hank{n} > 0$
+and $\Hankp{n} > 0$, and $\Hank{N} = 0$.
+\end{lemma}
+
+\begin{proof}
+For a polynomial $p$ of degree at most $n$ with coefficient vector $a$,
+$a^{\!\top}(s_{i+j})_{i,j=0}^n a = \int p^2 \, d\nu \ge 0$, with equality
+only if $p$ vanishes at all $N$ nodes. For $n \le N-1$ a nonzero
+polynomial of degree at most $n$ cannot vanish at $N$ distinct points, so
+the form is positive definite and $\Hank{n} > 0$. The same argument for
+the measure $\lambda \, d\nu$, which is again positive with the same $N$
+distinct nodes since $\lambda_j > 0$, gives $\Hankp{n} > 0$. For $n = N$
+the polynomial $\prod_{j}(\lambda - \lambda_j)$ has degree $N$ and
+vanishes $\nu$-almost everywhere, so the form is singular.
+\end{proof}
+
+Equations \eqref{eq:D1}--\eqref{eq:D3} say precisely that
+\begin{equation}
+\label{eq:KJS}
+M^{-1/2}\, K\, M^{-1/2} \;=\; S\,J\,S,
+\qquad
+S = \operatorname{diag}\big((-1)^{r}\big)_{r=0}^{N-1},
+\end{equation}
+where $M = \operatorname{diag}(m)$ and $K$ is the stiffness matrix of the
+string,
+\begin{equation}
+\label{eq:K}
+K_{00} = \frac{1}{l_0},
+\qquad
+K_{rr} = \frac{1}{l_{r-1}} + \frac{1}{l_r},
+\qquad
+K_{r-1,r} = K_{r,r-1} = -\frac{1}{l_{r-1}} .
+\end{equation}
+Indeed, the diagonal of $M^{-1/2}KM^{-1/2}$ is $K_{rr}/m_r = \alpha_r$ by
+\eqref{eq:D1} and \eqref{eq:D3}, and its off-diagonal is
+$K_{r-1,r}/\sqrt{m_{r-1}m_r} = -\sqrt{\beta_r}$ by \eqref{eq:D2}. The
+negative off-diagonal entries are the standard stiffness-matrix sign
+convention; the alternating signature $S$ converts them into the positive
+subdiagonal of the standard Jacobi convention and is nothing but the sign
+freedom of the eigenvector components. Thus $(l,m)$ is a chain of $N$ masses joined by
+springs of stiffness $1/l_r$, free at the left end and clamped beyond
+$l_{N-1}$ at the right.
+The system is uniform in $r$: the last length $l_{N-1}$ is determined by
+\eqref{eq:D3} at $r = N-1$ and needs no separate boundary equation.
+
+\begin{lemma}[Gauge invariance]
+\label{lem:gauge}
+Under $(l,m)\mapsto(l/c,cm)$ the Jacobi data, the matrix $J$, the spectrum
+$\{\lambda_j\}$, all ratios $m_r/m_{r'}$ and $l_r/l_{r'}$, and all products
+$l_a m_b$ are unchanged, while
+$\log m_r \mapsto \log m_r + \log c$ and
+$\log l_r \mapsto \log l_r - \log c$ for every $r$. In particular the
+telescopes $\log(m_r/m_0)$ and $\log(l_r/l_0)$ of \S\,4 are
+gauge-invariant, and the gauge enters the absolute coordinates only
+through the single additive constant $\log c$.
+\end{lemma}
+
+\begin{proof}
+Equations \eqref{eq:D1} and \eqref{eq:D2} are invariant under the
+substitution: they involve $(l_0m_0)^{-1}$ and $l_{r-1}^{2}m_{r-1}m_r$, in
+which $c^{-1}c = 1$ resp.\ $c^{-2}c^{2} = 1$. Equation \eqref{eq:D3} is
+equivariant rather than invariant: both of its sides are multiplied by $c$,
+since $\alpha_r m_r \mapsto c\,\alpha_r m_r$ and $1/l_r \mapsto c/l_r$;
+dividing by $m_r$ gives the invariant form
+$\alpha_r = (1/l_{r-1} + 1/l_r)/m_r$. Hence the system is preserved, and so
+are the Jacobi data. The stated transformation of the logarithms is
+immediate, and ratios and products $l_am_b$ are the invariant combinations.
+\end{proof}
+
+\begin{proposition}[Identification of the canonical gauge]
+\label{prop:ident}
+Let $\nu \in \mathcal{S}_N$, let $(l,m)$ satisfy
+\eqref{eq:D1}--\eqref{eq:D3}, let $K$ be as in \eqref{eq:K} and
+$M = \operatorname{diag}(m)$, and let
+\[
+W(z) \;=\; e_0^{\!\top}\,(K - zM)^{-1}\,e_0
+\]
+be the Weyl function of the string at its free end. Then
+\begin{equation}
+\label{eq:weyl}
+W(z) \;=\; \frac{1}{m_0 s_0}\,\sum_{j=1}^{N} \frac{w_j}{\lambda_j - z}
+      \;=\; \frac{1}{m_0 s_0}\int \frac{d\nu(\lambda)}{\lambda - z} .
+\end{equation}
+In the canonical gauge $m_0 = 1/s_0$ the prefactor is $1$, so that
+$W(z) = \int (\lambda-z)^{-1} d\nu(\lambda)$ and $\nu$ is exactly the
+principal spectral measure of the string. No other gauge has this property.
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:KJS}, $K = M^{1/2}\,S J S\,M^{1/2}$. Since $S^2 = I$ and $S$
+commutes with scalars, $K - zM = M^{1/2}S(J - z)SM^{1/2}$ and
+$(K-zM)^{-1} = M^{-1/2}S(J-z)^{-1}SM^{-1/2}$. Both $M$ and $S$ are diagonal
+with $M^{-1/2}e_0 = m_0^{-1/2}e_0$ and $Se_0 = e_0$, so the signature drops
+out at the free end and $W(z) = m_0^{-1}\,e_0^{\!\top}(J-z)^{-1}e_0$: the
+Weyl function is insensitive to the sign convention of the off-diagonal.
+The vector $e_0$ corresponds to the orthonormal constant polynomial
+$p_0 = s_0^{-1/2}$, and the spectral measure of $J$ at $e_0$ is
+$\sum_j w_j\,p_0(\lambda_j)^2\,\delta_{\lambda_j} = \nu/s_0$; hence
+$e_0^{\!\top}(J-z)^{-1}e_0 = \int(\lambda-z)^{-1}\,d(\nu/s_0)
+= s_0^{-1}\sum_j w_j(\lambda_j - z)^{-1}$. This is \eqref{eq:weyl}. The prefactor equals $1$ if and only if
+$m_0 = 1/s_0$, and by Lemma~\ref{lem:gauge} $m_0$ determines the gauge.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:ident} is the reason the definite article is avoided
+in the abstract and in the notation section: without a declared gauge there
+is no such thing as \emph{the} string of $\nu$, only a one-parameter family
+of them, all with the same spectrum and the same ratios.
+\end{remark}
+
+% ============================================================
+\section{Hankel representation}
+\label{sec:hankel}
+
+This section assembles a known layer. That the coefficients of the
+Stieltjes continued fraction, and with them the individual string
+coefficients, are quotients of Hankel determinants goes back to Stieltjes
+\cite{Stieltjes1894,Stieltjes1895} and is standard in Wall \cite{Wall} and
+Akhiezer \cite{Akhiezer}; in the form closest to the present notation it is
+written out by Eckhardt \cite{Eckhardt2022}. What is assembled here is the
+closed \emph{ratio} form suited to the calculus of \S\,4, and an invariant
+induction that obtains it directly from \eqref{eq:D1}--\eqref{eq:D3}.
+
+\begin{lemma}[Continued-fraction coefficients]
+\label{lem:L0}
+Let $\nu \in \mathcal{S}_N$ and let $c_1, \dots, c_{2N-1}$ be the
+coefficients of the Stieltjes continued fraction of the moment generating
+function, normalized so that
+\[
+\sum_{k \ge 0} s_k z^k
+= \cfrac{s_0}{1 - \cfrac{c_1 z}{1 - \cfrac{c_2 z}{1 - \ddots}}} .
+\]
+Then, for all indices for which the entries are defined,
+\begin{equation}
+\label{eq:L0}
+c_{2n+1} = \frac{\Hank{n-1}\,\Hankp{n}}{\Hank{n}\,\Hankp{n-1}},
+\qquad
+c_{2n} = \frac{\Hank{n}\,\Hankp{n-2}}{\Hank{n-1}\,\Hankp{n-1}} .
+\end{equation}
+Both expressions are homogeneous of degree $0$ in $w$.
+\end{lemma}
+
+\begin{proof}
+\emph{Declared input.} That the moment series of a measure in
+$\mathcal{S}_N$ has a terminating Stieltjes continued fraction with
+positive coefficients $c_k$, and that this fraction contracts to the Jacobi
+fraction of the same measure, are classical facts
+\cite{Stieltjes1894,Stieltjes1895,Wall} which are used here as cited
+inputs and not reproved. What is proved is the identification of the
+$c_k$ with the Hankel quotients \eqref{eq:L0}, given that correspondence.
+
+The even contraction of the Stieltjes fraction to a Jacobi fraction
+\cite[Ch.~VI, \S\,28, eqs.~(28.3)--(28.4)]{Wall} reads
+\begin{equation}
+\label{eq:contraction}
+\alpha_0 = c_1, \qquad \alpha_r = c_{2r} + c_{2r+1}, \qquad
+\beta_r = c_{2r-1}c_{2r} \quad (r\ge1),
+\end{equation}
+which says exactly that $J = BB^{\!\top}$ for the lower bidiagonal matrix
+$B$ with $B_{rr} = \sqrt{c_{2r+1}}$ and $B_{r,r-1} = \sqrt{c_{2r}}$:
+the diagonal of $BB^{\!\top}$ is $c_{2r+1}+c_{2r}$ and its subdiagonal is
+$\sqrt{c_{2r}c_{2r-1}}$. By Lemma~\ref{lem:pos} the measure lives on
+$(0,\infty)$, so $J$ is positive definite, and such a factorization with
+positive diagonal exists and is unique. The coefficients $c_k$ are
+therefore the squared entries of the Cholesky factor of $J$, and it
+suffices to compute the leading principal minors of $J$.
+
+Write $J_n$ for the leading $(n+1)\times(n+1)$ block. Since $J$ is the
+matrix of multiplication by $\lambda$ in the orthonormal polynomial basis
+$p_0,\dots,p_{N-1}$, the block $J_n$ is the Gram matrix of the measure
+$\lambda\,d\nu$ in the basis $p_0,\dots,p_n$. Changing from the monomial
+basis to $p_0,\dots,p_n$ has Jacobian determinant $\Hank{n}^{-1/2}$ on
+each side, so
+\begin{equation}
+\label{eq:detJ}
+\det J_n = \frac{\Hankp{n}}{\Hank{n}} .
+\end{equation}
+On the other hand $\det J_n = \prod_{r=0}^{n} B_{rr}^2
+= \prod_{r=0}^{n} c_{2r+1}$. Taking the quotient of \eqref{eq:detJ} at
+consecutive $n$ telescopes the product and gives the odd formula in
+\eqref{eq:L0}.
+
+For the even coefficients, the squared norm of the monic orthogonal
+polynomial of degree $n$ is $\Hank{n}/\Hank{n-1}$, so
+$\beta_n = \Hank{n-2}\Hank{n}/\Hank{n-1}^{2}$. Dividing by the odd formula
+at index $n-1$,
+\[
+c_{2n} = \frac{\beta_n}{c_{2n-1}}
+       = \frac{\Hank{n-2}\Hank{n}}{\Hank{n-1}^{2}}
+         \cdot\frac{\Hank{n-1}\Hankp{n-2}}{\Hank{n-2}\Hankp{n-1}}
+       = \frac{\Hank{n}\Hankp{n-2}}{\Hank{n-1}\Hankp{n-1}} ,
+\]
+which is the even formula. Homogeneity of degree $0$ is immediate, since
+$\Hank{n}$ and $\Hankp{n}$ are homogeneous of degree $n+1$ in $w$ and the
+degrees cancel in each quotient.
+\end{proof}
+
+\begin{remark}
+The proof uses no determinant identity of Sylvester--Desnanot type. Beyond
+the declared classical input, the only two determinantal ingredients are
+the change-of-basis computation
+\eqref{eq:detJ} and the classical norm formula
+$\lVert P_n\rVert^2 = \Hank{n}/\Hank{n-1}$.
+\end{remark}
+
+\begin{lemma}[String ratios as Hankel quotients]
+\label{lem:L1}
+Let $\nu \in \mathcal{S}_N$ and let $(l,m)$ satisfy
+\eqref{eq:D1}--\eqref{eq:D3} in any gauge. Then for $r = 1,\dots,N-1$,
+\begin{equation}
+\label{eq:Mr}
+\frac{m_r}{m_0} = \frac{\Hank{0}\,\Hankp{r-1}^{2}}{\Hank{r-1}\,\Hank{r}},
+\qquad
+\frac{l_r}{l_0} = \frac{\Hank{r}^{2}\,\Hankp{0}}
+                        {\Hank{0}^{2}\,\Hankp{r-1}\,\Hankp{r}} ,
+\end{equation}
+and $\;l_0 m_0 = \Hank{0}/\Hankp{0}$. All three statements are
+gauge-invariant.
+\end{lemma}
+
+\begin{proof}
+Two inductions.
+
+\emph{Invariant induction.} Let $P(r)$ be the statement
+$1/(l_{r-1} m_{r-1}) = c_{2r-1}$. Then $P(1)$ is \eqref{eq:D1} together
+with $\alpha_0 = c_1$. Assume $P(r)$. Equation \eqref{eq:D2} and
+$\beta_r = c_{2r-1}c_{2r}$ give
+\[
+c_{2r-1} c_{2r}
+= \frac{1}{l_{r-1} m_{r-1}} \cdot \frac{1}{l_{r-1} m_r}
+= c_{2r-1}\cdot \frac{1}{l_{r-1} m_r},
+\qquad\text{hence}\qquad
+\frac{1}{l_{r-1} m_r} = c_{2r} .
+\]
+Equation \eqref{eq:D3} and $\alpha_r = c_{2r} + c_{2r+1}$ then give
+\[
+\frac{1}{l_r m_r} = \alpha_r - \frac{1}{l_{r-1}m_r} = c_{2r+1},
+\]
+which is $P(r+1)$. Dividing the two invariants of the same step,
+\begin{equation}
+\label{eq:R}
+\frac{m_r}{m_{r-1}} = \frac{c_{2r-1}}{c_{2r}},
+\qquad
+\frac{l_r}{l_{r-1}} = \frac{c_{2r}}{c_{2r+1}} .
+\end{equation}
+
+\emph{Telescoping induction.} Substituting \eqref{eq:L0} into
+\eqref{eq:R},
+\[
+\frac{c_{2r-1}}{c_{2r}}
+= \frac{\Hank{r-2}\,\Hankp{r-1}^{2}}{\Hank{r}\,\Hankp{r-2}^{2}},
+\qquad
+\frac{c_{2r}}{c_{2r+1}}
+= \frac{\Hank{r}^{2}\,\Hankp{r-2}}{\Hank{r-1}^{2}\,\Hankp{r}} .
+\]
+Assume the first identity of \eqref{eq:Mr} at $r-1$. Multiplying it by the
+first display cancels $\Hank{r-2}$ against $\Hank{r-2}$ and
+$\Hankp{r-2}^{2}$ against $\Hankp{r-2}^{2}$ and leaves
+$\Hank{0}\Hankp{r-1}^{2}/(\Hank{r-1}\Hank{r})$, which is the claim at $r$.
+The length identity is the same computation. The base case $r=1$ is an
+instance of the general step, because the boundary convention
+$\Hank{-1} = \Hankp{-1} = 1$ makes the displayed quotients valid there.
+The last claim is $P(1)$ rewritten, and all three are ratios or products
+$l_am_b$, hence gauge-invariant by Lemma~\ref{lem:gauge}.
+\end{proof}
+
+\begin{remark}[Relation to the string-native formulation]
+Under the index correspondence $\Hank{k-1} \leftrightarrow \Delta_{0,k}$,
+$\Hankp{k-1} \leftrightarrow \Delta_{1,k}$, the $r$-dependent factors in
+\eqref{eq:Mr} coincide with the coefficient formulas of
+\cite[eqs.~(1.22)--(1.23)]{Eckhardt2022} at index $k = r+1$, with the roles
+of the two families interchanged relative to that paper's naming: what is
+there a length is here a mass and conversely. The interchange is a
+consequence of the endpoint convention in \eqref{eq:K} and should be read
+as a dictionary, not as a discrepancy. Equation numbers refer to the
+published version; the preprint numbers the same displays differently.
+\end{remark}
+
+% ============================================================
+\section{The derivative calculus}
+\label{sec:calculus}
+
+Throughout this section the nodes are fixed and the weights vary in
+$\Rplus$. We use the logarithmic coordinates $\eta_j = \log w_j$, so that
+$\partial_{\eta_j} = w_j \partial_{w_j}$.
+
+\subsection{Leverages}
+
+Write $v_j^{(n)} = (1, \lambda_j, \dots, \lambda_j^{\,n})^{\!\top}$ and
+$H_n = \sum_j w_j\, v^{(n)}_j v^{(n)\top}_j$, so that $\Hank{n} = \det H_n$,
+and let
+$K^{(0)}_n(\lambda_j,\lambda_k) = v^{(n)\top}_j H_n^{-1} v^{(n)}_k$
+be the reproducing kernel of the polynomials of degree at most $n$ in
+$L^2(\nu)$. Let $K^{(1)}_n$ denote the same object for the measure
+$\lambda \, d\nu$, whose Gram determinant is $\Hankp{n}$. Define the
+leverages
+\begin{equation}
+\label{eq:lev}
+\levz{n}{j} = w_j\, K^{(0)}_n(\lambda_j,\lambda_j),
+\qquad
+\levo{n}{j} = w_j \lambda_j\, K^{(1)}_n(\lambda_j,\lambda_j) .
+\end{equation}
+At $n=0$ these are the normalized weight vectors of the two measures,
+\begin{equation}
+\label{eq:pi}
+\pi_j \;:=\; \levz{0}{j} \;=\; \frac{w_j}{s_0},
+\qquad
+\levo{0}{j} \;=\; \frac{w_j\lambda_j}{s_1} .
+\end{equation}
+
+\begin{lemma}[Leverage identities]
+\label{lem:lev}
+For $0 \le n \le N-1$ and all $j,k$,
+\begin{equation}
+\label{eq:lev1}
+\partial_{\eta_j} \log \Hank{n} = \levz{n}{j},
+\qquad
+\sum_{j=1}^{N} \levz{n}{j} = n+1,
+\end{equation}
+\begin{equation}
+\label{eq:lev2}
+\partial_{\eta_k}\partial_{\eta_j} \log \Hank{n}
+= \delta_{jk}\,\levz{n}{j}
+  - w_j w_k \big(K^{(0)}_n(\lambda_j,\lambda_k)\big)^{2},
+\end{equation}
+and the same identities hold for $\Hankp{n}$ with $\levo{n}{j}$,
+$K^{(1)}_n$ and $w_j \lambda_j$ in place of $\levz{n}{j}$, $K^{(0)}_n$,
+$w_j$.
+\end{lemma}
+
+\begin{proof}
+$H_n$ is invertible by Lemma~\ref{lem:pos}, and
+$\partial_{\eta_j} H_n = w_j v_j v_j^{\!\top}$ because $\eta_j$ enters
+$H_n$ only through the single summand $w_j v_jv_j^{\!\top}$. Jacobi's
+formula gives
+\[
+\partial_{\eta_j}\log\det H_n
+ = \operatorname{tr}\!\big(H_n^{-1} w_j v_j v_j^{\!\top}\big)
+ = w_j\, v_j^{\!\top} H_n^{-1} v_j,
+\]
+which is the first identity in \eqref{eq:lev1}; summing over $j$ gives
+$\operatorname{tr}(H_n^{-1}H_n) = n+1$. Differentiating once more and using
+$\partial_{\eta_k} H_n^{-1} = -H_n^{-1}(w_k v_k v_k^{\!\top})H_n^{-1}$,
+\[
+\partial_{\eta_k}\big(w_j v_j^{\!\top}H_n^{-1}v_j\big)
+ = \delta_{jk}\,w_j v_j^{\!\top}H_n^{-1}v_j
+   - w_jw_k\big(v_j^{\!\top}H_n^{-1}v_k\big)^{2},
+\]
+which is \eqref{eq:lev2}. The shifted family is the same computation for
+$\lambda \, d\nu$, whose atoms carry the weights $w_j\lambda_j$ and whose
+logarithmic weight coordinates are again $\eta_j$ up to the additive
+constants $\log\lambda_j$, which do not affect derivatives.
+\end{proof}
+
+\subsection{Telescopes and the gauge term}
+
+By Lemma~\ref{lem:L1} the logarithmic ratios are log-linear in the Hankel
+determinants. Define, for $r = 1,\dots,N-1$,
+\begin{align}
+\Lmass{r} &= \log \frac{m_r}{m_0}
+ = \log\Hank{0} - \log\Hank{r-1} - \log\Hank{r} + 2\log\Hankp{r-1},
+ \label{eq:Lm}\\
+\Llen{r} &= \log \frac{l_r}{l_0}
+ = -2\log\Hank{0} + 2\log\Hank{r} + \log\Hankp{0}
+   - \log\Hankp{r-1} - \log\Hankp{r},
+ \label{eq:Ll}
+\end{align}
+and $\Lmass{0} = \Llen{0} = 0$. These are gauge-invariant by
+Lemma~\ref{lem:gauge}. By Lemma~\ref{lem:lev} their gradients are four-
+resp.\ five-term leverage combinations; writing
+$g_r = \nabla_\eta \Lmass{r}$ and $h_r = \nabla_\eta \Llen{r}$,
+\begin{align}
+(g_r)_j &= \levz{0}{j} - \levz{r-1}{j} - \levz{r}{j} + 2\,\levo{r-1}{j},
+ \label{eq:gradLm}\\
+(h_r)_j &= -2\levz{0}{j} + 2\levz{r}{j} + \levo{0}{j}
+           - \levo{r-1}{j} - \levo{r}{j},
+ \label{eq:gradLl}
+\end{align}
+and their Hessians $H[\Lmass{r}]$, $H[\Llen{r}]$ are the corresponding
+combinations of the kernel blocks of \eqref{eq:lev2}.
+
+Every absolute coordinate is a telescope plus one anchor:
+\begin{equation}
+\label{eq:anchor}
+\log m_e = \Lmass{e} + \log m_0,
+\qquad
+\log l_e = \Llen{e} + \log\Hank{0} - \log\Hankp{0} - \log m_0,
+\end{equation}
+the second from $l_0m_0 = \Hank{0}/\Hankp{0}$. By Lemma~\ref{lem:gauge}
+the entire gauge dependence sits in $\log m_0$, and therefore the entire
+gauge dependence of the calculus sits in the single vector
+$\nabla_\eta \log m_0$ and the single matrix $H[\log m_0]$, which we call
+the \emph{gauge term}.
+
+\textbf{The gauge term.} In the canonical gauge
+$m_0 = 1/s_0 = (\sum_j w_j)^{-1}$, so $\log m_0 = -\log\Hank{0}$ and
+\eqref{eq:lev1}--\eqref{eq:lev2} at $n = 0$ give
+\begin{equation}
+\label{eq:gtcanon}
+\nabla_\eta \log m_0 = -\pi,
+\qquad
+H[\log m_0] = -\big(\operatorname{diag}\pi - \pi\pi^{\!\top}\big).
+\end{equation}
+In the total-mass gauge, $\sum_r m_r = m_0\sum_r e^{\Lmass{r}} = s_0$
+gives $\log m_0 = \log\Hank{0} - \log\sum_r e^{\Lmass{r}}$. Writing
+\begin{equation}
+\label{eq:softmax}
+\sigma_r = \frac{m_r}{\sum_s m_s}
+         = \frac{e^{\Lmass{r}}}{\sum_s e^{\Lmass{s}}},
+\qquad
+\bar g = \sum_{r} \sigma_r\, g_r ,
+\end{equation}
+the second term is a log-sum-exp of the family $\{\Lmass{r}\}$, whose
+gradient is the $\sigma$-weighted average $\bar g$ and whose Hessian is the
+softmax covariance
+$\sum_r \sigma_r(H[\Lmass{r}] + g_rg_r^{\!\top}) - \bar g\bar g^{\!\top}$.
+Hence
+\begin{equation}
+\label{eq:gttotal}
+\nabla_\eta \log m_0 = \pi - \bar g,
+\qquad
+H[\log m_0] = \big(\operatorname{diag}\pi - \pi\pi^{\!\top}\big)
+ - \Big(\sum_{r} \sigma_r \big(H[\Lmass{r}] + g_r g_r^{\!\top}\big)
+   - \bar g\, \bar g^{\!\top}\Big).
+\end{equation}
+Both computations are the first and second derivatives of a log-sum and of
+a log-sum-exp in logarithmic coordinates; neither uses anything beyond
+Lemma~\ref{lem:lev}.
+
+\begin{remark}
+The softmax term is not decorative and not removable within its gauge: it
+\emph{is} the derivative of the total-mass normalization. Dropping it, or
+replacing the softmax weights by uniform weights, destroys the identity;
+\S\,5 records this as a falsification check rather than as an assertion.
+What \eqref{eq:gtcanon} adds is that the softmax is a property of
+one gauge and not of the correspondence: in the canonical gauge the same
+calculus has the gauge term $-\pi$.
+\end{remark}
+
+\subsection{Gradient}
+
+\begin{theorem}[Gradient of the logarithmic string coordinates]
+\label{thm:A}
+Let $\nu \in \mathcal{S}_N$ and $e \in \{0,\dots,N-1\}$. Then, on
+$\Rplus$,
+\begin{equation}
+\label{eq:thmA}
+\nabla_\eta \log m_e = g_e + \nabla_\eta \log m_0 ,
+\end{equation}
+with $g_e$ given componentwise by \eqref{eq:gradLm} and the gauge term by
+\eqref{eq:gtcanon} or \eqref{eq:gttotal}. Explicitly,
+\begin{equation}
+\label{eq:thmAexpl}
+\nabla_\eta \log m_e =
+\begin{cases}
+ g_e - \pi, & \text{canonical gauge},\\[2pt]
+ g_e + \pi - \bar g, & \text{total-mass gauge}.
+\end{cases}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Differentiate the first identity in \eqref{eq:anchor}. The telescope
+differentiates by Lemma~\ref{lem:lev} applied to each of the four
+logarithms in \eqref{eq:Lm}, giving \eqref{eq:gradLm}; the anchor
+differentiates by \eqref{eq:gtcanon} resp.\ \eqref{eq:gttotal}. Both terms
+are defined on all
+of $\Rplus$ because $\Hank{n}$ and $\Hankp{n}$ are nonvanishing there by
+Lemma~\ref{lem:pos}.
+\end{proof}
+
+\subsection{Hessian}
+
+\begin{theorem}[Hessian of the logarithmic string coordinates]
+\label{thm:B}
+In the notation above, with $H[\,\cdot\,]$ the Hessian in $\eta$,
+\begin{equation}
+\label{eq:thmB}
+H\big[\log m_e\big] = H\big[\Lmass{e}\big] + H\big[\log m_0\big],
+\end{equation}
+where $H[\Lmass{e}]$ is the four-term combination of the kernel blocks of
+\eqref{eq:lev2} corresponding to \eqref{eq:Lm}, and the gauge term is given
+by \eqref{eq:gtcanon} or \eqref{eq:gttotal}. Explicitly,
+\begin{equation}
+\label{eq:thmBexpl}
+H\big[\log m_e\big] =
+\begin{cases}
+ H[\Lmass{e}] - \big(\operatorname{diag}\pi - \pi\pi^{\!\top}\big),
+   & \text{canonical gauge},\\[4pt]
+ H[\Lmass{e}] + \big(\operatorname{diag}\pi - \pi\pi^{\!\top}\big)
+   - \Big(\sum_{r} \sigma_r \big(H[\Lmass{r}] + g_r g_r^{\!\top}\big)
+     - \bar g\, \bar g^{\!\top}\Big),
+   & \text{total-mass gauge}.
+\end{cases}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Differentiate \eqref{eq:thmA} once more. The two summands in
+\eqref{eq:anchor} are differentiated independently, the first by
+Lemma~\ref{lem:lev} termwise and the second by
+\eqref{eq:gtcanon} resp.\ \eqref{eq:gttotal}. No further identity is needed, because
+\eqref{eq:anchor} is an exact splitting and not an approximation.
+\end{proof}
+
+\begin{corollary}[Lengths]
+\label{cor:len}
+With $h_e$ as in \eqref{eq:gradLl},
+\begin{equation}
+\label{eq:corlen}
+\nabla_\eta \log l_e = h_e + \pi - \levo{0}{\cdot}
+  - \nabla_\eta \log m_0 ,
+\end{equation}
+\begin{equation}
+\label{eq:corlenH}
+H\big[\log l_e\big] = H\big[\Llen{e}\big]
+ + \big(\operatorname{diag}\pi - \pi\pi^{\!\top}\big)
+ - \big(\operatorname{diag}\levo{0}{\cdot}
+        - {\levo{0}{\cdot}}\,{\levo{0}{\cdot}}^{\!\top}\big)
+ - H\big[\log m_0\big].
+\end{equation}
+In the canonical gauge \eqref{eq:corlen} reads
+$\nabla_\eta\log l_e = h_e + 2\pi - \levo{0}{\cdot}$.
+\end{corollary}
+
+\begin{proof}
+Differentiate the second identity in \eqref{eq:anchor} once and twice. By
+\eqref{eq:pi}, $\nabla_\eta\log\Hank{0} = \pi$ and
+$\nabla_\eta\log\Hankp{0} = \levo{0}{\cdot}$, with the corresponding
+second derivatives from \eqref{eq:lev2} at $n=0$. The canonical case uses
+$\nabla_\eta\log m_0 = -\pi$.
+\end{proof}
+
+\begin{remark}[Matrix-free evaluation]
+The quadratic forms in \eqref{eq:thmB} do not require assembling the kernel
+matrices. With $A_u$ defined by
+$(A_u)_{ii'} = \sum_j (w u)_j\, p_i(\lambda_j)\, p_{i'}(\lambda_j)$ for
+orthonormal $p_i$, one has
+$\sum_{j,k} w_j w_k K^{(0)}_n(\lambda_j,\lambda_k)^2 u_j v_k
+ = \langle A_u, A_v\rangle$.
+Given the table $p_i(\lambda_j)$, which costs $O(Nn)$ by the three-term
+recurrence, forming $A_u$ costs $O(Nn^2)$ and the inner product $O(n^2)$,
+against $O(N^2n)$ for the double sum over all kernel values. The
+matrix-free route is therefore cheaper exactly when $n \ll N$, which is the
+regime of low string indices; for $n$ comparable to $N$ the two costs
+coincide in order.
+\end{remark}
+
+\begin{remark}[Regularity]
+Both theorems are identities between rational functions of $w$ for all
+displayed derivatives, valid pointwise on the open orthant $\Rplus$ at
+fixed distinct nodes. The logarithmic objects themselves are of course not
+rational; what is rational is every gradient and Hessian entry, each being
+a quotient of polynomials in $w$ with the nonvanishing denominators
+supplied by Lemma~\ref{lem:pos}. All derivatives are ordinary
+finite-dimensional derivatives. No statement is made, and none is implied,
+about a Fr\'echet derivative for the continuous string problem or about the
+behaviour as $\Hank{n}$ or $\Hankp{n}$ approach the boundary of the
+orthant.
+\end{remark}
+
+% ============================================================
+\section{Exact certification protocol}
+\label{sec:cert}
+
+Every derivative identity of \S\,4 is an identity between rational
+functions of $w$ and is therefore certifiable exactly. We report three
+levels.
+
+\emph{Level 1 (series identity).} The continued fraction built from
+\eqref{eq:L0} is expanded and compared coefficientwise with the moment
+series, in rational arithmetic, over the full range of defined
+coefficients. The even contraction \eqref{eq:contraction} is compared with
+Jacobi data computed independently by orthogonalization of the monomials.
+
+\emph{Level 2 (recursion level).} The string is built from
+\eqref{eq:D1}--\eqref{eq:D3} in rational arithmetic and the invariants
+$1/(l_{r-1}m_{r-1}) = c_{2r-1}$, $1/(l_{r-1}m_r) = c_{2r}$ and the ratio
+identities \eqref{eq:Mr} are compared with the Hankel expressions.
+
+\emph{Level 3 (end to end).} Starting from a rational measure, the two
+routes measure $\to$ continued fraction $\to$ string and measure $\to$
+Hankel determinants $\to$ string are compared, together with the
+reconstruction route through the Jacobi data. The signature relation
+\eqref{eq:KJS} is certified with $m_0$ kept as a free symbol, and
+Proposition~\ref{prop:ident} by forming $W(z) = e_0^{\!\top}(K-zM)^{-1}e_0$
+symbolically in $z$ and comparing it with $\sum_j w_j(\lambda_j-z)^{-1}$
+for free $m_0$ and in the canonical gauge.
+
+In all three levels the standard is that the difference is exactly zero,
+not small. The derivative identities of Lemma~\ref{lem:lev} and the
+assembled formulas of Theorems~\ref{thm:A} and \ref{thm:B} and
+Corollary~\ref{cor:len} are certified the same way, by symbolic
+differentiation of the closed expressions for $\log m_e$ and $\log l_e$ in
+the weights and comparison with the right-hand sides, in both gauges.
+
+\emph{Falsification check.} In the total-mass gauge the gradient was
+compared against three deliberately incorrect right-hand sides: the
+telescope alone, the telescope plus $\pi$, and the telescope plus $\pi$
+minus the \emph{uniform} average of the $g_r$. All three produce nonzero
+exact differences, so the softmax weighting in \eqref{eq:softmax} is
+necessary and not merely sufficient.
+
+\emph{Analytic validation.} Independently of the algebraic certification,
+the assembled formulas were validated against difference quotients on a
+benchmark measure that is specified completely. Its nodes are
+$\lambda_j = (\gamma_j/\gamma_{\max})^2$ for the ordinates $\gamma_j$
+numbered $1001$ to $1200$ of the Riemann zeta function, computed with
+\texttt{mpmath.zetazero} to $45$ significant digits and cached;
+$\gamma_{\max}$ is the largest of them, so all nodes lie in $(0,1]$. Its
+weights are $w_j \propto 1/|\zeta'(\rho_j)|^2$, normalized to sum to one,
+from the same cached source. The ordinates serve only to supply a
+reproducible list of $N = 200$ distinct positive numbers; no property of
+them is used (\S\,8). The working precision is $120$ decimal digits. That
+choice is dictated by the leverage sum rule $\sum_j \levz{n}{j} = n+1$ of
+Lemma~\ref{lem:lev}, which is the first quantity to degrade and which holds
+here to $6\cdot10^{-117}$ over the whole index range, including $n = N-1$.
+
+Since the variables of \S\,4 are the logarithmic weights, a perturbation of
+size $h$ at index $j$ means $w_j \mapsto w_j e^{h}$ with all other weights
+unchanged and \emph{no renormalization} of the weight vector; the
+normalization $\sum_j w_j = 1$ of the base point is a property of that point
+and is not imposed along the perturbation. At string index $e = 169$ the
+closed gradient of \S\,4 was compared with one-sided difference quotients at
+$h = 10^{-4}$ in this sense. In the canonical gauge the correlation is
+$1.0000000$ with $R^2 = 1.0000000$ and a residual root mean square of
+$3.002\times 10^{-7}$; in the total-mass gauge the corresponding residual is
+$8.82\times 10^{-7}$. That the residual is discretization and not formula
+error is shown by its scaling: on the twenty components $j = 0, 10, \dots,
+190$ the residual root mean square is $1.987\times 10^{-7}$,
+$1.988\times 10^{-8}$ and $1.988\times 10^{-9}$ at $h = 10^{-4}$, $10^{-5}$
+and $10^{-6}$, that is, of order $h$ with the ratio ten per decade.
+
+The Hessian was validated at the same index by a four-point central
+difference at $h = 10^{-6}$. Six directions were drawn from a standard
+normal distribution with the fixed seed \texttt{numpy.random.default\_rng(11)}
+and normalized to unit length; the eight pairs tested are
+$(u_0,u_0)$, $(u_1,u_1)$, $(u_2,u_2)$, $(u_0,u_1)$, $(u_0,u_2)$,
+$(u_1,u_2)$, $(u_3,u_4)$ and $(u_3,u_5)$, three of them diagonal and five
+mixed. The maximum relative deviation from the closed formula is
+$5.860\times 10^{-14}$.
+
+\emph{Precision of the comparison.} The two sides are not evaluated in the
+same arithmetic, and it is worth saying which is which. The string
+reconstruction, the leverage tables and every function evaluation entering a
+difference quotient are carried out in \texttt{mpmath} at $120$ digits;
+these are the cancellation-critical steps. The closed Hessian is assembled
+and contracted with the direction pairs in double precision, and the
+correlation, $R^2$ and residual root mean square of the gradient comparison
+are formed after conversion to double precision. The reported deviation
+$5.860\times 10^{-14}$ therefore contains a double-precision contribution of
+the same order as the discretization error; assembling the closed Hessian in
+$120$-digit arithmetic instead lowers the maximum over the same eight pairs
+to $3.1\times 10^{-14}$. (The quotient defining the deviation is itself
+formed in double precision in the benchmark and in $120$-digit arithmetic
+in the higher-precision run, which is why the latter reports the
+benchmark's own maximum as $5.859\times 10^{-14}$; the two are the same
+measurement.) Neither figure is a statement about the identities
+of \S\,4, which are certified exactly above.
+
+\emph{Numerical note on the gauges.} The gauge term of the total-mass
+gauge is an average over all telescopes, including $r = N-1$, and therefore
+requires the complete leverage table; at $80$ digits the sum rule at that
+last index already fails for the benchmark above ($203.98$ in place of
+$200$), and the gauge term with it. The canonical gauge has gauge term
+$-\pi$ and never forms that average. Where the two are interchangeable, the
+canonical gauge is the numerically safer choice; this is a practical
+counterpart of the structural symmetry of \S\,4.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{p{0.34\linewidth}p{0.42\linewidth}l}
+\toprule
+Statement & Certification & Status \\
+\midrule
+Lemma~\ref{lem:pos} & positivity of Hankel forms & PROVED \\
+Lemma~\ref{lem:gauge} & homogeneity of \eqref{eq:D1}--\eqref{eq:D3} & PROVED \\
+Proposition~\ref{prop:ident} & $K = M^{1/2}SJSM^{1/2}$, $Se_0 = e_0$; exact in $z$ & PROVED \\
+Lemma~\ref{lem:L0} & declared classical input; Cholesky of $J$; exact & PROVED \\
+Lemma~\ref{lem:L1} & invariant + telescoping induction, exact & PROVED \\
+Lemma~\ref{lem:lev} & Jacobi formula, exact & PROVED \\
+Theorem~\ref{thm:A} & chain rule on \eqref{eq:anchor}; exact certification & PROVED \\
+Theorem~\ref{thm:B} & chain rule on \eqref{eq:anchor}; exact certification & PROVED \\
+Corollary~\ref{cor:len} & chain rule; exact certification & PROVED \\
+Determinant-level first node derivatives \eqref{eq:nodederiv} & Jacobi formula on $H_n$, $H^{(1)}_n$; exact & PROVED \\
+Telescoping / second-order node calculus (\S\,7) & --- & OPEN \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+
+% ============================================================
+\section{Outlook}
+\label{sec:outlook}
+
+The calculus above applies to any measure in $\mathcal{S}_N$, and the
+question of which measures are worth differentiating is separate from the
+question of how to differentiate them. One class is of independent
+interest: measures whose nodes are the squares of the ordinates of a
+prescribed increasing sequence and whose weights are prescribed positive
+numbers. For such a measure the string coordinates become functions of the
+weights alone, and Theorems~\ref{thm:A} and \ref{thm:B} say precisely how
+sensitive each length and each mass is to each individual weight.
+
+We state explicitly what this does and does not involve. The ordinates
+enter only as declared numerical inputs; no property of their distribution
+is assumed, used, or claimed, and nothing in \S\S\,2--4 depends on the
+choice. The construction may consume such a list; its definitions do not
+contain it beyond that declared input, and no claim to produce it is made.
+
+% ============================================================
+\section{Open Problems}
+\label{sec:open}
+
+\begin{openproblem}[Node derivatives]
+\label{op:nodes}
+Extend the calculus to $\partial/\partial\lambda_j$ with the weights held
+fixed. The first derivative of each determinant is available in closed
+form: with $\dot v^{(n)}_j = \partial_{\lambda_j} v^{(n)}_j$,
+\begin{equation}
+\label{eq:nodederiv}
+\begin{aligned}
+\partial_{\lambda_j}\log\Hank{n}
+  &= 2\,w_j\, \dot v^{(n)\top}_j H_n^{-1} v^{(n)}_j,\\
+\partial_{\lambda_j}\log\Hankp{n}
+  &= w_j\, v^{(n)\top}_j \big(H^{(1)}_n\big)^{-1} v^{(n)}_j
+  + 2\,w_j\lambda_j\, \dot v^{(n)\top}_j \big(H^{(1)}_n\big)^{-1} v^{(n)}_j ,
+\end{aligned}
+\end{equation}
+where $H^{(1)}_n$ is the moment matrix of $\lambda\,d\nu$. The identities
+in \eqref{eq:nodederiv} are exact consequences of Jacobi's formula applied
+to $H_n = \sum_i w_i v^{(n)}_iv^{(n)\top}_i$ and
+$H^{(1)}_n = \sum_i w_i\lambda_i v^{(n)}_iv^{(n)\top}_i$, the derivative
+of $H_n$ in $\lambda_j$ being $w_j(\dot v_jv_j^{\!\top} + v_j\dot v_j^{\!\top})$
+and that of $H^{(1)}_n$ carrying the additional term $w_jv_jv_j^{\!\top}$.
+The open problem begins with their combination into the string
+coordinates. Unlike the weight
+case, the update of $H_n$ in a node is a symmetric rank-two update rather
+than a rank-one one, so \eqref{eq:nodederiv} is not a leverage in the sense
+of \eqref{eq:lev}. Open is whether the combinations of \eqref{eq:nodederiv}
+corresponding to \eqref{eq:Lm} and \eqref{eq:Ll} collapse to a
+Christoffel--Darboux-type telescope as they do in the weights, and whether a
+second-order formula of comparable closedness follows.
+\end{openproblem}
+
+\begin{openproblem}[Two-spectrum form of the calculus]
+\label{op:two}
+Let $\lambda_1 < \cdots < \lambda_N$ be the spectrum of $J$ and let
+$\mu_1 < \cdots < \mu_{N-1}$ be that of $J^{(1)}$, the matrix $J$ with its
+first row and column removed; the $\mu_k$ are the zeros of the Weyl
+function \eqref{eq:weyl} and interlace the $\lambda_j$. The normalized
+spectral weights at $e_0$ are explicitly
+\begin{equation}
+\label{eq:twospectra}
+\pi_j = \frac{\prod_{k=1}^{N-1}(\mu_k - \lambda_j)}
+             {\prod_{i\ne j}(\lambda_i - \lambda_j)},
+\end{equation}
+and an arbitrary measure in the present normalization is $w_j = s_0\pi_j$,
+with the scale $s_0$ supplied separately (Hochstadt \cite{Hochstadt} gives
+the constructive form of this reconstruction for Jacobi matrices).
+With $\lambda$ and $s_0$ fixed,
+\[
+\frac{\partial \eta_j}{\partial \mu_k}
+ = \frac{\partial \log w_j}{\partial \mu_k}
+ = \frac{1}{\mu_k - \lambda_j}.
+\]
+Hence every logarithmic coordinate $F$ of \S\,4 already satisfies
+\[
+\frac{\partial F}{\partial \mu_k}
+ = \sum_{j=1}^{N} \frac{\partial F/\partial \eta_j}{\mu_k - \lambda_j}.
+\]
+Thus a first derivative with respect to the second spectrum is already
+explicit once Theorem~\ref{thm:A} is inserted. Determine whether
+substitution of this two-spectrum representation into the calculus of
+\S\,4 yields a Christoffel--Darboux or leverage expression of comparable
+closedness for derivatives with respect to the second spectrum; what
+remains open is whether this Cauchy-weighted leverage sum collapses
+structurally.
+\end{openproblem}
+
+% ============================================================
+\section{Non-Circularity}
+\label{sec:nocirc}
+
+The results of this paper are statements about finite positive measures on
+$(0,\infty)$ and use no other input.
+
+\textbf{Inputs.} \S\S\,2--4 use only Definition~\ref{def:class}: distinct
+positive nodes, positive weights, finitely many atoms. No arithmetic,
+analytic or probabilistic hypothesis about any particular choice of nodes
+or weights is assumed anywhere, and no theorem of this paper refers to any
+particular measure.
+
+\textbf{Consume, contain, produce.} \S\,6 declares one class of inputs of
+independent interest, and the analytic validation of \S\,5 uses one
+concrete measure from that class, specified numerically in \S\S\,5 and 9. Both are
+consumption: a construction may consume a list of numbers; the definitions
+of \S\S\,2--4 do not contain such a list, and no claim to produce one is
+made. The validation would run identically, and the theorems hold
+identically, for any measure in $\mathcal{S}_N$; the choice of benchmark
+carries no information into any proof.
+
+\textbf{No inference from labelled quantities to positions.} All
+constructions of \S\S\,3--4 are equivariant under simultaneous permutation
+of the pairs $(\lambda_j, w_j)$, and depend on the pairing and not on the
+weights alone. No statement in this paper infers the position of a node
+from any function of the weights, and none is intended to.
+
+% ============================================================
+\section{Methods and verification}
+\label{sec:methods}
+
+\emph{Exact certification.} The three levels of \S\,5 are carried out in
+rational arithmetic on measures with rational nodes and weights, at
+$N = 3,4,5$ and $7$ atoms, over the full index range for which the Hankel
+determinants are defined; the reported quantity in every case is the exact
+difference. Jacobi data used in the comparison are computed by exact
+orthogonalization of the monomials with respect to the discrete inner
+product, independently of the reconstruction route being tested. The
+kernels $K^{(0)}_n$, $K^{(1)}_n$ are formed by explicit inversion of the
+moment matrices, again independently of the leverage formulas being tested.
+Proposition~\ref{prop:ident} is certified at $N = 3$ and $N = 4$ with $z$
+kept symbolic.
+
+\emph{Analytic validation.} The benchmark of \S\,5 is reproduced end to end
+by a single script from two cached lists: the ordinates numbered $1001$ to
+$1200$ of the Riemann zeta function and the moduli $|\zeta'(\rho_j)|$ at the
+corresponding zeros, both to $45$ significant digits. Nodes, weights, string
+index $e = 169$, working precision, the one-sided gradient step
+$h = 10^{-4}$, the components used for the scaling check, the four-point
+Hessian step $h = 10^{-6}$, the direction seed and the eight pairs are as
+stated in \S\,5.
+
+The two sides of each comparison are built differently but not
+independently. The formula side is computed from the leverages through the
+orthonormal polynomials; the difference-quotient side rebuilds the string
+from the Jacobi data by the stable reconstruction of \S\,2. Both branches
+call the same routine for the Jacobi data themselves, so they share that
+layer and diverge only afterwards. What guarantees the identities of
+\S\,4 is therefore not this comparison but the exact certification of
+\S\,5, in which the kernels are formed by explicit inversion of the moment
+matrices and the Jacobi data by independent orthogonalization; the
+benchmark validates the formulas at a realistic size and exhibits the
+expected error scaling.
+
+\emph{Precision.} Exact certification uses rational arithmetic. The
+benchmark uses \texttt{mpmath} at $120$ decimal digits for the
+reconstruction, the leverage tables and all function evaluations, and
+double precision for the assembly of the closed Hessian and for the
+summary statistics, as described in \S\,5. Verification scripts, the
+benchmark script, and both cached lists are available in the repository
+given in the notation section.
+
+% ============================================================
+\section*{Acknowledgments}
+
+The author thanks the readers who provided feedback on earlier versions of
+this paper.
+
+% ============================================================
+\section*{Call for Feedback}
+
+This paper is part of an ongoing open research programme on inverse
+spectral information analysis. All papers are freely available on Zenodo
+under CC~BY~4.0, and the accompanying verification code is hosted on
+GitHub.
+
+{\small\sloppy
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\%\do\_\do\?\do\=\do\,}%
+\settowidth{\dimen0}{Zenodo:\ }%
+\noindent\hangindent=\dimen0 \hangafter=1
+Zenodo:\ \url{https://zenodo.org/search?q=metadata.creators.person_or_org.name\%3A\%22Tehrani\%2C\%20Ulrich\%22}\par
+\noindent\hangindent=\dimen0 \hangafter=1
+GitHub:\ \url{https://github.com/utehrani/krein-strings}\par}
+
+Topics of particular interest include: whether the telescoping structure of
+\S\,4 survives the passage to node derivatives; whether the four-term
+leverage combination in \eqref{eq:gradLm} can be collapsed by a Christoffel
+transform identity; and whether the leverage form of the gradient has a
+counterpart for the continuous string.
+
+% ============================================================
+\newpage
+\begin{thebibliography}{99}
+
+\bibitem{Stieltjes1894}
+T.-J.~Stieltjes,
+``Recherches sur les fractions continues'',
+\emph{Ann.\ Fac.\ Sci.\ Toulouse} (1) \textbf{8} (1894), J1--J122,
+\url{https://doi.org/10.5802/afst.108}.
+
+\bibitem{Stieltjes1895}
+T.-J.~Stieltjes,
+``Recherches sur les fractions continues (suite et fin)'',
+\emph{Ann.\ Fac.\ Sci.\ Toulouse} (1) \textbf{9} (1895), A5--A47,
+\url{https://doi.org/10.5802/afst.109}.
+
+\bibitem{KacKrein}
+I.~S.~Kac and M.~G.~Krein,
+``On the spectral functions of the string'',
+\emph{Amer.\ Math.\ Soc.\ Transl.} (2) \textbf{103} (1974), 19--102,
+\url{https://doi.org/10.1090/trans2/103/02}.
+
+\bibitem{Akhiezer}
+N.~I.~Akhiezer,
+\emph{The Classical Moment Problem and Some Related Questions in Analysis},
+Hafner, New York, 1965.
+
+\bibitem{deBoorGolub}
+C.~de~Boor and G.~H.~Golub,
+``The numerically stable reconstruction of a Jacobi matrix from spectral
+data'',
+\emph{Linear Algebra Appl.} \textbf{21} (1978), 245--260.
+
+\bibitem{GraggHarrod}
+W.~B.~Gragg and W.~J.~Harrod,
+``The numerically stable reconstruction of Jacobi matrices from spectral
+data'',
+\emph{Numer.\ Math.} \textbf{44} (1984), 317--335, \S\,3, esp.\ p.~328,
+\url{https://doi.org/10.1007/BF01405565}.
+
+\bibitem{Tourigny}
+Y.~Tourigny,
+``Continued fraction solution of Krein's inverse problem'',
+\emph{Inverse Problems} \textbf{27} (2011), no.~8, 085008,
+\url{https://doi.org/10.1088/0266-5611/27/8/085008}.
+
+\bibitem{EckhardtKostenko2018}
+J.~Eckhardt and A.~Kostenko,
+``The classical moment problem and generalized indefinite strings'',
+\emph{Integral Equations Operator Theory} \textbf{90} (2018), Art.~23,
+\url{https://doi.org/10.1007/s00020-018-2446-6}.
+
+\bibitem{EckhardtKostenko2024}
+J.~Eckhardt and A.~Kostenko,
+``Trace formulas and inverse spectral theory for generalized indefinite
+strings'',
+\emph{Invent.\ Math.} \textbf{238} (2024), no.~2, 391--502,
+\url{https://doi.org/10.1007/s00222-024-01287-9}.
+
+\bibitem{Remling}
+C.~Remling,
+\emph{Spectral Theory of Canonical Systems},
+De Gruyter Studies in Mathematics \textbf{70}, De Gruyter, Berlin, 2018.
+
+\bibitem{Eckhardt2022}
+J.~Eckhardt,
+``Continued fraction expansions of Herglotz--Nevanlinna functions and
+generalized indefinite strings of Stieltjes type'',
+\emph{Bull.\ Lond.\ Math.\ Soc.} \textbf{54} (2022), no.~2, 737--759,
+\url{https://doi.org/10.1112/blms.12598}.
+
+\bibitem{PoeschelTrubowitz}
+J.~P\"oschel and E.~Trubowitz,
+\emph{Inverse Spectral Theory},
+Pure and Applied Mathematics \textbf{130}, Academic Press, Orlando, 1987.
+
+\bibitem{Hryniv}
+R.~O.~Hryniv,
+``Analyticity and uniform stability in the inverse singular
+Sturm--Liouville spectral problem'',
+\emph{Inverse Problems} \textbf{27} (2011), 065011.
+
+\bibitem{Marchenko}
+V.~A.~Marchenko,
+\emph{Sturm--Liouville Operators and Applications},
+Operator Theory: Advances and Applications \textbf{22}, Birkh\"auser,
+Basel, 1986.
+
+\bibitem{McLaughlin}
+J.~R.~McLaughlin,
+``Analytical methods for recovering coefficients in differential equations
+from spectral data'',
+\emph{SIAM Rev.} \textbf{28} (1986), no.~1, 53--72.
+
+\bibitem{Uvarov}
+V.~B.~Uvarov,
+``Relation between polynomials orthogonal with different weights'',
+\emph{Dokl.\ Akad.\ Nauk SSSR} \textbf{126} (1959), 33--36.
+
+\bibitem{Gautschi}
+W.~Gautschi,
+``On the sensitivity of orthogonal polynomials to perturbations in the
+moments'',
+\emph{Numer.\ Math.} \textbf{48} (1986), 369--382,
+\url{https://doi.org/10.1007/BF01389645}.
+
+\bibitem{BSS2000}
+R.~Beals, D.~H.~Sattinger and J.~Szmigielski,
+``Multipeakons and the classical moment problem'',
+\emph{Adv.\ Math.} \textbf{154} (2000), no.~2, 229--257,
+\url{https://doi.org/10.1006/aima.1999.1883}.
+
+\bibitem{BPSS}
+B.~Beckermann, M.~Putinar, E.~B.~Saff and N.~Stylianopoulos,
+``Perturbations of Christoffel--Darboux kernels: detection of outliers'',
+\emph{Found.\ Comput.\ Math.} \textbf{21} (2021), 71--124.
+
+\bibitem{MakarovPoltoratski}
+N.~Makarov and A.~Poltoratski,
+``Etudes for the inverse spectral problem'',
+\emph{J.\ London Math.\ Soc.} (2) \textbf{108} (2023), no.~3, 916--977,
+\url{https://doi.org/10.1112/jlms.12772}.
+
+\bibitem{PoltoratskiZhang}
+A.~Poltoratski and A.~R.~Zhang,
+``Periodic approximations in inverse spectral problems for canonical
+Hamiltonian systems'',
+\emph{J.\ Funct.\ Anal.} \textbf{284} (2023), no.~11, 109883,
+\url{https://doi.org/10.1016/j.jfa.2023.109883}.
+
+\bibitem{MikhaylovMikhaylov}
+A.~S.~Mikhaylov and V.~S.~Mikhaylov,
+``Inverse problems for finite Jacobi matrices and Krein--Stieltjes
+strings'',
+\emph{J.\ Inverse Ill-Posed Probl.} (2021),
+\url{https://doi.org/10.1515/jiip-2020-0112}.
+
+\bibitem{Wall}
+H.~S.~Wall,
+\emph{Analytic Theory of Continued Fractions},
+D.~Van Nostrand, New York, 1948.
+
+\bibitem{Hochstadt}
+H.~Hochstadt,
+``On the construction of a Jacobi matrix from spectral data'',
+\emph{Linear Algebra Appl.} \textbf{8} (1974), no.~5, 435--446.
+
+\end{thebibliography}
+
+% ============================================================
+\enlargethispage{3\baselineskip}
+\vspace*{\fill}
+\begin{minipage}{\linewidth}
+\rule{\linewidth}{0.4pt}\smallskip\\
+\small\emph{v1.0 \textperiodcentered\ September~2026
+\textperiodcentered\ Pauca sed matura}
+\end{minipage}
+
+\end{document}

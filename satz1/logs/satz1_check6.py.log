@@ -1,0 +1,5 @@
+STEP 2  det J_n == D'_n/D_n : [True, True, True, True, True, True]
+STEP 4  ||P_n||^2 == D_n/D_{n-1} : [True, True, True, True, True, True]
+STEP 3  prod_{r<=n} c_{2r+1} == D'_n/D_n : [True, True, True, True, True, True]
+STEP 1  Cholesky J == B B^T (bidiagonal) : True
+        J positive definite: True

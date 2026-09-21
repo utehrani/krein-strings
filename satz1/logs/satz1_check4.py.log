@@ -1,0 +1,26 @@
+== H1-(iii): identification of the principal spectral measure ==
+  [OK ] N=3 canonical gauge: W(z) = sum_j w_j/(lam_j - z): difference = 0
+  [OK ] N=3 canonical gauge: m_0 = 1/s_0: difference = 0
+      total-mass gauge: W(z)/target = 143351545/69583833  (= 1/(m_0 s_0))
+  [OK ] N=3 gauge factor is 1/(m_0 s_0): difference = 0
+  [OK ] N=3 telescopes are gauge-invariant: difference = 0
+  [OK ] N=4 canonical gauge: W(z) = sum_j w_j/(lam_j - z): difference = 0
+  [OK ] N=4 canonical gauge: m_0 = 1/s_0: difference = 0
+      total-mass gauge: W(z)/target = 21266024474375/1790962943868  (= 1/(m_0 s_0))
+  [OK ] N=4 gauge factor is 1/(m_0 s_0): difference = 0
+  [OK ] N=4 telescopes are gauge-invariant: difference = 0
+
+== canonical-gauge calculus: no softmax ==
+  [OK ] grad log m_e (canonical), j=0  ->  g_e - pi: difference = 0
+  [OK ] grad log l_e (canonical), j=0  ->  h_e + 2pi - q: difference = 0
+  [OK ] grad log m_e (canonical), j=1  ->  g_e - pi: difference = 0
+  [OK ] grad log l_e (canonical), j=1  ->  h_e + 2pi - q: difference = 0
+  [OK ] grad log m_e (canonical), j=2  ->  g_e - pi: difference = 0
+  [OK ] grad log l_e (canonical), j=2  ->  h_e + 2pi - q: difference = 0
+  [OK ] grad log m_e (canonical), j=3  ->  g_e - pi: difference = 0
+  [OK ] grad log l_e (canonical), j=3  ->  h_e + 2pi - q: difference = 0
+  [OK ] Hess log m_e (canonical), (0,0)  ->  H[L_e] - (diag pi - pi pi^T): difference = 0
+  [OK ] Hess log m_e (canonical), (1,3)  ->  H[L_e] - (diag pi - pi pi^T): difference = 0
+  [OK ] Hess log m_e (canonical), (2,3)  ->  H[L_e] - (diag pi - pi pi^T): difference = 0
+
+== summary: 19 checks, 19 exact zeros, 0 FAILURES ==

@@ -1,0 +1,28 @@
+== Selbstprobe: Leverage-Summenregel (Soll n+1) ==
+   n=  0: Fehler 3.87e-121
+   n=168: Fehler 4.44e-117
+   n=169: Fehler 4.46e-117
+   n=199: Fehler 5.92e-117
+
+== Gradient: Formel vs. einseitiger Differenzenquotient (h=1e-4) ==
+   canonical  : corr=1.0000000  R2=1.0000000  RMS-Residuum=3.002e-07
+   total-mass : corr=1.0000000  R2=1.0000000  RMS-Residuum=8.821e-07
+
+== Gradient: O(h)-Skalierung des Residuums (20 Komponenten, kanonisch) ==
+   h=1e-4: RMS-Residuum 1.987e-07
+   h=1e-5: RMS-Residuum 1.988e-08
+   h=1e-6: RMS-Residuum 1.988e-09
+
+== Hesse: Formel vs. 4-Punkt-Zentraldifferenz (h=1e-6, kanonisch) ==
+   (0,0): Formel +1.869243990e-03  gemessen +1.869243990e-03  rel 4.965e-14
+   (1,1): Formel +2.992405646e-03  gemessen +2.992405646e-03  rel 2.826e-14
+   (2,2): Formel +2.419354296e-03  gemessen +2.419354296e-03  rel 5.127e-14
+   (0,1): Formel -3.358498509e-04  gemessen -3.358498509e-04  rel 3.938e-14
+   (0,2): Formel +1.165533164e-04  gemessen +1.165533164e-04  rel 5.860e-14
+   (1,2): Formel +5.560300362e-05  gemessen +5.560300362e-05  rel 2.815e-14
+   (3,4): Formel +9.382069187e-04  gemessen +9.382069187e-04  rel 4.045e-14
+   (3,5): Formel +5.957892107e-04  gemessen +5.957892107e-04  rel 2.839e-14
+
+   max. rel. Abweichung: 5.860e-14
+
+Laufzeit 180s

@@ -1,0 +1,12 @@
+== satz1_check2 :: assembled calculus, N = 5 , e = 3 ==
+  [OK ] A grad F, j=0: difference = 0
+  [OK ] A grad F, j=1: difference = 0
+  [OK ] A grad F, j=2: difference = 0
+  [OK ] A grad F, j=3: difference = 0
+  [OK ] A grad F, j=4: difference = 0
+  [OK ] B Hess F, (j,k)=(0,0): difference = 0
+  [OK ] B Hess F, (j,k)=(1,3): difference = 0
+  [OK ] B Hess F, (j,k)=(2,4): difference = 0
+  [OK ] B Hess F, (j,k)=(4,4): difference = 0
+
+== summary: 9 checks, 9 exact zeros, 0 FAILURES ==

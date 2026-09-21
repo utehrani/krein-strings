@@ -1,0 +1,7 @@
+  [OK ] log l_0 = log D_0 - log D'_0 - log m_0 : diff = 0
+  [OK ] (L_1) : diff = 0
+  [OK ] (L_2) : diff = 0
+  [OK ] (L_3) : diff = 0
+  [OK ] (L_4) : diff = 0
+  scale fix: sum m = True
+== length-coordinate check: ALL EXACT ==

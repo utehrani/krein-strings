@@ -1,0 +1,5 @@
+== W1 negative probe (e = 3) ==
+  FULL      g_e + pi - gbar         -> EXACT ZERO   (max |diff| example: 0)
+  NO SOFTMAX g_e + pi               -> NONZERO -- breaks   (max |diff| example: 31677872442400834945/9021856)
+  NO SCALE   g_e                    -> NONZERO -- breaks   (max |diff| example: 31982599267794175/6619116866)
+  UNIFORM    g_e + pi - mean(g_r)   -> NONZERO -- breaks   (max |diff| example: 2151394380902102617908236908)
