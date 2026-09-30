@@ -1,0 +1,9 @@
+krein_prop_A_exact · N = 6, B = 3, blocks = 2, probe = u1, part = u1
+  FAIL  (u1) K W K = K, i.e. P^2 = P (both families, n = 0..5; generic base point)  max|diff| = 35/6
+  FAIL  (u1) exact LDL^T: A, diag(l) - A, diag(1-l) - A all PSD (generic base point; probe A - I/1000)  A
+  FAIL  (u1) K W K = K, i.e. P^2 = P (both families, n = 0..5; block-constant base point)  max|diff| = 35/4
+  FAIL  (u1) exact LDL^T: A, diag(l) - A, diag(1-l) - A all PSD (block-constant base point; probe A - I/1000)  A
+  => 4 FAIL   [0s]
+krein_prop_A_exact · N = 6, B = 3, blocks = 2, probe = u2, part = u2
+  FAIL  (u2) N W_N(z) p_N(z) + p_N'(z) = 0 identically (equal weights) [probe: unequal weights]
+  => 1 FAIL   [1s]

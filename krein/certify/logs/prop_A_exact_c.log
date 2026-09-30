@@ -1,0 +1,13 @@
+krein_prop_A_exact · N = 6, B = 3, blocks = 2, probe = None, part = c5,c1,toda
+  PASS  (c5) C_B Hbar_e C_B = diag_b(kappa_b C_b), kappa_b = tr(C_b (H_e)_bb C_b)/(B-1), vs all 36 permutations, e = 1..5
+  PASS  (c5) d_2,e (Proposition 3.2) = 1/2 delta^T Hhat_e delta, Hhat_e = C_B H_e C_B - diag_b(kappa_b C_b), exact
+  PASS  (c5) sample version: d_2,e^(S) = 1/2 delta^T Hhat_e^(S) delta for a sample of 7 permutations, exact
+  PASS  (c5) Delta_0 cancels: C_B (Omega_0 - mean_pi Omega_0) C_B = 0, exact
+  PASS  (c5) |d_2,e| <= Q_tot/2 ||Hhat_e|_U||_op, attained by the scaled top eigenvector (double)  ratios 88.12 13.07 27.26 17.87 5.99
+  PASS  (c1) referee counterexample (nodes 1,2,4; equal weights): Omega_1 - Omega_0 has rank 2, not 1  2x2 minor -50/9261; 1764*D = [[-32, -128, 160], [-128, 13, 115], [160, 115, -275]]
+  PASS  (c1) Omega_n - Omega_{n-1} = diag(q) - 2 D_u P_{n-1} D_u - q q^T, both families, n = 1..5  max|diff| = 0
+  PASS  (c1) |x^T dOmega x| <= sum q x^2 - (sum q x)^2: 2000 rational vectors  min slack = 0.000e+00
+  PASS  (toda) d/dtau L^m_e, L^l_e along eta' = lambda - (w.lambda/sum w) 1: equals g_e . lambda (string route), e = 1..5
+  PASS  (toda) d/dtau L^m_e, L^l_e along eta' = lambda: equals g_e . lambda (string route), e = 1..5
+  PASS  (toda) sum_j (g_e)_j = 0 for both telescopes (leverage sum rules), e = 1..5
+  => ALL PASS   [1s]

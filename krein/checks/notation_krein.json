@@ -1,0 +1,392 @@
+{
+  "meta": {
+    "project": "Krein-Projekt",
+    "version": "1.0",
+    "date": "2026-08",
+    "authority": "Einzige Wahrheit ueber Krein-Symbole. Serien-Symbole: notation.json (read-only Referenz). Bei Konflikt der Dokumente gilt README.md.",
+    "language_rule": "Englische Labels, deutsche Prosa (intern); Papers Englisch.",
+    "public_rule": "Interne Kuerzel (R*, W*, Ast *, Gen-2, KANON, Route A/B, Chladni) erscheinen NIE in Papers."
+  },
+  "decollision": {
+    "comment": "Verbindliche Umbenennungen Krein-intern -> Paper-oeffentlich (Grund: Kollision mit Serien-Notation).",
+    "eta -> nu": {
+      "internal": "\\hat{\\eta}, \\eta_{prim} (README R1-R30)",
+      "public": "\\hat{\\nu}, \\nu_{\\mathrm{prim}}",
+      "reason": "Serien-eta = Spektralgroesse (T9.4) und eta_ren (Paper 3/4).",
+      "status": "VERBINDLICH"
+    },
+    "zeta_k -> c_k": {
+      "internal": "\\zeta_k (S-Bruch-Koeffizienten)",
+      "public": "c_k",
+      "reason": "Kollision mit zeta(s) und Stieltjes-Konstanten (R20).",
+      "status": "VERBINDLICH weg von zeta_k; Zielsymbol = Community-Standard (Eckhardt/Wall-Check im Sprint, FINAL R40)",
+      "not_confused_with": [
+        "c_p (Serie: Phasorgewichte sqrt(V_p), Paper 3/4)",
+        "Stieltjes-Konstanten gamma_n"
+      ]
+    },
+    "G -> nablaF": {
+      "internal": "G (Gradient der log-Saitenkoordinaten)",
+      "public": "\\nabla F",
+      "reason": "Serien-G = Gauss-Phasorensumme (notation.json operators).",
+      "status": "VERBINDLICH"
+    },
+    "T_r -> L_r": {
+      "internal": "T_r (Leverage-Teleskope)",
+      "public": "\\mathcal{L}_r",
+      "reason": "Serien-T = Loop-Operator (Paper 3); T_r zu nah.",
+      "status": "VERBINDLICH"
+    }
+  },
+  "measures_and_spectra": {
+    "gamma_j": {
+      "latex": "\\gamma_j",
+      "description": "Ordinate der j-ten nichttrivialen Nullstelle (Literatur-Standard, unveraenderlich)",
+      "source": "zeros_cache.json (RS via mpmath, 45 Stellen)"
+    },
+    "rho_j": {
+      "latex": "\\rho_j",
+      "description": "Nichttriviale Nullstelle 1/2 + i gamma_j (Literatur-Standard, unveraenderlich)"
+    },
+    "lambda_j": {
+      "latex": "\\lambda_j = \\gamma_j^2",
+      "description": "Knoten des Nullstellenmasses; Traeger auf (0,infty) = Stieltjes-Klasse",
+      "not_confused_with": [
+        "Liouville lambda(n)"
+      ]
+    },
+    "w_j": {
+      "latex": "w_j \\propto 1/|\\zeta'(\\rho_j)|^2",
+      "description": "de-Branges-Gewichte, normiert sum w_j = 1",
+      "source": "zprime_cache.json"
+    },
+    "mu_Z": {
+      "latex": "\\mu_Z = \\sum_j w_j \\delta_{\\gamma_j^2}",
+      "description": "Nullstellenmass (Krein-Input)",
+      "not_confused_with": [
+        "Serie: mu_P, mu_A (Masse der d_BL-Distanz, Paper 9) -- dichteste Kollisionszone im Verbindungspapier"
+      ]
+    },
+    "mu_j_second": {
+      "latex": "\\mu_j",
+      "description": "Zweites Spektrum: Nullstellen der Weyl-Funktion W_N = Eigenwerte von J^(1), striktes Interlacing. Bei w==1 EXAKT (endlich, unbedingt): W_N = -p_N'/p_N mit p_N(z) = prod (z - lambda_j), also mu_j = Nullstellen von p_N'; positive stationaere Punkte von P_N(t) = prod(1 - t^2/gamma_j^2) sind t_j = gamma_max sqrt(mu_j). Der Vergleich mit den stationaeren Punkten von Xi ist NUMERISCH (Trunkationsbias 6.4 +- 1.6 %, R17) -- keine globale Identifikation ohne RH (Reviewer H3, R107).",
+      "not_confused_with": [
+        "mu_Z (Mass)",
+        "Moebius mu(n)"
+      ]
+    },
+    "theta_j": {
+      "latex": "\\theta_j \\in (0,1)",
+      "description": "Interlacing-Position des zweiten Spektrums in der lokalen Luecke; tail-frei, beschraenkt (R17; W4-Ast E)",
+      "not_confused_with": [
+        "Serie: theta_B (Spurformel/Beurling-Kontext)"
+      ]
+    }
+  },
+  "string_objects": {
+    "l_r": {
+      "latex": "l_r",
+      "description": "Saitenlaengen (Krein), r = 0..N-1; rechtes Ende fest"
+    },
+    "m_r": {
+      "latex": "m_r",
+      "description": "Saitenmassen (Krein), r = 0..N-1 (nullbasiert, B6-Beschluss R44); Skalenfix sum m = beta_0 = s_0 (quotienteninvariant)"
+    },
+    "d_k": {
+      "latex": "d_k",
+      "description": "Jacobi-Diagonale (RKPW-Output)",
+      "not_confused_with": [
+        "Serie: d_BL (Bounded-Lipschitz-Distanz, Paper-9-Anker)"
+      ]
+    },
+    "o_k": {
+      "latex": "o_k = 1/(l_k \\sqrt{m_k m_{k+1}})",
+      "description": "Jacobi-Nebendiagonale = woertliche INTRA-Kopplungskonstanten (R28b)"
+    },
+    "J1": {
+      "latex": "J^{(1)}",
+      "description": "Getrunkte Jacobi-Matrix (erste Zeile/Spalte entfernt); Eigenwerte = zweites Spektrum"
+    },
+    "W_z": {
+      "latex": "W(z) = \\sum_j w_j/(\\lambda_j - z)",
+      "description": "Weyl-Funktion des Masses",
+      "not_confused_with": [
+        "Serie: W_1 (Operator, Papers 5-7)",
+        "Krein-intern: Fenster W1-W4 (nie in Papers)"
+      ]
+    }
+  },
+  "hankel_and_cf": {
+    "s_k": {
+      "latex": "s_k = \\sum_j w_j \\lambda_j^k",
+      "description": "Momente des Masses",
+      "not_confused_with": [
+        "Serien-S_k"
+      ]
+    },
+    "Delta_r": {
+      "latex": "\\Delta_r, \\Delta'_r",
+      "description": "Hankel-Determinanten der Momente (shift 0 bzw. 1); Delta_{-1} = Delta'_{-1} = 1",
+      "not_confused_with": [
+        "Serie: Delta_disc, Delta_0 (Paper-9-Spurformel)"
+      ]
+    },
+    "c_k": {
+      "latex": "c_k",
+      "description": "S-Kettenbruch-Koeffizienten (Lemma 0: Hankel-Quotienten). Siehe decollision.zeta_k",
+      "status": "ENTSCHIEDEN (R41, Blaupausen-Regel): deklarierte Eigennotation ('we write c_k'); kein Community-Standard (Eckhardt: l,omega,upsilon; Wall: k_p -> c_p in Kontraktion); Fussnote zu Wall Pflicht; c_p-Flag bleibt fuers Verbindungspapier | R109: Verbindungspapier gestrichen (R77) -> c_p-Flag GESCHLOSSEN; Krein-Paper 2 benutzt c_k (Toda-Identitaet §6) und importiert kein Serien-c_p."
+    }
+  },
+  "observables_satz1": {
+    "nu_hat": {
+      "latex": "\\hat{\\nu}",
+      "description": "K-Nachbar-Log-Abstandssumme, blockzentriert, Faktor -2 (Drift-/Gewichtsobservable; intern historisch eta_hat)",
+      "params": "K = 25, BS = 25"
+    },
+    "nu_prim": {
+      "latex": "\\nu_{\\mathrm{prim}}",
+      "description": "Explizite-Formel-Naeherung von nu_hat via Primsummen (GHK-Bruecke, 91%)"
+    },
+    "nablaF": {
+      "latex": "\\nabla F",
+      "description": "Gradient der log-Saitenkoordinaten nach den Gewichten (Satz I; Money-Test 0.999940)"
+    },
+    "L_r": {
+      "latex": "\\mathcal{L}^{m}_{r}, \\mathcal{L}^{\\ell}_{r}",
+      "description": "Leverage-Teleskope: Massenteleskop L^m_r = log(m_r/m_0), Laengenteleskop L^l_r = log(l_r/l_0); Makros \\Lmass / \\Llen",
+      "not_confused_with": [
+        "\\mathcal{L}^{m}_{r} vs \\mathcal{L}^{\\ell}_{r} -- Hochindex ist NICHT optional, beide Familien sind verschieden",
+        "Serie: T = Loop-Operator (Paper 3); L ohne Hochindex wird nicht verwendet"
+      ],
+      "status": "ENTSCHIEDEN (FINAL 4, Ali 20.09.2026): superskriptierte Varianten sind die Norm (R60)"
+    },
+    "H_F": {
+      "latex": "H_F",
+      "description": "Hesse: H[T_e] + (diag pi - pi pi^T) - Softmax-Kovarianz (R23; 5.1e-6)",
+      "not_confused_with": [
+        "Serie: H_str, H_null (Hilbertraeume; werden im Verbindungspapier zitiert)"
+      ]
+    },
+    "softmax_weights": {
+      "latex": "\\pi, \\sigma_r",
+      "description": "Softmax-Gewichte im Satz-I-Kalkuel",
+      "not_confused_with": [
+        "Kreiszahl pi (Kontext)",
+        "Serien-sigma (Feldstaerke-Parameter T(sigma))",
+        "Serie: pi_B(x) (Beurling-Zaehlfunktion; relevant ab Ast P/Beurling-Schicht)"
+      ],
+      "status": "Kollision nur im Verbindungspapier relevant; dort pruefen"
+    }
+  },
+  "coupling_inter": {
+    "comment": "Serien-Objekte, read-only; Krein-Texte ZITIEREN (Paper 3/4), definieren nicht neu.",
+    "Phi": {
+      "latex": "\\Phi: H_{str} \\to H_{null}",
+      "description": "Gram-Feder; (a_p)_k = e^{-eps^2 gamma_k^2/2} sin(gamma_k log p); KANON erzwingt sin",
+      "source": "Serie Paper 3"
+    },
+    "T_loop": {
+      "latex": "T = \\Phi^*\\Phi",
+      "description": "LOOP-Operator, primseitig (= Gram der Phasorfamilie)",
+      "source": "Serie Paper 3"
+    },
+    "T_tilde": {
+      "latex": "\\tilde{T} = \\Phi\\Phi^*",
+      "description": "RESONANZ-Operator (Tehrani-Operator), nullstellenseitig",
+      "source": "Serie Paper 4"
+    },
+    "gen2": {
+      "latex": "T', \\tilde{T}'",
+      "description": "Zweite Generation mit gemessenen Intra-Gewichten (R28g)",
+      "status": "PREREGISTERED; Designwahl MUSS praeregistriert werden (R28h)",
+      "not_confused_with": [
+        "Serie: tilde{T}_Lambda existiert bereits -- Gen-2-Namenswahl muss T'-Notation gegen T_Lambda abgrenzen"
+      ]
+    },
+    "public_language": "Papers: 'frequency-locked structure'; NIEMALS 'resonance system' (HP-Anklang). 'Resonanz' ist Binnensprache."
+  },
+  "windows_and_params": {
+    "W2": {
+      "value": "Nullstellen #1001-1500",
+      "description": "Kernfenster, N = 500"
+    },
+    "W4": {
+      "value": "Nullstellen #1531-2030",
+      "description": "UNBERUEHRT bis PREREG_W4.md FINAL"
+    },
+    "BS": {
+      "value": 25
+    },
+    "K": {
+      "value": 25
+    },
+    "cut": {
+      "value": "0.85 N"
+    },
+    "dps": {
+      "value": "80 (measure_to_string); exakt Q fuer Beweisbausteine"
+    },
+    "seeds": {
+      "value": "700+s (permB), 2000+sd (GUE eigene), 3000+sd (GUE fair)"
+    }
+  },
+  "forbidden_patterns": {
+    "comment": "Regex-Verbote fuer Krein-Paper-tex (verify_krein.py). Interne Kuerzel + Sprachregelungen + Alt-Symbole.",
+    "internal_labels": [
+      "\\bAst [A-EP]\\b",
+      "\\bGen-2\\b",
+      "\\bKANON\\b",
+      "\\bRoute [AB]\\b",
+      "\\bChladni\\b",
+      "\\bW4\\b",
+      "\\bW\\\\infty\\b",
+      "\\bSprint\\b",
+      "\\bSSOT\\b",
+      "\\bR2[0-9][a-h]?\\b"
+    ],
+    "language": [
+      "resonance system",
+      "Resonanzsystem",
+      "evidence for (the )?(Riemann Hypothesis|RH)",
+      "RH-Evidenz",
+      "Hilbert-Polya (model|operator) (for|of) zeta"
+    ],
+    "old_symbols_in_krein_tex": [
+      "\\\\zeta_k",
+      "\\\\hat\\{\\\\eta\\}",
+      "\\\\eta_\\{prim",
+      "T_r\\b"
+    ],
+    "negative_probe_rule": "Jeder Pattern-Check braucht eine dokumentierte Negativ-Probe (verify_krein.py)."
+  },
+  "series_coordination": {
+    "audit_date": "2026-08",
+    "method": "Rekursiver Symbolkern-Abgleich notation_krein.json (27 Kerne) gegen Serien-notation.json (189 Kerne); Skript in R32b-Runde",
+    "result": "17 gemeinsame Kerne. Triage: 5 Identitaeten (Phi, T, T_tilde, gamma, rho -- Krein zitiert Serie), 2 bereits geflaggt (c_k/c_p, sigma_r/sigma), 8 NEU geflaggt (Delta, W, H, mu, pi_B, theta_B, d, T_tilde_Lambda) -- alle durch Subscript-Disziplin beherrschbar, not_confused_with eingetragen",
+    "hotspot": "Verbindungspapier = dichteste Zone (beide Notationswelten koexistieren): mu_Z|mu_P, H_F|H_str, W(z)|W_1, Delta_r|Delta_disc, pi|pi_B, theta_j|theta_B dort mit besonderer Sorgfalt",
+    "rule": "Symbol-Vergabe-Pruefung 2 (MPI par.8) prueft ab jetzt maschinell gegen BEIDE Dateien; verify_krein.py implementiert den Abgleich als Gate-Check"
+  },
+  "public_names": {
+    "de_Branges_Gewichte": {
+      "intern": "de-Branges-Gewichte w ~ 1/|zeta'(rho)|^2 (MPI par.7)",
+      "oeffentlich": "reciprocal squared-derivative weights w_j = 1/|zeta'(rho_j)|^2",
+      "grund": "DR-Nachlese R94 (beide Laeufe): de-Branges-Samplinggewichte enthalten eine Begleitfunktion B und setzen Existenz des Raums voraus (Lagarias); Zuschreibung unsicher -> deskriptiv benennen"
+    }
+  },
+  "paper2_krein_symbols": {
+    "comment": "Binnensymbole des Krein-Papers (v0.1, R103); fuenf Pruefungen MPI par.8",
+    "E2_E3": {
+      "latex": "\\mathcal{E}_2[A],\\ \\mathcal{E}_3[T]",
+      "description": "exakte Permutationsmittel der quadratischen bzw. kubischen Form ueber Blockpermutationen (Prop. 3.2)",
+      "not_confused_with": "E_pi (Erwartung ueber Pi_B, E mit Index)"
+    },
+    "Pi_B": {
+      "latex": "\\Pi_B",
+      "description": "Gruppe der Blockpermutationen (Produkt von n_B Kopien von S_B)",
+      "not_confused_with": "pi = einzelne Blockpermutation; Kreiszahl wird ausgeschrieben"
+    },
+    "D_e": {
+      "latex": "D_e",
+      "description": "Drift des Massenteleskops L^m_e gegen Blockpermutationen (Def. 3.1); D_e^{(S)} mit endlicher Stichprobe S",
+      "not_confused_with": "D(cut)/D_tm/D^L (interne Namen derselben Groesse in Gauges); Delta_n (Hankel); SERIE: D = renormierte Energiesumme (Paper 2), D_a/D^can Diagonalnormmatrix (Paper 3/4), D_SEL, D_kappa -- im Krein-Paper stets mit Index e und als Drift definiert (Def. 3.1)"
+    },
+    "Q_b_M_b": {
+      "latex": "Q_b,\\ M_b",
+      "description": "zweites bzw. drittes Blockmoment des blockzentrierten Felds delta",
+      "not_confused_with": "Q = ONP-Tabelle (Skripte); M = Massenfunktion kontinuierlicher Saiten (Denkraum); SERIE: Q(u), Q_osc (Spurformel, Paper 5/6) -- im Krein-Paper stets Q_b mit Blockindex"
+    },
+    "windows_public": {
+      "latex": "\\text{window I--IV}",
+      "description": "oeffentliche Fensternamen: I = #26-525, II = #501-1000, III = #1001-1500, IV = #1531-2030; entspricht NICHT der internen Zaehlung (W1' = I, W3 = II, W2 = III, W4 = IV)",
+      "not_confused_with": "interne W1'-W4 (nie im Paper)"
+    },
+    "triage_R103": "D und Q kollidieren mit Serienobjekten (Energiesumme D; Q(u)/Q_osc der Spurformel); beide im Krein-Paper nur indiziert (D_e, Q_b) und mit not_confused_with registriert -> als Kerne triagiert (REGISTERED_KERNS verify_krein R103)",
+    "Gamma_n": {
+      "latex": "\\Gamma_n",
+      "description": "Gram-Matrix (n+1)x(n+1) der Momente, Gamma_n = sum_j w_j v_j v_j^T, det Gamma_n = Delta_n (Krein-Paper v0.3, N4 Zyklus 2)",
+      "not_confused_with": "gamma_j (Ordinaten); SERIE: Gamma_p(eps) (Paper 3/4); Gamma-Funktion (nur im archimedischen Faktor, nicht im Paper)"
+    },
+    "Omega_n": {
+      "latex": "\\Omega_n^{(0)},\\ \\Omega_n^{(1)}",
+      "description": "N x N Hesse von log Delta_n bzw. log Delta'_n in eta: Omega_n = diag(l_n) - P_n o P_n; Update Omega_n - Omega_{n-1} = diag(q) - 2 D_u P_{n-1} D_u - q q^T (NICHT Rang eins; Rang eins hat P_n - P_{n-1})",
+      "not_confused_with": "omega (keine Belegung); H_e (Teleskop-Hesse)"
+    },
+    "calP_n": {
+      "latex": "\\mathcal{P}_n",
+      "description": "orthogonale Projektion diag(sqrt w) K_n diag(sqrt w), P_n^2 = P_n, Diagonale = Leverages; P_n - P_{n-1} = u u^T (Rang eins)",
+      "not_confused_with": "P_N(t) = prod(1 - t^2/gamma_j^2) (Lemma 4.1); SERIE: P(kappa); p (Primzahl)"
+    },
+    "H_e": {
+      "latex": "H_e",
+      "description": "Hesse des Massenteleskops L^m_e: H_e = Omega^(0)_0 - Omega^(0)_{e-1} - Omega^(0)_e + 2 Omega^(1)_{e-1}; Hhat_e = C_B(H_e - Hbar_e)C_B (Korollar 3.4(ii) ab v0.4)",
+      "not_confused_with": "H_n (in v0.1/v0.2 fuer die Gram-Matrix -- abgeloest durch Gamma_n); SERIE: keine H-Belegung im Kernbestand"
+    },
+    "triage_R108": "Gamma, Omega, P kollidieren optisch/namentlich mit Serienobjekten (Gamma_p(eps), P(kappa)); im Krein-Paper stets mit Index n bzw. kalligraphisch; not_confused_with eingetragen (Sprint K7, fuenf Pruefungen)",
+    "t_Xi_j": {
+      "latex": "t^{\\Xi}_j",
+      "description": "stationaerer Punkt der vollendeten Zeta-Funktion Xi in der Luecke (gamma_j, gamma_{j+1}) (Nullstelle von Xi'/Xi), §4.4",
+      "not_confused_with": "t_j = gamma_max sqrt(mu_j) (Lemma 4.1); bar t_j (glatte Hoehen, §4.3); tau (Toda-Zeit); tau* (BLS-Trunkation); t (Amplitude, §3)"
+    },
+    "bar_t_j": {
+      "latex": "\\bar t_j",
+      "description": "glatte Hoehen der eingefrorenen Vorhersage, bar t_j = bar N^{-1}(j - 1/2) (§4.3) -- R109: vorher t_j, Doppelbelegung mit Lemma 4.1 behoben",
+      "not_confused_with": "t_j (Lemma 4.1); bar N (glatte Zaehlfunktion)"
+    },
+    "C_B_U": {
+      "latex": "C_B,\\ U = \\operatorname{ran} C_B",
+      "description": "orthogonale Blockzentrierung und ihr Bild (blockzentrierte Felder), Kor. 3.4(ii)",
+      "not_confused_with": "C_e(delta) (kubische Form); c_k (S-Bruch); SERIE: C(t) = Re D_kappa -- im Krein-Paper C stets indiziert (C_B, C_b, C_e)"
+    },
+    "R_pi": {
+      "latex": "R_\\pi",
+      "description": "Permutationsmatrix, R_pi delta = delta o pi",
+      "not_confused_with": "R(k) (Autokovarianz, §4.3); R_rm/R_prim (Vorhersagekurven); SERIE: R(u) (Spurformel), R_{p,N}^inf (Phasor-Trunkation) -- im Krein-Paper R nur als R_pi (Permutation) und R(k) (Autokovarianz, eigenes Argument k)"
+    },
+    "Hbar_Hhat": {
+      "latex": "\\bar H_e,\\ \\widehat H_e,\\ \\widehat H_e^{(S)}",
+      "description": "Gruppenmittel E_pi R^T H_e R; zentrierte Differenz C_B(H_e - Hbar_e)C_B; Stichprobenversion",
+      "not_confused_with": "H_e (Teleskop-Hesse); bar eta (Blockmittel)"
+    },
+    "kappa_eb": {
+      "latex": "\\kappa_{e,b}",
+      "description": "Blockspur-Faktor tr(C_b (H_e)_bb C_b)/(B-1)",
+      "not_confused_with": "SERIE: kappa (Primzahlschranke, Paper 3/4) -- im Krein-Paper stets doppelt indiziert"
+    },
+    "Q_tot": {
+      "latex": "Q_{\\mathrm{tot}}",
+      "description": "Gesamtenergie sum_b Q_b des blockzentrierten Felds",
+      "not_confused_with": "Q_b (Blockmoment)"
+    },
+    "q_Du": {
+      "latex": "q = u\\circ u,\\ D_u",
+      "description": "Leverage-Zuwaechse ell_n - ell_{n-1} und diag(u) im Hesse-Inkrement (Bemerkung nach Kor. 3.4)",
+      "not_confused_with": "q_j (v0.3, entfallen); p (Primzahl); SERIE: q_j (Paper 4 §5.1, Modenbeitrag) -- im Krein-Paper q als Vektor der Leverage-Zuwaechse ohne Index"
+    },
+    "nu_PX": {
+      "latex": "\\nu_{P,X}",
+      "description": "endliches Primmass sum_{2<=n<=X, Lambda(n)>0} Lambda(n) n^{-1/2} delta_{log n} (§6)",
+      "not_confused_with": "nu (Mass allgemein); hat nu, nu_prim (Felder, §4)"
+    },
+    "tau_Toda": {
+      "latex": "\\tau",
+      "description": "Zeit des spektralen Toda-Flusses w_j(tau) ~ w_j(0) e^{tau lambda_j} (§6)",
+      "not_confused_with": "tau* (BLS-Trunkationszeit, §4.3); t (Amplitude)"
+    },
+    "xi_Xi": {
+      "latex": "\\xi,\\ \\Xi",
+      "description": "vollendete Zeta-Funktion xi(s) und Xi(t) = xi(1/2 + it) -- Literaturstandard (Riemann)",
+      "not_confused_with": "xi (keine weitere Belegung im Paper)"
+    },
+    "triage_R109": "C, R, kappa, q kollidieren namentlich mit Serienobjekten (C(t), R(u)/R_{p,N}, kappa, q_j); im Krein-Paper stets indiziert bzw. mit eigenem Argument, not_confused_with eingetragen; Kerne in REGISTERED_KERNS (R109)",
+    "R_c": {
+      "latex": "R_c",
+      "description": "oberer bidiagonaler Faktor J = R_c^T R_c mit (R_c)_rr = sqrt(c_{2r+1}), (R_c)_{r,r+1} = sqrt(c_{2r+2}); Christoffel-Transformation R_c R_c^T (Beweis Prop. 6.1)",
+      "not_confused_with": "R_pi (Permutation); R(k) (Autokovarianz); SERIE: R(u), R_{p,N}"
+    },
+    "q_n": {
+      "latex": "q_n,\\ q_{n,j}",
+      "description": "Leverage-Zuwaechse q_n = ell_n - ell_{n-1} (Vektor) mit Eintraegen q_{n,j} (Bemerkung nach Kor. 3.4; ersetzt das unindizierte q)",
+      "not_confused_with": "SERIE: q_j (Paper 4 §5.1)"
+    }
+  }
+}

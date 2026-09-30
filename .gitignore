@@ -3,17 +3,40 @@ venvs/
 venv/
 .venv/
 
-# output of run_all.sh (the committed reference logs are satz1/logs/)
+# output of the run_all.sh scripts (committed reference logs: satz1/logs/, krein/certify/logs/)
 runlogs/
 
 # Python
 __pycache__/
 *.pyc
 
-# LaTeX build files next to the paper -- NOT satz1/logs/*.log
+# LaTeX build files next to the papers -- NOT satz1/logs/*.log, NOT krein/certify/logs/*.log
 satz1/*.aux
 satz1/*.log
 satz1/*.out
 satz1/*.synctex.gz
 satz1/*.fls
 satz1/*.fdb_latexmk
+krein/paper/*.aux
+krein/paper/*.log
+krein/paper/*.out
+krein/paper/*.synctex.gz
+krein/paper/*.fls
+krein/paper/*.fdb_latexmk
+
+# resumable chunk state of krein/drift/krein_sample3_run.py (intermediate, never committed)
+*_s3state.npz
+
+# output of the run_all.sh scripts (committed reference logs: satz1/logs/, krein/certify/logs/)
+runlogs/
+krein/run_output/
+
+
+# outputs of krein scripts run directly from krein/ instead of via run_all.sh
+krein/worlds/*.npz
+krein/worlds_r10c/
+krein/worlds_w4/
+krein/logs/
+krein/figures/
+krein/bls/
+krein/*.json

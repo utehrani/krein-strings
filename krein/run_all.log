@@ -1,0 +1,1402 @@
+(.venv) [utehrani@linux krein]$  ./run_all.sh --full-only
+verify_krein · prepush (paper/krein_v1_0.tex, README.md)
+  PASS
+[zeta_etahat] Ordinaten #976-#1525 gelesen (W4-Waechter: max #1525 < #1531)
+    zeta_etahat: permB 8/32 [32s]
+    zeta_etahat: permB 16/32 [59s]
+    zeta_etahat: permB 24/32 [85s]
+    zeta_etahat: permB 32/32 [112s]
+zeta_etahat: sigma(eta)=1.023958 PR=169.5 | z_tm=13.8946 (32/32) z_can=13.8946 (32/32) |dz|=4.23e-12 | D_tm(cut)=+0.8316 D_L(cut)=-0.2073 delta=+1.0389 | sum m = 1.000000000000
+[gue/matched] sigma(eta_hat_zeta) = 1.023957987978
+    gue_matched_sd00: permB 8/32 [39s]
+    gue_matched_sd00: permB 16/32 [76s]
+    gue_matched_sd00: permB 24/32 [102s]
+    gue_matched_sd00: permB 32/32 [125s]
+  seed 3000: sigma_raw=1.903548 scale=0.537921 sigma_nach=1.023957987978 polyfit-Warnungen=[]
+gue_matched_sd00: sigma(eta)=1.023958 PR=127.8 | z_tm=20.0141 (32/32) z_can=20.0141 (32/32) |dz|=5.62e-12 | D_tm(cut)=+2.0265 D_L(cut)=-0.2358 delta=+2.2623 | sum m = 1.000000000000
+  [126s]
+    gue_matched_sd01: permB 8/32 [26s]
+    gue_matched_sd01: permB 16/32 [48s]
+    gue_matched_sd01: permB 24/32 [71s]
+    gue_matched_sd01: permB 32/32 [95s]
+  seed 3001: sigma_raw=2.227923 scale=0.459602 sigma_nach=1.023957987978 polyfit-Warnungen=[]
+gue_matched_sd01: sigma(eta)=1.023958 PR=125.7 | z_tm=26.1845 (32/32) z_can=26.1845 (32/32) |dz|=6.70e-12 | D_tm(cut)=+1.2383 D_L(cut)=-0.2918 delta=+1.5301 | sum m = 1.000000000000
+  [96s]
+    gue_matched_sd02: permB 8/32 [26s]
+    gue_matched_sd02: permB 16/32 [49s]
+    gue_matched_sd02: permB 24/32 [72s]
+    gue_matched_sd02: permB 32/32 [96s]
+  seed 3002: sigma_raw=1.885835 scale=0.542973 sigma_nach=1.023957987978 polyfit-Warnungen=[]
+gue_matched_sd02: sigma(eta)=1.023958 PR=99.3 | z_tm=18.0700 (32/32) z_can=18.0700 (32/32) |dz|=7.52e-12 | D_tm(cut)=+2.8854 D_L(cut)=-0.1978 delta=+3.0832 | sum m = 1.000000000000
+  [96s]
+    gue_matched_sd03: permB 8/32 [26s]
+    gue_matched_sd03: permB 16/32 [48s]
+    gue_matched_sd03: permB 24/32 [71s]
+    gue_matched_sd03: permB 32/32 [94s]
+  seed 3003: sigma_raw=2.048990 scale=0.499738 sigma_nach=1.023957987978 polyfit-Warnungen=[]
+gue_matched_sd03: sigma(eta)=1.023958 PR=155.2 | z_tm=28.5657 (32/32) z_can=28.5657 (32/32) |dz|=1.19e-11 | D_tm(cut)=+1.9195 D_L(cut)=-0.2032 delta=+2.1226 | sum m = 1.000000000000
+  [94s]
+    gue_matched_sd04: permB 8/32 [26s]
+    gue_matched_sd04: permB 16/32 [51s]
+    gue_matched_sd04: permB 24/32 [73s]
+    gue_matched_sd04: permB 32/32 [96s]
+  seed 3004: sigma_raw=2.015546 scale=0.508030 sigma_nach=1.023957987978 polyfit-Warnungen=[]
+gue_matched_sd04: sigma(eta)=1.023958 PR=211.5 | z_tm=25.1177 (32/32) z_can=25.1177 (32/32) |dz|=5.90e-12 | D_tm(cut)=+1.3040 D_L(cut)=-0.3810 delta=+1.6851 | sum m = 1.000000000000
+  [96s]
+    gue_matched_sd05: permB 8/32 [26s]
+    gue_matched_sd05: permB 16/32 [52s]
+    gue_matched_sd05: permB 24/32 [75s]
+    gue_matched_sd05: permB 32/32 [98s]
+  seed 3005: sigma_raw=2.280891 scale=0.448929 sigma_nach=1.023957987978 polyfit-Warnungen=[]
+gue_matched_sd05: sigma(eta)=1.023958 PR=120.3 | z_tm=22.6927 (32/32) z_can=22.6927 (32/32) |dz|=2.01e-11 | D_tm(cut)=+0.2665 D_L(cut)=-0.3268 delta=+0.5933 | sum m = 1.000000000000
+  [98s]
+    gue_matched_sd06: permB 8/32 [27s]
+    gue_matched_sd06: permB 16/32 [50s]
+    gue_matched_sd06: permB 24/32 [73s]
+    gue_matched_sd06: permB 32/32 [95s]
+  seed 3006: sigma_raw=2.096861 scale=0.488329 sigma_nach=1.023957987978 polyfit-Warnungen=[]
+gue_matched_sd06: sigma(eta)=1.023958 PR=188.2 | z_tm=25.7396 (32/32) z_can=25.7396 (32/32) |dz|=2.24e-13 | D_tm(cut)=+1.2650 D_L(cut)=-0.2041 delta=+1.4691 | sum m = 1.000000000000
+  [96s]
+    gue_matched_sd07: permB 8/32 [26s]
+    gue_matched_sd07: permB 16/32 [49s]
+    gue_matched_sd07: permB 24/32 [71s]
+    gue_matched_sd07: permB 32/32 [94s]
+  seed 3007: sigma_raw=2.190984 scale=0.467351 sigma_nach=1.023957987978 polyfit-Warnungen=[]
+gue_matched_sd07: sigma(eta)=1.023958 PR=162.8 | z_tm=22.5396 (32/32) z_can=22.5396 (32/32) |dz|=5.58e-12 | D_tm(cut)=+1.0134 D_L(cut)=-0.4379 delta=+1.4513 | sum m = 1.000000000000
+  [94s]
+    gue_matched_sd08: permB 8/32 [26s]
+    gue_matched_sd08: permB 16/32 [49s]
+    gue_matched_sd08: permB 24/32 [72s]
+    gue_matched_sd08: permB 32/32 [95s]
+  seed 3008: sigma_raw=2.057897 scale=0.497575 sigma_nach=1.023957987978 polyfit-Warnungen=[]
+gue_matched_sd08: sigma(eta)=1.023958 PR=145.2 | z_tm=19.9516 (32/32) z_can=19.9516 (32/32) |dz|=2.98e-12 | D_tm(cut)=+1.2703 D_L(cut)=-0.2573 delta=+1.5277 | sum m = 1.000000000000
+  [96s]
+    gue_matched_sd09: permB 8/32 [26s]
+    gue_matched_sd09: permB 16/32 [49s]
+    gue_matched_sd09: permB 24/32 [72s]
+    gue_matched_sd09: permB 32/32 [95s]
+  seed 3009: sigma_raw=2.324639 scale=0.440480 sigma_nach=1.023957987978 polyfit-Warnungen=[]
+gue_matched_sd09: sigma(eta)=1.023958 PR=161.1 | z_tm=26.0479 (32/32) z_can=26.0479 (32/32) |dz|=5.76e-12 | D_tm(cut)=+2.7693 D_L(cut)=-0.3643 delta=+3.1336 | sum m = 1.000000000000
+  [96s]
+    gue_matched_sd10: permB 8/32 [26s]
+    gue_matched_sd10: permB 16/32 [51s]
+    gue_matched_sd10: permB 24/32 [74s]
+    gue_matched_sd10: permB 32/32 [97s]
+  seed 3010: sigma_raw=1.979504 scale=0.517280 sigma_nach=1.023957987978 polyfit-Warnungen=[]
+gue_matched_sd10: sigma(eta)=1.023958 PR=210.1 | z_tm=20.2973 (32/32) z_can=20.2973 (32/32) |dz|=8.83e-12 | D_tm(cut)=+0.2480 D_L(cut)=-0.3175 delta=+0.5655 | sum m = 1.000000000000
+  [97s]
+    gue_matched_sd11: permB 8/32 [26s]
+    gue_matched_sd11: permB 16/32 [49s]
+    gue_matched_sd11: permB 24/32 [72s]
+    gue_matched_sd11: permB 32/32 [95s]
+  seed 3011: sigma_raw=2.296795 scale=0.445820 sigma_nach=1.023957987978 polyfit-Warnungen=[]
+gue_matched_sd11: sigma(eta)=1.023958 PR=209.5 | z_tm=29.2459 (32/32) z_can=29.2459 (32/32) |dz|=6.37e-12 | D_tm(cut)=+1.1090 D_L(cut)=-0.3982 delta=+1.5072 | sum m = 1.000000000000
+  [95s]
+    gue_matched_sd12: permB 8/32 [26s]
+    gue_matched_sd12: permB 16/32 [50s]
+    gue_matched_sd12: permB 24/32 [73s]
+    gue_matched_sd12: permB 32/32 [96s]
+  seed 3012: sigma_raw=2.284641 scale=0.448192 sigma_nach=1.023957987978 polyfit-Warnungen=[]
+gue_matched_sd12: sigma(eta)=1.023958 PR=182.5 | z_tm=22.2680 (32/32) z_can=22.2680 (32/32) |dz|=7.54e-12 | D_tm(cut)=+1.4075 D_L(cut)=-0.2258 delta=+1.6334 | sum m = 1.000000000000
+  [96s]
+    gue_matched_sd13: permB 8/32 [26s]
+    gue_matched_sd13: permB 16/32 [49s]
+    gue_matched_sd13: permB 24/32 [73s]
+    gue_matched_sd13: permB 32/32 [96s]
+  seed 3013: sigma_raw=2.294191 scale=0.446326 sigma_nach=1.023957987978 polyfit-Warnungen=[]
+gue_matched_sd13: sigma(eta)=1.023958 PR=149.1 | z_tm=25.8479 (32/32) z_can=25.8479 (32/32) |dz|=4.28e-12 | D_tm(cut)=+1.1303 D_L(cut)=-0.3834 delta=+1.5137 | sum m = 1.000000000000
+  [96s]
+    gue_matched_sd14: permB 8/32 [27s]
+    gue_matched_sd14: permB 16/32 [50s]
+    gue_matched_sd14: permB 24/32 [75s]
+    gue_matched_sd14: permB 32/32 [98s]
+  seed 3014: sigma_raw=1.964378 scale=0.521263 sigma_nach=1.023957987978 polyfit-Warnungen=[]
+gue_matched_sd14: sigma(eta)=1.023958 PR=181.9 | z_tm=17.0576 (32/32) z_can=17.0576 (32/32) |dz|=5.20e-12 | D_tm(cut)=+0.2577 D_L(cut)=-0.4600 delta=+0.7176 | sum m = 1.000000000000
+  [98s]
+    gue_matched_sd15: permB 8/32 [26s]
+    gue_matched_sd15: permB 16/32 [49s]
+    gue_matched_sd15: permB 24/32 [72s]
+    gue_matched_sd15: permB 32/32 [95s]
+  seed 3015: sigma_raw=2.143268 scale=0.477755 sigma_nach=1.023957987978 polyfit-Warnungen=[]
+gue_matched_sd15: sigma(eta)=1.023958 PR=103.8 | z_tm=22.1002 (32/32) z_can=22.1002 (32/32) |dz|=1.33e-12 | D_tm(cut)=+0.3503 D_L(cut)=-0.2896 delta=+0.6399 | sum m = 1.000000000000
+  [95s]
+    gue_matched_sd16: permB 8/32 [48s]
+    gue_matched_sd16: permB 16/32 [91s]
+    gue_matched_sd16: permB 24/32 [134s]
+    gue_matched_sd16: permB 32/32 [177s]
+  seed 3016: sigma_raw=1.998257 scale=0.512426 sigma_nach=1.023957987978 polyfit-Warnungen=[]
+gue_matched_sd16: sigma(eta)=1.023958 PR=193.0 | z_tm=21.5150 (32/32) z_can=21.5150 (32/32) |dz|=6.17e-12 | D_tm(cut)=+0.9870 D_L(cut)=-0.4768 delta=+1.4638 | sum m = 1.000000000000
+  [178s]
+    gue_mat
+    gue_matched_sd17: permB 16/32 [74s]
+    gue_matched_sd17: permB 24/32 [98s]
+    gue_matched_sd17: permB 32/32 [121s]
+  seed 3017: sigma_raw=2.190090 scale=0.467541 sigma_nach=1.023957987978 polyfit-Warnungen=[]
+gue_matched_sd17: sigma(eta)=1.023958 PR=160.5 | z_tm=13.7531 (32/32) z_can=13.7531 (32/32) |dz|=1.80e-12 | D_tm(cut)=+1.1673 D_L(cut)=-0.3661 delta=+1.5334 | sum m = 1.000000000000
+  [121s]
+    gue_matched_sd18: permB 8/32 [26s]
+    gue_matched_sd18: permB 16/32 [49s]
+    gue_matched_sd18: permB 24/32 [71s]
+    gue_matched_sd18: permB 32/32 [94s]
+  seed 3018: sigma_raw=2.091108 scale=0.489672 sigma_nach=1.023957987978 polyfit-Warnungen=[]
+gue_matched_sd18: sigma(eta)=1.023958 PR=168.1 | z_tm=18.9401 (32/32) z_can=18.9401 (32/32) |dz|=3.62e-12 | D_tm(cut)=+0.4038 D_L(cut)=-0.4351 delta=+0.8389 | sum m = 1.000000000000
+  [95s]
+    gue_matched_sd19: permB 8/32 [26s]
+    gue_matched_sd19: permB 16/32 [48s]
+    gue_matched_sd19: permB 24/32 [71s]
+    gue_matched_sd19: permB 32/32 [95s]
+  seed 3019: sigma_raw=2.143347 scale=0.477738 sigma_nach=1.023957987978 polyfit-Warnungen=[]
+gue_matched_sd19: sigma(eta)=1.023958 PR=187.2 | z_tm=18.5358 (32/32) z_can=18.5358 (32/32) |dz|=4.87e-13 | D_tm(cut)=+1.5247 D_L(cut)=-0.1318 delta=+1.6565 | sum m = 1.000000000000
+  [95s]
+    gue_matched_sd20: permB 8/32 [26s]
+    gue_matched_sd20: permB 16/32 [49s]
+    gue_matched_sd20: permB 24/32 [71s]
+    gue_matched_sd20: permB 32/32 [94s]
+  seed 3020: sigma_raw=1.980961 scale=0.516900 sigma_nach=1.023957987978 polyfit-Warnungen=[]
+gue_matched_sd20: sigma(eta)=1.023958 PR=207.0 | z_tm=19.2803 (32/32) z_can=19.2803 (32/32) |dz|=1.88e-11 | D_tm(cut)=+0.8963 D_L(cut)=-0.2302 delta=+1.1265 | sum m = 1.000000000000
+  [94s]
+    gue_matched_sd21: permB 8/32 [25s]
+    gue_matched_sd21: permB 16/32 [48s]
+    gue_matched_sd21: permB 24/32 [71s]
+    gue_matched_sd21: permB 32/32 [97s]
+  seed 3021: sigma_raw=2.170584 scale=0.471743 sigma_nach=1.023957987978 polyfit-Warnungen=[]
+gue_matched_sd21: sigma(eta)=1.023958 PR=194.6 | z_tm=28.3767 (32/32) z_can=28.3767 (32/32) |dz|=9.27e-13 | D_tm(cut)=+0.7764 D_L(cut)=-0.5368 delta=+1.3132 | sum m = 1.000000000000
+  [97s]
+    gue_matched_sd22: permB 8/32 [26s]
+    gue_matched_sd22: permB 16/32 [49s]
+    gue_matched_sd22: permB 24/32 [71s]
+    gue_matched_sd22: permB 32/32 [95s]
+  seed 3022: sigma_raw=2.131367 scale=0.480423 sigma_nach=1.023957987978 polyfit-Warnungen=[]
+gue_matched_sd22: sigma(eta)=1.023958 PR=189.1 | z_tm=23.5110 (32/32) z_can=23.5110 (32/32) |dz|=9.91e-12 | D_tm(cut)=+1.5089 D_L(cut)=-0.2155 delta=+1.7244 | sum m = 1.000000000000
+  [95s]
+    gue_matched_sd23: permB 8/32 [26s]
+    gue_matched_sd23: permB 16/32 [49s]
+    gue_matched_sd23: permB 24/32 [72s]
+    gue_matched_sd23: permB 32/32 [95s]
+  seed 3023: sigma_raw=2.120372 scale=0.482914 sigma_nach=1.023957987978 polyfit-Warnungen=[]
+gue_matched_sd23: sigma(eta)=1.023958 PR=150.3 | z_tm=24.7691 (32/32) z_can=24.7691 (32/32) |dz|=1.96e-11 | D_tm(cut)=+1.2599 D_L(cut)=-0.3228 delta=+1.5826 | sum m = 1.000000000000
+  [96s]
+    gue_matched_sd24: permB 8/32 [26s]
+    gue_matched_sd24: permB 16/32 [49s]
+    gue_matched_sd24: permB 24/32 [72s]
+    gue_matched_sd24: permB 32/32 [95s]
+  seed 3024: sigma_raw=2.271806 scale=0.450724 sigma_nach=1.023957987978 polyfit-Warnungen=[]
+gue_matched_sd24: sigma(eta)=1.023958 PR=146.9 | z_tm=9.8380 (32/32) z_can=9.8380 (32/32) |dz|=4.53e-12 | D_tm(cut)=+2.8271 D_L(cut)=-0.3195 delta=+3.1466 | sum m = 1.000000000000
+  [95s]
+    gue_matched_sd25: permB 8/32 [26s]
+    gue_matched_sd25: permB 16/32 [49s]
+    gue_matched_sd25: permB 24/32 [72s]
+    gue_matched_sd25: permB 32/32 [95s]
+  seed 3025: sigma_raw=2.106683 scale=0.486052 sigma_nach=1.023957987978 polyfit-Warnungen=[]
+gue_matched_sd25: sigma(eta)=1.023958 PR=219.6 | z_tm=25.9998 (32/32) z_can=25.9998 (32/32) |dz|=1.72e-11 | D_tm(cut)=+0.7267 D_L(cut)=-0.2858 delta=+1.0124 | sum m = 1.000000000000
+  [95s]
+    gue_matched_sd26: permB 8/32 [26s]
+    gue_matched_sd26: permB 16/32 [49s]
+    gue_matched_sd26: permB 24/32 [72s]
+    gue_matched_sd26: permB 32/32 [95s]
+  seed 3026: sigma_raw=2.261551 scale=0.452768 sigma_nach=1.023957987978 polyfit-Warnungen=[]
+gue_matched_sd26: sigma(eta)=1.023958 PR=154.3 | z_tm=15.5791 (32/32) z_can=15.5791 (32/32) |dz|=3.46e-12 | D_tm(cut)=+1.4301 D_L(cut)=-0.2789 delta=+1.7091 | sum m = 1.000000000000
+  [96s]
+    gue_matched_sd27: permB 8/32 [26s]
+    gue_matched_sd27: permB 16/32 [49s]
+    gue_matched_sd27: permB 24/32 [72s]
+    gue_matched_sd27: permB 32/32 [98s]
+  seed 3027: sigma_raw=2.126810 scale=0.481453 sigma_nach=1.023957987978 polyfit-Warnungen=[]
+gue_matched_sd27: sigma(eta)=1.023958 PR=136.8 | z_tm=20.3633 (32/32) z_can=20.3633 (32/32) |dz|=1.21e-12 | D_tm(cut)=+1.5362 D_L(cut)=-0.2852 delta=+1.8214 | sum m = 1.000000000000
+  [99s]
+    gue_matched_sd28: permB 8/32 [28s]
+    gue_matched_sd28: permB 16/32 [51s]
+    gue_matched_sd28: permB 24/32 [78s]
+    gue_matched_sd28: permB 32/32 [108s]
+  seed 3028: sigma_raw=2.332349 scale=0.439024 sigma_nach=1.023957987978 polyfit-Warnungen=[]
+gue_matched_sd28: sigma(eta)=1.023958 PR=162.0 | z_tm=20.4670 (32/32) z_can=20.4670 (32/32) |dz|=5.39e-12 | D_tm(cut)=+1.1345 D_L(cut)=-0.2852 delta=+1.4198 | sum m = 1.000000000000
+  [109s]
+    gue_matched_sd29: permB 8/32 [26s]
+    gue_matched_sd29: permB 16/32 [49s]
+    gue_matched_sd29: permB 24/32 [72s]
+    gue_matched_sd29: permB 32/32 [95s]
+  seed 3029: sigma_raw=2.162966 scale=0.473405 sigma_nach=1.023957987978 polyfit-Warnungen=[]
+gue_matched_sd29: sigma(eta)=1.023958 PR=218.0 | z_tm=19.8475 (32/32) z_can=19.8475 (32/32) |dz|=4.11e-12 | D_tm(cut)=+1.7203 D_L(cut)=-0.2578 delta=+1.9782 | sum m = 1.000000000000
+  [95s]
+    gue_matched_sd30: permB 8/32 [26s]
+    gue_matched_sd30: permB 16/32 [50s]
+    gue_matched_sd30: permB 24/32 [73s]
+    gue_matched_sd30: permB 32/32 [96s]
+  seed 3030: sigma_raw=2.240371 scale=0.457048 sigma_nach=1.023957987978 polyfit-Warnungen=[]
+gue_matched_sd30: sigma(eta)=1.023958 PR=172.0 | z_tm=25.0001 (32/32) z_can=25.0001 (32/32) |dz|=1.19e-11 | D_tm(cut)=+0.7011 D_L(cut)=-0.2863 delta=+0.9874 | sum m = 1.000000000000
+  [97s]
+    gue_matched_sd31: permB 8/32 [27s]
+    gue_matched_sd31: permB 16/32 [50s]
+    gue_matched_sd31: permB 24/32 [73s]
+    gue_matched_sd31: permB 32/32 [96s]
+  seed 3031: sigma_raw=2.212403 scale=0.462826 sigma_nach=1.023957987978 polyfit-Warnungen=[]
+gue_matched_sd31: sigma(eta)=1.023958 PR=195.6 | z_tm=22.7323 (32/32) z_can=22.7323 (32/32) |dz|=6.05e-12 | D_tm(cut)=+0.9238 D_L(cut)=-0.3894 delta=+1.3132 | sum m = 1.000000000000
+  [97s]
+[gue/semi/matched] sigma(eta_hat_zeta[semi]) = 1.023957987978
+    gue_semi_matched_sd00: permB 8/32 [48s]
+    gue_semi_matched_sd00: permB 16/32 [92s]
+    gue_semi_matched_sd00: permB 24/32 [136s]
+    gue_semi_matched_sd00: permB 32/32 [180s]
+  seed 3000: sigma_raw=1.901733 scale=0.538434 polyfit-Warnungen=[]
+gue_semi_matched_sd00: sigma(eta)=1.023958 PR=127.6 | z_tm=19.7622 (32/32) z_can=19.7622 (32/32) |dz|=8.88e-13 | D_tm(cut)=+2.0511 D_L(cut)=-0.2553 delta=+2.3064 | sum m = 1.000000000000
+  [181s]
+    gue_semi_matched_sd01: permB 8/32 [55s]
+    gue_semi_matched_sd01: permB 16/32 [99s]
+    gue_semi_matched_sd01: permB 24/32 [143s]
+    gue_semi_matched_sd01: permB 32/32 [187s]
+  seed 3001: sigma_raw=2.229278 scale=0.459323 polyfit-Warnungen=[]
+gue_semi_matched_sd01: sigma(eta)=1.023958 PR=127.4 | z_tm=26.4344 (32/32) z_can=26.4344 (32/32) |dz|=7.63e-12 | D_tm(cut)=+1.3174 D_L(cut)=-0.2863 delta=+1.6037 | sum m = 1.000000000000
+  [187s]
+    gue_semi_matched_sd02: permB 8/32 [49s]
+    gue_semi_matched_sd02: permB 16/32 [91s]
+    gue_semi_matched_sd02: permB 24/32 [136s]
+    gue_semi_matched_sd02: permB 32/32 [179s]
+  seed 3002: sigma_raw=1.887754 scale=0.542421 polyfit-Warnungen=[]
+gue_semi_matched_sd02: sigma(eta)=1.023958 PR=105.2 | z_tm=18.0256 (32/32) z_can=18.0256 (32/32) |dz|=4.34e-12 | D_tm(cut)=+2.8214 D_L(cut)=-0.2143 delta=+3.0357 | sum m = 1.000000000000
+  [179s]
+    gue_semi_matched_sd03: permB 8/32 [51s]
+    gue_semi_matched_sd03: permB 16/32 [93s]
+    gue_semi_matched_sd03: permB 24/32 [135s]
+    gue_semi_matched_sd03: permB 32/32 [177s]
+  seed 3003: sigma_raw=2.060789 scale=0.496877 polyfit-Warnungen=[]
+gue_semi_matched_sd03: sigma(eta)=1.023958 PR=155.4 | z_tm=28.2913 (32/32) z_can=28.2913 (32/32) |dz|=9.44e-12 | D_tm(cut)=+1.9070 D_L(cut)=-0.1953 delta=+2.1023 | sum m = 1.000000000000
+  [177s]
+    gue_semi_matched_sd04: permB 8/32 [47s]
+    gue_semi_matched_sd04: permB 16/32 [93s]
+    gue_semi_matched_sd04: permB 24/32 [134s]
+    gue_semi_matched_sd04: permB 32/32 [156s]
+  seed 3004: sigma_raw=2.015433 scale=0.508059 polyfit-Warnungen=[]
+gue_semi_matched_sd04: sigma(eta)=1.023958 PR=212.2 | z_tm=25.3209 (32/32) z_can=25.3209 (32/32) |dz|=2.25e-11 | D_tm(cut)=+1.3066 D_L(cut)=-0.3800 delta=+1.6867 | sum m = 1.000000000000
+  [157s]
+    gue_semi_matched_sd05: permB 8/32 [25s]
+    gue_semi_matched_sd05: permB 16/32 [48s]
+    gue_semi_matched_sd05: permB 24/32 [70s]
+    gue_semi_matched_sd05: permB 32/32 [93s]
+  seed 3005: sigma_raw=2.279195 scale=0.449263 polyfit-Warnungen=[]
+gue_semi_matched_sd05: sigma(eta)=1.023958 PR=124.0 | z_tm=22.7428 (32/32) z_can=22.7428 (32/32) |dz|=1.40e-11 | D_tm(cut)=+0.1813 D_L(cut)=-0.3907 delta=+0.5720 | sum m = 1.000000000000
+  [93s]
+    gue_semi_matched_sd06: permB 8/32 [26s]
+    gue_semi_matched_sd06: permB 16/32 [48s]
+    gue_semi_matched_sd06: permB 24/32 [71s]
+    gue_semi_matched_sd06: permB 32/32 [93s]
+  seed 3006: sigma_raw=2.103680 scale=0.486746 polyfit-Warnungen=[]
+gue_semi_matched_sd06: sigma(eta)=1.023958 PR=188.9 | z_tm=25.6157 (32/32) z_can=25.6157 (32/32) |dz|=4.42e-12 | D_tm(cut)=+1.3552 D_L(cut)=-0.2002 delta=+1.5554 | sum m = 1.000000000000
+  [93s]
+    gue_semi_matched_sd07: permB 8/32 [25s]
+    gue_semi_matched_sd07: permB 16/32 [46s]
+    gue_semi_matched_sd07: permB 24/32 [68s]
+    gue_semi_matched_sd07: permB 32/32 [91s]
+  seed 3007: sigma_raw=2.188805 scale=0.467816 polyfit-Warnungen=[]
+gue_semi_matched_sd07: sigma(eta)=1.023958 PR=164.8 | z_tm=22.4189 (32/32) z_can=22.4189 (32/32) |dz|=9.99e-12 | D_tm(cut)=+1.0646 D_L(cut)=-0.4253 delta=+1.4899 | sum m = 1.000000000000
+  [91s]
+    gue_semi_matched_sd08: permB 8/32 [26s]
+    gue_semi_matched_sd08: permB 16/32 [47s]
+    gue_semi_matched_sd08: permB 24/32 [69s]
+    gue_semi_matched_sd08: permB 32/32 [92s]
+  seed 3008: sigma_raw=2.060835 scale=0.496866 polyfit-Warnungen=[]
+gue_semi_matched_sd08: sigma(eta)=1.023958 PR=143.1 | z_tm=20.0260 (32/32) z_can=20.0260 (32/32) |dz|=5.22e-12 | D_tm(cut)=+1.2772 D_L(cut)=-0.2192 delta=+1.4964 | sum m = 1.000000000000
+  [92s]
+    gue_semi_matched_sd09: permB 8/32 [25s]
+    gue_semi_matched_sd09: permB 16/32 [48s]
+    gue_semi_matched_sd09: permB 24/32 [70s]
+    gue_semi_matched_sd09: permB 32/32 [92s]
+  seed 3009: sigma_raw=2.325464 scale=0.440324 polyfit-Warnungen=[]
+gue_semi_matched_sd09: sigma(eta)=1.023958 PR=160.7 | z_tm=26.0168 (32/32) z_can=26.0168 (32/32) |dz|=2.27e-12 | D_tm(cut)=+2.7999 D_L(cut)=-0.3384 delta=+3.1383 | sum m = 1.000000000000
+  [93s]
+    gue_semi_matched_sd10: permB 8/32 [25s]
+    gue_semi_matched_sd10: permB 16/32 [48s]
+    gue_semi_matched_sd10: permB 24/32 [70s]
+    gue_semi_matched_sd10: permB 32/32 [95s]
+  seed 3010: sigma_raw=1.972977 scale=0.518991 polyfit-Warnungen=[]
+gue_semi_matched_sd10: sigma(eta)=1.023958 PR=209.8 | z_tm=20.1700 (32/32) z_can=20.1700 (32/32) |dz|=8.63e-13 | D_tm(cut)=+0.2400 D_L(cut)=-0.3293 delta=+0.5693 | sum m = 1.000000000000
+  [95s]
+    gue_semi_matched_sd11: permB 8/32 [25s]
+    gue_semi_matched_sd11: permB 16/32 [47s]
+    gue_semi_matched_sd11: permB 24/32 [70s]
+    gue_semi_matched_sd11: permB 32/32 [92s]
+  seed 3011: sigma_raw=2.294972 scale=0.446175 polyfit-Warnungen=[]
+gue_semi_matched_sd11: sigma(eta)=1.023958 PR=212.2 | z_tm=29.7994 (32/32) z_can=29.7994 (32/32) |dz|=6.07e-12 | D_tm(cut)=+0.9711 D_L(cut)=-0.4817 delta=+1.4528 | sum m = 1.000000000000
+  [93s]
+    gue_semi_matched_sd12: permB 8/32 [25s]
+    gue_semi_matched_sd12: permB 16/32 [47s]
+    gue_semi_matched_sd12: permB 24/32 [70s]
+    gue_semi_matched_sd12: permB 32/32 [93s]
+  seed 3012: sigma_raw=2.287216 scale=0.447687 polyfit-Warnungen=[]
+gue_semi_matched_sd12: sigma(eta)=1.023958 PR=181.9 | z_tm=22.3175 (32/32) z_can=22.3175 (32/32) |dz|=9.09e-13 | D_tm(cut)=+1.3462 D_L(cut)=-0.2875 delta=+1.6337 | sum m = 1.000000000000
+  [93s]
+    gue_semi_matched_sd13: permB 8/32 [26s]
+    gue_semi_matched_sd13: permB 16/32 [48s]
+    gue_semi_matched_sd13: permB 24/32 [70s]
+    gue_semi_matched_sd13: permB 32/32 [91s]
+  seed 3013: sigma_raw=2.296390 scale=0.445899 polyfit-Warnungen=[]
+gue_semi_matched_sd13: sigma(eta)=1.023958 PR=148.2 | z_tm=26.6881 (32/32) z_can=26.6881 (32/32) |dz|=4.65e-12 | D_tm(cut)=+1.1313 D_L(cut)=-0.3677 delta=+1.4991 | sum m = 1.000000000000
+  [92s]
+    gue_semi_matched_sd14: permB 8/32 [25s]
+    gue_semi_matched_sd14: permB 16/32 [47s]
+    gue_semi_matched_sd14: permB 24/32 [69s]
+    gue_semi_matched_sd14: permB 32/32 [91s]
+  seed 3014: sigma_raw=1.968707 scale=0.520117 polyfit-Warnungen=[]
+gue_semi_matched_sd14: sigma(eta)=1.023958 PR=181.3 | z_tm=17.0144 (32/32) z_can=17.0144 (32/32) |dz|=2.26e-12 | D_tm(cut)=+0.2421 D_L(cut)=-0.4893 delta=+0.7314 | sum m = 1.000000000000
+  [92s]
+    gue_semi_matched_sd15: permB 8/32 [25s]
+    gue_semi_matched_sd15: permB 16/32 [47s]
+    gue_semi_matched_sd15: permB 24/32 [70s]
+    gue_semi_matched_sd15: permB 32/32 [105s]
+  seed 3015: sigma_raw=2.141057 scale=0.478249 polyfit-Warnungen=[]
+gue_semi_matched_sd15: sigma(eta)=1.023958 PR=104.6 | z_tm=23.0966 (32/32) z_can=23.0966 (32/32) |dz|=1.24e-11 | D_tm(cut)=+0.3442 D_L(cut)=-0.3031 delta=+0.6472 | sum m = 1.000000000000
+  [105s]
+    gue_semi_matched_sd16: permB 8/32 [48s]
+    gue_semi_matched_sd16: permB 16/32 [73s]
+    gue_semi_matched_sd16: permB 24/32 [99s]
+    gue_semi_matched_sd16: permB 32/32 [123s]
+  seed 3016: sigma_raw=2.003247 scale=0.511149 polyfit-Warnungen=[]
+gue_semi_matched_sd16: sigma(eta)=1.023958 PR=193.9 | z_tm=21.1914 (32/32) z_can=21.1914 (32/32) |dz|=3.88e-12 | D_tm(cut)=+1.0091 D_L(cut)=-0.4443 delta=+1.4534 | sum m = 1.000000000000
+  [123s]
+    gue_semi_matched_sd17: permB 8/32 [25s]
+    gue_semi_matched_sd17: permB 16/32 [47s]
+    gue_semi_matched_sd17: permB 24/32 [69s]
+    gue_semi_matched_sd17: permB 32/32 [91s]
+  seed 3017: sigma_raw=2.191374 scale=0.467268 polyfit-Warnungen=[]
+gue_semi_matched_sd17: sigma(eta)=1.023958 PR=160.0 | z_tm=13.7923 (32/32) z_can=13.7923 (32/32) |dz|=3.05e-12 | D_tm(cut)=+1.1566 D_L(cut)=-0.3690 delta=+1.5256 | sum m = 1.000000000000
+  [91s]
+    gue_semi_matched_sd18: permB 8/32 [25s]
+    gue_semi_matched_sd18: permB 16/32 [47s]
+    gue_semi_matched_sd18: permB 24/32 [69s]
+    gue_semi_matched_sd18: permB 32/32 [91s]
+  seed 3018: sigma_raw=2.093148 scale=0.489195 polyfit-Warnungen=[]
+gue_semi_matched_sd18: sigma(eta)=1.023958 PR=164.9 | z_tm=19.1788 (32/32) z_can=19.1788 (32/32) |dz|=3.90e-12 | D_tm(cut)=+0.4999 D_L(cut)=-0.3624 delta=+0.8623 | sum m = 1.000000000000
+  [91s]
+    gue_semi_matched_sd19: permB 8/32 [25s]
+    gue_semi_matched_sd19: permB 16/32 [47s]
+    gue_semi_matched_sd19: permB 24/32 [69s]
+    gue_semi_matched_sd19: permB 32/32 [91s]
+  seed 3019: sigma_raw=2.148927 scale=0.476497 polyfit-Warnungen=[]
+gue_semi_matched_sd19: sigma(eta)=1.023958 PR=188.7 | z_tm=17.6864 (32/32) z_can=17.6864 (32/32) |dz|=3.12e-12 | D_tm(cut)=+1.6901 D_L(cut)=-0.1991 delta=+1.8892 | sum m = 1.000000000000
+  [91s]
+    gue_semi_matched_sd20: permB 8/32 [25s]
+    gue_semi_matched_sd20: permB 16/32 [47s]
+    gue_semi_matched_sd20: permB 24/32 [68s]
+    gue_semi_matched_sd20: permB 32/32 [90s]
+  seed 3020: sigma_raw=1.972031 scale=0.519240 polyfit-Warnungen=[]
+gue_semi_matched_sd20: sigma(eta)=1.023958 PR=208.3 | z_tm=20.0138 (32/32) z_can=20.0138 (32/32) |dz|=6.80e-12 | D_tm(cut)=+0.9860 D_L(cut)=-0.1408 delta=+1.1268 | sum m = 1.000000000000
+  [91s]
+    gue_semi_matched_sd21: permB 8/32 [24s]
+    gue_semi_matched_sd21: permB 16/32 [46s]
+    gue_semi_matched_sd21: permB 24/32 [67s]
+    gue_semi_matched_sd21: permB 32/32 [89s]
+  seed 3021: sigma_raw=2.169839 scale=0.471905 polyfit-Warnungen=[]
+gue_semi_matched_sd21: sigma(eta)=1.023958 PR=194.5 | z_tm=26.6904 (32/32) z_can=26.6904 (32/32) |dz|=2.19e-11 | D_tm(cut)=+0.7900 D_L(cut)=-0.5347 delta=+1.3247 | sum m = 1.000000000000
+  [90s]
+    gue_semi_matched_sd22: permB 8/32 [25s]
+    gue_semi_matched_sd22: permB 16/32 [47s]
+    gue_semi_matched_sd22: permB 24/32 [69s]
+    gue_semi_matched_sd22: permB 32/32 [91s]
+  seed 3022: sigma_raw=2.139948 scale=0.478497 polyfit-Warnungen=[]
+gue_semi_matched_sd22: sigma(eta)=1.023958 PR=185.3 | z_tm=22.6206 (32/32) z_can=22.6206 (32/32) |dz|=1.15e-11 | D_tm(cut)=+1.1360 D_L(cut)=-0.2022 delta=+1.3382 | sum m = 1.000000000000
+  [91s]
+    gue_semi_matched_sd23: permB 8/32 [24s]
+    gue_semi_matched_sd23: permB 16/32 [46s]
+    gue_semi_matched_sd23: permB 24/32 [73s]
+    gue_semi_matched_sd23: permB 32/32 [99s]
+  seed 3023: sigma_raw=2.116503 scale=0.483797 polyfit-Warnungen=[]
+gue_semi_matched_sd23: sigma(eta)=1.023958 PR=148.6 | z_tm=25.7712 (32/32) z_can=25.7712 (32/32) |dz|=1.54e-11 | D_tm(cut)=+1.1537 D_L(cut)=-0.4094 delta=+1.5632 | sum m = 1.000000000000
+  [99s]
+    gue_semi_matched_sd24: permB 8/32 [38s]
+    gue_semi_matched_sd24: permB 16/32 [63s]
+    gue_semi_matched_sd24: permB 24/32 [87s]
+    gue_semi_matched_sd24: permB 32/32 [127s]
+  seed 3024: sigma_raw=2.251931 scale=0.454702 polyfit-Warnungen=[]
+gue_semi_matched_sd24: sigma(eta)=1.023958 PR=148.6 | z_tm=9.8155 (32/32) z_can=9.8155 (32/32) |dz|=1.99e-12 | D_tm(cut)=+2.4839 D_L(cut)=-0.2475 delta=+2.7315 | sum m = 1.000000000000
+  [127s]
+    gue_semi_matched_sd25: permB 8/32 [49s]
+    gue_semi_matched_sd25: permB 16/32 [75s]
+    gue_semi_matched_sd25: permB 24/32 [101s]
+    gue_semi_matched_sd25: permB 32/32 [128s]
+  seed 3025: sigma_raw=2.102951 scale=0.486915 polyfit-Warnungen=[]
+gue_semi_matched_sd25: sigma(eta)=1.023958 PR=218.8 | z_tm=25.4947 (32/32) z_can=25.4947 (32/32) |dz|=1.15e-11 | D_tm(cut)=+0.7039 D_L(cut)=-0.2641 delta=+0.9680 | sum m = 1.000000000000
+  [129s]
+    gue_semi_matched_sd26: permB 8/32 [28s]
+    gue_semi_matched_sd26: permB 16/32 [54s]
+    gue_semi_matched_sd26: permB 24/32 [79s]
+    gue_semi_matched_sd26: permB 32/32 [104s]
+  seed 3026: sigma_raw=2.280130 scale=0.449079 polyfit-Warnungen=[]
+gue_semi_matched_sd26: sigma(eta)=1.023958 PR=156.6 | z_tm=15.2529 (32/32) z_can=15.2529 (32/32) |dz|=1.04e-11 | D_tm(cut)=+1.4148 D_L(cut)=-0.2516 delta=+1.6664 | sum m = 1.000000000000
+  [104s]
+    gue_semi_matched_sd27: permB 8/32 [31s]
+    gue_semi_matched_sd27: permB 16/32 [55s]
+    gue_semi_matched_sd27: permB 24/32 [83s]
+    gue_semi_matched_sd27: permB 32/32 [108s]
+  seed 3027: sigma_raw=2.131218 scale=0.480457 polyfit-Warnungen=[]
+gue_semi_matched_sd27: sigma(eta)=1.023958 PR=136.7 | z_tm=20.5658 (32/32) z_can=20.5658 (32/32) |dz|=5.33e-14 | D_tm(cut)=+1.5523 D_L(cut)=-0.2992 delta=+1.8515 | sum m = 1.000000000000
+  [108s]
+    gue_semi_matched_sd28: permB 8/32 [28s]
+    gue_semi_matched_sd28: permB 16/32 [63s]
+    gue_semi_matched_sd28: permB 24/32 [108s]
+    gue_semi_matched_sd28: permB 32/32 [139s]
+  seed 3028: sigma_raw=2.332037 scale=0.439083 polyfit-Warnungen=[]
+gue_semi_matched_sd28: sigma(eta)=1.023958 PR=157.1 | z_tm=19.8990 (32/32) z_can=19.8990 (32/32) |dz|=8.66e-12 | D_tm(cut)=+1.1604 D_L(cut)=-0.2743 delta=+1.4347 | sum m = 1.000000000000
+  [139s]
+    gue_semi_matched_sd29: permB 8/32 [29s]
+    gue_semi_matched_sd29: permB 16/32 [55s]
+    gue_semi_matched_sd29: permB 24/32 [79s]
+    gue_semi_matched_sd29: permB 32/32 [103s]
+  seed 3029: sigma_raw=2.164123 scale=0.473152 polyfit-Warnungen=[]
+gue_semi_matched_sd29: sigma(eta)=1.023958 PR=213.8 | z_tm=18.9888 (32/32) z_can=18.9888 (32/32) |dz|=2.12e-11 | D_tm(cut)=+1.8380 D_L(cut)=-0.1641 delta=+2.0021 | sum m = 1.000000000000
+  [104s]
+    gue_semi_matched_sd30: permB 8/32 [28s]
+    gue_semi_matched_sd30: permB 16/32 [64s]
+    gue_semi_matched_sd30: permB 24/32 [104s]
+    gue_semi_matched_sd30: permB 32/32 [132s]
+  seed 3030: sigma_raw=2.238439 scale=0.457443 polyfit-Warnungen=[]
+gue_semi_matched_sd30: sigma(eta)=1.023958 PR=170.3 | z_tm=25.2284 (32/32) z_can=25.2284 (32/32) |dz|=5.41e-12 | D_tm(cut)=+0.7461 D_L(cut)=-0.2491 delta=+0.9952 | sum m = 1.000000000000
+  [132s]
+    gue_semi_matched_sd31: permB 8/32 [33s]
+    gue_semi_matched_sd31: permB 16/32 [79s]
+    gue_semi_matched_sd31: permB 24/32 [123s]
+    gue_semi_matched_sd31: permB 32/32 [148s]
+  seed 3031: sigma_raw=2.230478 scale=0.459076 polyfit-Warnungen=[]
+gue_semi_matched_sd31: sigma(eta)=1.023958 PR=194.1 | z_tm=22.2488 (32/32) z_can=22.2488 (32/32) |dz|=2.85e-12 | D_tm(cut)=+1.0400 D_L(cut)=-0.2785 delta=+1.3185 | sum m = 1.000000000000
+  [148s]
+[zeta_poly9a] W2 #1001-#1500, Puffer bis #1525 (< #1531); polyfit-Warnungen=[]
+    zeta_poly9a: permB 8/32 [49s]
+    zeta_poly9a: permB 16/32 [76s]
+    zeta_poly9a: permB 24/32 [107s]
+    zeta_poly9a: permB 32/32 [130s]
+zeta_poly9a: sigma(eta)=1.024807 PR=168.0 | z_tm=13.9206 (32/32) z_can=13.9206 (32/32) |dz|=5.62e-12 | D_tm(cut)=+0.8313 D_L(cut)=-0.2076 delta=+1.0389 | sum m = 1.000000000000
+[gue/poly9a/matched] sigma(eta_hat_zeta[poly9a]) = 1.024806533921
+    gue_poly9a_matched_sd00: permB 8/32 [27s]
+    gue_poly9a_matched_sd00: permB 16/32 [52s]
+    gue_poly9a_matched_sd00: permB 24/32 [74s]
+    gue_poly9a_matched_sd00: permB 32/32 [97s]
+  seed 3000: sigma_raw=1.903514 scale=0.538376 polyfit-Warnungen=[]
+gue_poly9a_matched_sd00: sigma(eta)=1.024807 PR=127.8 | z_tm=20.0845 (32/32) z_can=20.0845 (32/32) |dz|=1.81e-11 | D_tm(cut)=+2.0300 D_L(cut)=-0.2392 delta=+2.2692 | sum m = 1.000000000000
+  [97s]
+    gue_poly9a_matched_sd01: permB 8/32 [25s]
+    gue_poly9a_matched_sd01: permB 16/32 [47s]
+    gue_poly9a_matched_sd01: permB 24/32 [69s]
+    gue_poly9a_matched_sd01: permB 32/32 [92s]
+  seed 3001: sigma_raw=2.233884 scale=0.458756 polyfit-Warnungen=[]
+gue_poly9a_matched_sd01: sigma(eta)=1.024807 PR=125.3 | z_tm=25.8560 (32/32) z_can=25.8560 (32/32) |dz|=1.07e-11 | D_tm(cut)=+1.2077 D_L(cut)=-0.2939 delta=+1.5016 | sum m = 1.000000000000
+  [92s]
+    gue_poly9a_matched_sd02: permB 8/32 [25s]
+    gue_poly9a_matched_sd02: permB 16/32 [47s]
+    gue_poly9a_matched_sd02: permB 24/32 [71s]
+    gue_poly9a_matched_sd02: permB 32/32 [93s]
+  seed 3002: sigma_raw=1.887028 scale=0.543080 polyfit-Warnungen=[]
+gue_poly9a_matched_sd02: sigma(eta)=1.024807 PR=97.4 | z_tm=19.3241 (32/32) z_can=19.3241 (32/32) |dz|=9.38e-13 | D_tm(cut)=+2.9109 D_L(cut)=-0.1981 delta=+3.1090 | sum m = 1.000000000000
+  [94s]
+    gue_poly9a_matched_sd03: permB 8/32 [25s]
+    gue_poly9a_matched_sd03: permB 16/32 [47s]
+    gue_poly9a_matched_sd03: permB 24/32 [69s]
+    gue_poly9a_matched_sd03: permB 32/32 [92s]
+  seed 3003: sigma_raw=2.052855 scale=0.499210 polyfit-Warnungen=[]
+gue_poly9a_matched_sd03: sigma(eta)=1.024807 PR=154.7 | z_tm=28.5403 (32/32) z_can=28.5403 (32/32) |dz|=1.31e-12 | D_tm(cut)=+1.9185 D_L(cut)=-0.1971 delta=+2.1156 | sum m = 1.000000000000
+  [92s]
+    gue_poly9a_matched_sd04: permB 8/32 [25s]
+    gue_poly9a_matched_sd04: permB 16/32 [47s]
+    gue_poly9a_matched_sd04: permB 24/32 [69s]
+    gue_poly9a_matched_sd04: permB 32/32 [92s]
+  seed 3004: sigma_raw=2.018661 scale=0.507666 polyfit-Warnungen=[]
+gue_poly9a_matched_sd04: sigma(eta)=1.024807 PR=211.2 | z_tm=25.9304 (32/32) z_can=25.9304 (32/32) |dz|=2.38e-11 | D_tm(cut)=+1.3029 D_L(cut)=-0.3833 delta=+1.6862 | sum m = 1.000000000000
+  [92s]
+    gue_poly9a_matched_sd05: permB 8/32 [25s]
+    gue_poly9a_matched_sd05: permB 16/32 [48s]
+    gue_poly9a_matched_sd05: permB 24/32 [70s]
+    gue_poly9a_matched_sd05: permB 32/32 [92s]
+  seed 3005: sigma_raw=2.286380 scale=0.448222 polyfit-Warnungen=[]
+gue_poly9a_matched_sd05: sigma(eta)=1.024807 PR=120.6 | z_tm=22.2387 (32/32) z_can=22.2387 (32/32) |dz|=1.12e-11 | D_tm(cut)=+0.2855 D_L(cut)=-0.3150 delta=+0.6005 | sum m = 1.000000000000
+  [93s]
+    gue_poly9a_matched_sd06: permB 8/32 [25s]
+    gue_poly9a_matched_sd06: permB 16/32 [47s]
+    gue_poly9a_matched_sd06: permB 24/32 [70s]
+    gue_poly9a_matched_sd06: permB 32/32 [95s]
+  seed 3006: sigma_raw=2.076855 scale=0.493442 polyfit-Warnungen=[]
+gue_poly9a_matched_sd06: sigma(eta)=1.024807 PR=184.7 | z_tm=26.1042 (32/32) z_can=26.1042 (32/32) |dz|=6.31e-12 | D_tm(cut)=+1.2439 D_L(cut)=-0.2036 delta=+1.4474 | sum m = 1.000000000000
+  [95s]
+    gue_poly9a_matched_sd07: permB 8/32 [25s]
+    gue_poly9a_matched_sd07: permB 16/32 [48s]
+    gue_poly9a_matched_sd07: permB 24/32 [71s]
+    gue_poly9a_matched_sd07: permB 32/32 [93s]
+  seed 3007: sigma_raw=2.164594 scale=0.473441 polyfit-Warnungen=[]
+gue_poly9a_matched_sd07: sigma(eta)=1.024807 PR=166.8 | z_tm=24.7999 (32/32) z_can=24.7999 (32/32) |dz|=4.77e-12 | D_tm(cut)=+0.9893 D_L(cut)=-0.4601 delta=+1.4494 | sum m = 1.000000000000
+  [94s]
+    gue_poly9a_matched_sd08: permB 8/32 [25s]
+    gue_poly9a_matched_sd08: permB 16/32 [48s]
+    gue_poly9a_matched_sd08: permB 24/32 [70s]
+    gue_poly9a_matched_sd08: permB 32/32 [92s]
+  seed 3008: sigma_raw=2.054102 scale=0.498907 polyfit-Warnungen=[]
+gue_poly9a_matched_sd08: sigma(eta)=1.024807 PR=145.7 | z_tm=20.2947 (32/32) z_can=20.2947 (32/32) |dz|=1.25e-12 | D_tm(cut)=+1.2538 D_L(cut)=-0.2673 delta=+1.5211 | sum m = 1.000000000000
+  [93s]
+    gue_poly9a_matched_sd09: permB 8/32 [25s]
+    gue_poly9a_matched_sd09: permB 16/32 [47s]
+    gue_poly9a_matched_sd09: permB 24/32 [69s]
+    gue_poly9a_matched_sd09: permB 32/32 [92s]
+  seed 3009: sigma_raw=2.324127 scale=0.440943 polyfit-Warnungen=[]
+gue_poly9a_matched_sd09: sigma(eta)=1.024807 PR=161.0 | z_tm=26.2457 (32/32) z_can=26.2457 (32/32) |dz|=1.16e-11 | D_tm(cut)=+2.7735 D_L(cut)=-0.3714 delta=+3.1449 | sum m = 1.000000000000
+  [92s]
+    gue_poly9a_matched_sd10: permB 8/32 [25s]
+    gue_poly9a_matched_sd10: permB 16/32 [47s]
+    gue_poly9a_matched_sd10: permB 24/32 [69s]
+    gue_poly9a_matched_sd10: permB 32/32 [92s]
+  seed 3010: sigma_raw=1.980880 scale=0.517349 polyfit-Warnungen=[]
+gue_poly9a_matched_sd10: sigma(eta)=1.024807 PR=209.8 | z_tm=20.0597 (32/32) z_can=20.0597 (32/32) |dz|=3.24e-12 | D_tm(cut)=+0.2339 D_L(cut)=-0.3257 delta=+0.5597 | sum m = 1.000000000000
+  [92s]
+    gue_poly9a_matched_sd11: permB 8/32 [25s]
+    gue_poly9a_matched_sd11: permB 16/32 [47s]
+    gue_poly9a_matched_sd11: permB 24/32 [69s]
+    gue_poly9a_matched_sd11: permB 32/32 [91s]
+  seed 3011: sigma_raw=2.296102 scale=0.446324 polyfit-Warnungen=[]
+gue_poly9a_matched_sd11: sigma(eta)=1.024807 PR=209.2 | z_tm=29.1333 (32/32) z_can=29.1333 (32/32) |dz|=6.59e-12 | D_tm(cut)=+1.1186 D_L(cut)=-0.4084 delta=+1.5270 | sum m = 1.000000000000
+  [92s]
+    gue_poly9a_matched_sd12: permB 8/32 [25s]
+    gue_poly9a_matched_sd12: permB 16/32 [47s]
+    gue_poly9a_matched_sd12: permB 24/32 [69s]
+    gue_poly9a_matched_sd12: permB 32/32 [91s]
+  seed 3012: sigma_raw=2.278610 scale=0.449751 polyfit-Warnungen=[]
+gue_poly9a_matched_sd12: sigma(eta)=1.024807 PR=182.8 | z_tm=23.5475 (32/32) z_can=23.5475 (32/32) |dz|=2.03e-11 | D_tm(cut)=+1.4152 D_L(cut)=-0.2229 delta=+1.6381 | sum m = 1.000000000000
+  [91s]
+    gue_poly9a_matched_sd13: permB 8/32 [25s]
+    gue_poly9a_matched_sd13: permB 16/32 [50s]
+    gue_poly9a_matched_sd13: permB 24/32 [72s]
+    gue_poly9a_matched_sd13: permB 32/32 [95s]
+  seed 3013: sigma_raw=2.298910 scale=0.445779 polyfit-Warnungen=[]
+gue_poly9a_matched_sd13: sigma(eta)=1.024807 PR=149.0 | z_tm=26.0169 (32/32) z_can=26.0169 (32/32) |dz|=8.83e-12 | D_tm(cut)=+1.1427 D_L(cut)=-0.3757 delta=+1.5184 | sum m = 1.000000000000
+  [95s]
+    gue_poly9a_matched_sd14: permB 8/32 [25s]
+    gue_poly9a_matched_sd14: permB 16/32 [48s]
+    gue_poly9a_matched_sd14: permB 24/32 [70s]
+    gue_poly9a_matched_sd14: permB 32/32 [93s]
+  seed 3014: sigma_raw=1.969785 scale=0.520263 polyfit-Warnungen=[]
+gue_poly9a_matched_sd14: sigma(eta)=1.024807 PR=172.7 | z_tm=17.0214 (32/32) z_can=17.0214 (32/32) |dz|=1.13e-11 | D_tm(cut)=+0.2557 D_L(cut)=-0.4641 delta=+0.7198 | sum m = 1.000000000000
+  [93s]
+    gue_poly9a_matched_sd15: permB 8/32 [25s]
+    gue_poly9a_matched_sd15: permB 16/32 [47s]
+    gue_poly9a_matched_sd15: permB 24/32 [70s]
+    gue_poly9a_matched_sd15: permB 32/32 [92s]
+  seed 3015: sigma_raw=2.135693 scale=0.479847 polyfit-Warnungen=[]
+gue_poly9a_matched_sd15: sigma(eta)=1.024807 PR=101.9 | z_tm=22.2201 (32/32) z_can=22.2201 (32/32) |dz|=1.67e-12 | D_tm(cut)=+0.3527 D_L(cut)=-0.2825 delta=+0.6352 | sum m = 1.000000000000
+  [93s]
+    gue_poly9a_matched_sd16: permB 8/32 [25s]
+    gue_poly9a_matched_sd16: permB 16/32 [48s]
+    gue_poly9a_matched_sd16: permB 24/32 [71s]
+    gue_poly9a_matched_sd16: permB 32/32 [94s]
+  seed 3016: sigma_raw=2.009963 scale=0.509863 polyfit-Warnungen=[]
+gue_poly9a_matched_sd16: sigma(eta)=1.024807 PR=195.3 | z_tm=18.5709 (32/32) z_can=18.5709 (32/32) |dz|=4.15e-12 | D_tm(cut)=+0.9880 D_L(cut)=-0.4814 delta=+1.4694 | sum m = 1.000000000000
+  [94s]
+    gue_poly9a_matched_sd17: permB 8/32 [25s]
+    gue_poly9a_matched_sd17: permB 16/32 [47s]
+    gue_poly9a_matched_sd17: permB 24/32 [70s]
+    gue_poly9a_matched_sd17: permB 32/32 [92s]
+  seed 3017: sigma_raw=2.188885 scale=0.468187 polyfit-Warnungen=[]
+gue_poly9a_matched_sd17: sigma(eta)=1.024807 PR=160.8 | z_tm=13.7212 (32/32) z_can=13.7212 (32/32) |dz|=4.36e-12 | D_tm(cut)=+1.1733 D_L(cut)=-0.3599 delta=+1.5333 | sum m = 1.000000000000
+  [92s]
+    gue_poly9a_matched_sd18: permB 8/32 [25s]
+    gue_poly9a_matched_sd18: permB 16/32 [47s]
+    gue_poly9a_matched_sd18: permB 24/32 [69s]
+    gue_poly9a_matched_sd18: permB 32/32 [99s]
+  seed 3018: sigma_raw=2.088397 scale=0.490714 polyfit-Warnungen=[]
+gue_poly9a_matched_sd18: sigma(eta)=1.024807 PR=169.2 | z_tm=18.8887 (32/32) z_can=18.8887 (32/32) |dz|=5.39e-12 | D_tm(cut)=+0.3961 D_L(cut)=-0.4432 delta=+0.8393 | sum m = 1.000000000000
+  [99s]
+    gue_poly9a_matched_sd19: permB 8/32 [51s]
+    gue_poly9a_matched_sd19: permB 16/32 [94s]
+    gue_poly9a_matched_sd19: permB 24/32 [153s]
+    gue_poly9a_matched_sd19: permB 32/32 [198s]
+  seed 3019: sigma_raw=2.134029 scale=0.480221 polyfit-Warnungen=[]
+gue_poly9a_matched_sd19: sigma(eta)=1.024807 PR=188.0 | z_tm=18.4745 (32/32) z_can=18.4745 (32/32) |dz|=1.17e-11 | D_tm(cut)=+1.4016 D_L(cut)=-0.1509 delta=+1.5525 | sum m = 1.000000000000
+  [199s]
+    gue_poly9a_matched_sd20: permB 8/32 [46s]
+    gue_poly9a_matched_sd20: permB 16/32 [69s]
+    gue_poly9a_matched_sd20: permB 24/32 [94s]
+    gue_poly9a_matched_sd20: permB 32/32 [135s]
+  seed 3020: sigma_raw=1.975293 scale=0.518812 polyfit-Warnungen=[]
+gue_poly9a_matched_sd20: sigma(eta)=1.024807 PR=207.6 | z_tm=19.3211 (32/32) z_can=19.3211 (32/32) |dz|=4.29e-12 | D_tm(cut)=+0.8980 D_L(cut)=-0.2321 delta=+1.1301 | sum m = 1.000000000000
+  [136s]
+    gue_poly9a_matched_sd21: permB 8/32 [40s]
+    gue_poly9a_matched_sd21: permB 16/32 [90s]
+    gue_poly9a_matched_sd21: permB 24/32 [129s]
+    gue_poly9a_matched_sd21: permB 32/32 [179s]
+  seed 3021: sigma_raw=2.166457 scale=0.473033 polyfit-Warnungen=[]
+gue_poly9a_matched_sd21: sigma(eta)=1.024807 PR=193.7 | z_tm=28.6634 (32/32) z_can=28.6634 (32/32) |dz|=5.39e-12 | D_tm(cut)=+0.7734 D_L(cut)=-0.5417 delta=+1.3151 | sum m = 1.000000000000
+  [179s]
+    gue_poly9a_matched_sd22: permB 8/32 [32s]
+    gue_poly9a_matched_sd22: permB 16/32 [60s]
+    gue_poly9a_matched_sd22: permB 24/32 [87s]
+    gue_poly9a_matched_sd22: permB 32/32 [129s]
+  seed 3022: sigma_raw=2.135689 scale=0.479848 polyfit-Warnungen=[]
+gue_poly9a_matched_sd22: sigma(eta)=1.024807 PR=190.2 | z_tm=23.6097 (32/32) z_can=23.6097 (32/32) |dz|=4.48e-12 | D_tm(cut)=+1.4460 D_L(cut)=-0.2050 delta=+1.6510 | sum m = 1.000000000000
+  [129s]
+    gue_poly9a_matched_sd23: permB 8/32 [41s]
+    gue_poly9a_matched_sd23: permB 16/32 [66s]
+    gue_poly9a_matched_sd23: permB 24/32 [90s]
+    gue_poly9a_matched_sd23: permB 32/32 [114s]
+  seed 3023: sigma_raw=2.115852 scale=0.484347 polyfit-Warnungen=[]
+gue_poly9a_matched_sd23: sigma(eta)=1.024807 PR=148.7 | z_tm=25.5783 (32/32) z_can=25.5783 (32/32) |dz|=8.31e-12 | D_tm(cut)=+1.2553 D_L(cut)=-0.3327 delta=+1.5880 | sum m = 1.000000000000
+  [115s]
+    gue_poly9a_matched_sd24: permB 8/32 [28s]
+    gue_poly9a_matched_sd24: permB 16/32 [51s]
+    gue_poly9a_matched_sd24: permB 24/32 [75s]
+    gue_poly9a_matched_sd24: permB 32/32 [99s]
+  seed 3024: sigma_raw=2.273197 scale=0.450822 polyfit-Warnungen=[]
+gue_poly9a_matched_sd24: sigma(eta)=1.024807 PR=146.0 | z_tm=10.0478 (32/32) z_can=10.0478 (32/32) |dz|=6.08e-13 | D_tm(cut)=+2.9379 D_L(cut)=-0.3186 delta=+3.2566 | sum m = 1.000000000000
+  [99s]
+    gue_poly9a_matched_sd25: permB 8/32 [32s]
+    gue_poly9a_matched_sd25: permB 16/32 [66s]
+    gue_poly9a_matched_sd25: permB 24/32 [90s]
+    gue_poly9a_matched_sd25: permB 32/32 [115s]
+  seed 3025: sigma_raw=2.099759 scale=0.488059 polyfit-Warnungen=[]
+gue_poly9a_matched_sd25: sigma(eta)=1.024807 PR=217.4 | z_tm=25.7245 (32/32) z_can=25.7245 (32/32) |dz|=5.68e-12 | D_tm(cut)=+0.7275 D_L(cut)=-0.2828 delta=+1.0103 | sum m = 1.000000000000
+  [115s]
+    gue_poly9a_matched_sd26: permB 8/32 [38s]
+    gue_poly9a_matched_sd26: permB 16/32 [62s]
+    gue_poly9a_matched_sd26: permB 24/32 [86s]
+    gue_poly9a_matched_sd26: permB 32/32 [120s]
+  seed 3026: sigma_raw=2.255363 scale=0.454387 polyfit-Warnungen=[]
+gue_poly9a_matched_sd26: sigma(eta)=1.024807 PR=156.4 | z_tm=16.1741 (32/32) z_can=16.1741 (32/32) |dz|=3.41e-12 | D_tm(cut)=+1.4392 D_L(cut)=-0.2911 delta=+1.7302 | sum m = 1.000000000000
+  [120s]
+    gue_poly9a_matched_sd27: permB 8/32 [27s]
+    gue_poly9a_matched_sd27: permB 16/32 [53s]
+    gue_poly9a_matched_sd27: permB 24/32 [78s]
+    gue_poly9a_matched_sd27: permB 32/32 [102s]
+  seed 3027: sigma_raw=2.111669 scale=0.485306 polyfit-Warnungen=[]
+gue_poly9a_matched_sd27: sigma(eta)=1.024807 PR=134.7 | z_tm=20.3783 (32/32) z_can=20.3783 (32/32) |dz|=2.98e-12 | D_tm(cut)=+1.5439 D_L(cut)=-0.2650 delta=+1.8089 | sum m = 1.000000000000
+  [102s]
+    gue_poly9a_matched_sd28: permB 8/32 [26s]
+    gue_poly9a_matched_sd28: permB 16/32 [50s]
+    gue_poly9a_matched_sd28: permB 24/32 [75s]
+    gue_poly9a_matched_sd28: permB 32/32 [98s]
+  seed 3028: sigma_raw=2.332189 scale=0.439418 polyfit-Warnungen=[]
+gue_poly9a_matched_sd28: sigma(eta)=1.024807 PR=162.1 | z_tm=20.4497 (32/32) z_can=20.4497 (32/32) |dz|=1.39e-11 | D_tm(cut)=+1.1334 D_L(cut)=-0.2843 delta=+1.4177 | sum m = 1.000000000000
+  [98s]
+    gue_poly9a_matched_sd29: permB 8/32 [26s]
+    gue_poly9a_matched_sd29: permB 16/32 [49s]
+    gue_poly9a_matched_sd29: permB 24/32 [72s]
+    gue_poly9a_matched_sd29: permB 32/32 [95s]
+  seed 3029: sigma_raw=2.153986 scale=0.475772 polyfit-Warnungen=[]
+gue_poly9a_matched_sd29: sigma(eta)=1.024807 PR=217.6 | z_tm=19.2977 (32/32) z_can=19.2977 (32/32) |dz|=4.16e-13 | D_tm(cut)=+1.7292 D_L(cut)=-0.2420 delta=+1.9712 | sum m = 1.000000000000
+  [96s]
+    gue_poly9a_matched_sd30: permB 8/32 [26s]
+    gue_poly9a_matched_sd30: permB 16/32 [49s]
+    gue_poly9a_matched_sd30: permB 24/32 [72s]
+    gue_poly9a_matched_sd30: permB 32/32 [96s]
+  seed 3030: sigma_raw=2.246315 scale=0.456217 polyfit-Warnungen=[]
+gue_poly9a_matched_sd30: sigma(eta)=1.024807 PR=169.9 | z_tm=25.0215 (32/32) z_can=25.0215 (32/32) |dz|=2.03e-11 | D_tm(cut)=+0.7264 D_L(cut)=-0.2799 delta=+1.0063 | sum m = 1.000000000000
+  [96s]
+    gue_poly9a_matched_sd31: permB 8/32 [26s]
+    gue_poly9a_matched_sd31: permB 16/32 [49s]
+    gue_poly9a_matched_sd31: permB 24/32 [71s]
+    gue_poly9a_matched_sd31: permB 32/32 [96s]
+  seed 3031: sigma_raw=2.190704 scale=0.467798 polyfit-Warnungen=[]
+gue_poly9a_matched_sd31: sigma(eta)=1.024807 PR=195.4 | z_tm=23.8502 (32/32) z_can=23.8502 (32/32) |dz|=6.16e-12 | D_tm(cut)=+0.9312 D_L(cut)=-0.3875 delta=+1.3188 | sum m = 1.000000000000
+  [97s]
+[blind/W3] gelesen #476-#1025 (max #1525)
+    blind_W3_meas: permB 8/32 [35s]
+    blind_W3_meas: permB 16/32 [99s]
+    blind_W3_meas: permB 24/32 [148s]
+    blind_W3_meas: permB 32/32 [178s]
+blind_W3_meas: sigma(eta)=1.019137 PR=114.6 | z_tm=11.9170 (32/32) z_can=11.9170 (32/32) |dz|=8.18e-12 | D_tm(cut)=+0.8043 D_L(cut)=-0.2675 delta=+1.0718 | sum m = 1.000000000000
+    blind_W3_pred: permB 8/32 [35s]
+    blind_W3_pred: permB 16/32 [60s]
+    blind_W3_pred: permB 24/32 [99s]
+    blind_W3_pred: permB 32/32 [158s]
+blind_W3_pred: sigma(eta)=1.045293 PR=109.0 | z_tm=11.0004 (32/32) z_can=11.0004 (32/32) |dz|=1.07e-14 | D_tm(cut)=+0.8470 D_L(cut)=-0.2679 delta=+1.1149 | sum m = 1.000000000000
+  blind W3: D_pred/D_meas (total-mass, cut) = 1.0531
+==============================================================================================================
+WAECHTER W2 -- Bit-Identitaet mit den R10C-Originaldateien (worlds_r10c/)
+  gue sd00, eigene poly9-Entfaltung vs R10C: max|Diff gext| = 0.0e+00, max|Diff counts| = 0.0e+00, sigma_raw(R10C) = 1.903548
+  gue sd00, semi   vs poly9: Entfaltungsdifferenz (Niveaus) max 0.647, std 0.301; sigma_raw 1.901733 vs 1.903548
+  gue sd00, poly9a vs poly9: Entfaltungsdifferenz (Niveaus) max 0.475, std 0.056; sigma_raw 1.903514 vs 1.903548
+--------------------------------------------------------------------------------------------------------------
+VARIANTE poly9_R10C: R10C-Original (nicht identisch)  | n_GUE = 32
+  zeta: z = 13.8946 (32/32)  z_can = 13.8946  sigma(eta_hat) = 1.023958  D_tm(cut) = +0.8316  D^L(cut) = -0.2073  Var(s) = 0.1513 (<s> = 1.0001)
+  GUE : z mean 21.8828 std 4.3674 [min 9.838, median 22.184, max 29.246]  sigma_raw mean 2.1418  Var GUE/zeta (mittl. Var) 4.389  Var(s) 0.1832 +- 0.0124
+  PRIMAER: A = -1.8290  (kanonische Gauge -1.8290)   z_zeta > 2/32   KRITERIUM: KEIN UEBERSCHUSS jenseits der GUE-Klasse
+  SEKUNDAER (ii) D^L(cut): zeta -0.2073 vs GUE -0.3149 +- 0.0931  A_level = +1.156  (D^L_zeta > 28/32)   [Kontrast total-mass, gauge-abh.: A = -0.606]
+  Bootstrap (20000, Seed 12345) ueber GUE-Welten: A in [-2.775, -1.294] (95 %)
+  D7 Formkennzahlen (innerhalb der 25er-Bloecke), skaleninvariant:
+    rho1    : zeta +0.416   GUE +0.776 +- 0.025   (zeta - mean)/std = -14.6   [R10C-Report GUE poly9: +0.776 +- 0.025]
+    rho2    : zeta -0.265   GUE +0.467 +- 0.055   (zeta - mean)/std = -13.4   [R10C-Report GUE poly9: +0.467 +- 0.055]
+    rho5    : zeta -0.196   GUE +0.058 +- 0.056   (zeta - mean)/std = -4.5   [R10C-Report GUE poly9: +0.058 +- 0.056]
+    rho10   : zeta +0.214   GUE -0.257 +- 0.063   (zeta - mean)/std = +7.5   [R10C-Report GUE poly9: -0.257 +- 0.063]
+    lowfrac : zeta +0.087   GUE +0.626 +- 0.044   (zeta - mean)/std = -12.3   [R10C-Report GUE poly9: +0.626 +- 0.044]
+    kurt    : zeta -0.267   GUE +0.087 +- 0.285   (zeta - mean)/std = -1.2   [R10C-Report GUE poly9: +0.090 +- 0.290]
+  D6 Var(entfaltete Abstaende): zeta 0.1513  GUE 0.1832 +- 0.0124  (zeta - mean)/std = -2.6   [R10C-Report: 0.151 / 0.185 (sd0)]
+--------------------------------------------------------------------------------------------------------------
+VARIANTE semi: Variante (i): analytische Dichte beidseitig  | n_GUE = 32
+  zeta: z = 13.8946 (32/32)  z_can = 13.8946  sigma(eta_hat) = 1.023958  D_tm(cut) = +0.8316  D^L(cut) = -0.2073  Var(s) = 0.1513 (<s> = 1.0001)
+  GUE : z mean 21.8181 std 4.4123 [min 9.815, median 22.283, max 29.799]  sigma_raw mean 2.1431  Var GUE/zeta (mittl. Var) 4.395  Var(s) 0.1831 +- 0.0123
+  PRIMAER: A = -1.7958  (kanonische Gauge -1.7958)   z_zeta > 2/32   KRITERIUM: KEIN UEBERSCHUSS jenseits der GUE-Klasse
+  SEKUNDAER (ii) D^L(cut): zeta -0.2073 vs GUE -0.3079 +- 0.1002  A_level = +1.004  (D^L_zeta > 26/32)   [Kontrast total-mass, gauge-abh.: A = -0.614]
+  Bootstrap (20000, Seed 12345) ueber GUE-Welten: A in [-2.715, -1.276] (95 %)
+  D7 Formkennzahlen (innerhalb der 25er-Bloecke), skaleninvariant:
+    rho1    : zeta +0.416   GUE +0.776 +- 0.025   (zeta - mean)/std = -14.7   [R10C-Report GUE poly9: +0.776 +- 0.025]
+    rho2    : zeta -0.265   GUE +0.468 +- 0.054   (zeta - mean)/std = -13.6   [R10C-Report GUE poly9: +0.467 +- 0.055]
+    rho5    : zeta -0.196   GUE +0.059 +- 0.056   (zeta - mean)/std = -4.6   [R10C-Report GUE poly9: +0.058 +- 0.056]
+    rho10   : zeta +0.214   GUE -0.257 +- 0.062   (zeta - mean)/std = +7.6   [R10C-Report GUE poly9: -0.257 +- 0.063]
+    lowfrac : zeta +0.087   GUE +0.626 +- 0.044   (zeta - mean)/std = -12.4   [R10C-Report GUE poly9: +0.626 +- 0.044]
+    kurt    : zeta -0.267   GUE +0.089 +- 0.280   (zeta - mean)/std = -1.3   [R10C-Report GUE poly9: +0.090 +- 0.290]
+  D6 Var(entfaltete Abstaende): zeta 0.1513  GUE 0.1831 +- 0.0123  (zeta - mean)/std = -2.6   [R10C-Report: 0.151 / 0.185 (sd0)]
+--------------------------------------------------------------------------------------------------------------
+VARIANTE poly9a: Variante (ii): Polynom Grad 9 beidseitig  | n_GUE = 32
+  zeta: z = 13.9206 (32/32)  z_can = 13.9206  sigma(eta_hat) = 1.024807  D_tm(cut) = +0.8313  D^L(cut) = -0.2076  Var(s) = 0.1513 (<s> = 1.0000)
+  GUE : z mean 22.0372 std 4.4450 [min 10.048, median 22.229, max 29.133]  sigma_raw mean 2.1387  Var GUE/zeta (mittl. Var) 4.370  Var(s) 0.1833 +- 0.0123
+  PRIMAER: A = -1.8260  (kanonische Gauge -1.8260)   z_zeta > 2/32   KRITERIUM: KEIN UEBERSCHUSS jenseits der GUE-Klasse
+  SEKUNDAER (ii) D^L(cut): zeta -0.2076 vs GUE -0.3158 +- 0.0954  A_level = +1.134  (D^L_zeta > 27/32)   [Kontrast total-mass, gauge-abh.: A = -0.597]
+  Bootstrap (20000, Seed 12345) ueber GUE-Welten: A in [-2.708, -1.305] (95 %)
+  D7 Formkennzahlen (innerhalb der 25er-Bloecke), skaleninvariant:
+    rho1    : zeta +0.417   GUE +0.776 +- 0.025   (zeta - mean)/std = -14.5   [R10C-Report GUE poly9: +0.776 +- 0.025]
+    rho2    : zeta -0.264   GUE +0.466 +- 0.054   (zeta - mean)/std = -13.4   [R10C-Report GUE poly9: +0.467 +- 0.055]
+    rho5    : zeta -0.195   GUE +0.057 +- 0.056   (zeta - mean)/std = -4.5   [R10C-Report GUE poly9: +0.058 +- 0.056]
+    rho10   : zeta +0.214   GUE -0.257 +- 0.063   (zeta - mean)/std = +7.5   [R10C-Report GUE poly9: -0.257 +- 0.063]
+    lowfrac : zeta +0.088   GUE +0.625 +- 0.044   (zeta - mean)/std = -12.3   [R10C-Report GUE poly9: +0.626 +- 0.044]
+    kurt    : zeta -0.260   GUE +0.088 +- 0.286   (zeta - mean)/std = -1.2   [R10C-Report GUE poly9: +0.090 +- 0.290]
+  D6 Var(entfaltete Abstaende): zeta 0.1513  GUE 0.1833 +- 0.0123  (zeta - mean)/std = -2.6   [R10C-Report: 0.151 / 0.185 (sd0)]
+==============================================================================================================
+ROBUSTHEIT ueber die Entfaltungen (Startprompt C: 20 %-Kriterium fuer A; PREREG: 'Effekt muss beide Varianten ueberleben')
+  Baseline R10C (Originaldateien, eigene Auswertekette): A = -1.8290  (Anker -1.83; Diff +0.0010)
+  semi   : A = -1.7958  rel. Abweichung 1.8 % <= 20 %  | Entscheidung gleich: True  | Rang 2/32  | D7-Defizit (rho1, rho2, lowfrac, |z|>3, gleiches Vorzeichen): True
+  poly9a : A = -1.8260  rel. Abweichung 0.2 % <= 20 %  | Entscheidung gleich: True  | Rang 2/32  | D7-Defizit (rho1, rho2, lowfrac, |z|>3, gleiches Vorzeichen): True
+--------------------------------------------------------------------------------------------------------------
+WAECHTER W3 (Gauge) ueber alle 99 Welten: max |z_tm - z_can| = 2.38e-11;  min |delta| = 0.5597;  max Spannweite delta ueber r = 1.98e-12;  max |sum m - 1| = 0.00e+00  => PASS
+==============================================================================================================
+AUFGABE A3 -- Blindvorhersage (zeta'-frei): w_pred = (log(g/2pi))^-2 exp(eta_hat) vs w_meas = 1/|zeta'|^2
+  W3 [tm ]: D_meas(cut) = +0.8043  D_pred(cut) = +0.8470  Verhaeltnis = 1.0531  Profil-corr = 0.9868   | permB-Teilmengen (4x8 Seeds): Verhaeltnis 1.022..1.087, corr 0.9857..0.9876; SEM des Nullniveaus (32 Seeds) 0.056
+  W3 [can]: D_meas(cut) = -0.2675  D_pred(cut) = -0.2679  Verhaeltnis = 1.0014  Profil-corr = 0.9868   | permB-Teilmengen (4x8 Seeds): Verhaeltnis 0.981..1.036, corr 0.9857..0.9876; SEM des Nullniveaus (32 Seeds) 0.017
+       z_meas = 11.917 (32/32)  z_pred = 11.000 (32/32)  | Anker (W3): Verhaeltnis 1.077, Profil-corr 0.987
+  W2: FEHLT
+  W1s: FEHLT
+w4prep_analyze.json geschrieben
+====================================================================================================
+A1 HADAMARD-LOKALFORMEL  eta = bc(log w), w = 1/|zeta'|^2;  eta_hat = -2 bc(sum_{0<|k-j|<=25} log|g_j-g_k|)
+  W2: gelesen #976-#1525  corr=0.9960  Steigung(eta~eta_hat)=1.0121  R2=0.9920  sigma(eta)=1.0405 sigma(eta_hat)=1.0240
+  W3: gelesen #476-#1025  corr=0.9873  Steigung(eta~eta_hat)=0.9621  R2=0.9747  sigma(eta)=1.0191 sigma(eta_hat)=1.0458
+  W1s: gelesen #1-#550  corr=0.4926  Steigung(eta~eta_hat)=0.2526  R2=0.2426  sigma(eta)=0.8605 sigma(eta_hat)=1.6780
+  corr(eta, eta_hat)                 W2=+0.9960  W3=+0.9873  W1s=+0.4926  | 3-Fenster: mean +0.8253 std(ddof1) 0.2882  | Boot(W2): std 0.0004 2.5/97.5% [+0.9951,+0.9968]  | Anker hadamard_local_corr 0.996 (W2), 0.987 (W3)
+  Steigung eta ~ eta_hat             W2=+1.0121  W3=+0.9621  W1s=+0.2526  | 3-Fenster: mean +0.7423 std(ddof1) 0.4248  | Boot(W2): std 0.0054 2.5/97.5% [+1.0013,+1.0223]  | Anker 1.014 (W2), 0.962 (W3)
+  Fisher-z: W2=3.108  W3=2.525  W1s=0.539  | Boot std(z) = 0.0552
+  Negativkontrolle (W2, eta_hat blockweise permutiert): corr = +0.0289
+  [0.7s]
+====================================================================================================
+A2 GHK-BRUECKE  eta_prim = -2 bc(sum_{p^k<=200} cos(g log p^k)/(k p^{k/2})), 60 Terme
+  W2: corr(eta,eta_prim)=0.9170 Steig.=0.7666 | corr(eta_hat,eta_prim)=0.9150 Steig.=0.7528 | R2(eta~eta_hat)=0.9920 R2(+eta_prim)=0.9922 dR2=1.95e-04 beta_prim=+0.0290
+  W3: corr(eta,eta_prim)=0.9201 Steig.=0.7921 | corr(eta_hat,eta_prim)=0.9131 Steig.=0.8066 | R2(eta~eta_hat)=0.9747 R2(+eta_prim)=0.9768 dR2=2.09e-03 beta_prim=+0.0965
+  W1s: corr(eta,eta_prim)=0.9147 Steig.=0.8425 | corr(eta_hat,eta_prim)=0.4515 Steig.=0.8109 | R2(eta~eta_hat)=0.2426 R2(+eta_prim)=0.8446 dR2=6.02e-01 beta_prim=+0.8009
+  corr(eta, eta_prim)                W2=+0.9170  W3=+0.9201  W1s=+0.9147  | 3-Fenster: mean +0.9173 std(ddof1) 0.0027  | Boot(W2): std 0.0069 2.5/97.5% [+0.9032,+0.9304]  | Anker ghk_bridge_match 0.91
+  Steigung eta ~ eta_prim            W2=+0.7666  W3=+0.7921  W1s=+0.8425  | 3-Fenster: mean +0.8004 std(ddof1) 0.0386  | Boot(W2): std 0.0133 2.5/97.5% [+0.7448,+0.7962]  | Anker 0.77 (W2) / 0.79 (W3)
+  corr(eta_hat, eta_prim)            W2=+0.9150  W3=+0.9131  W1s=+0.4515  | 3-Fenster: mean +0.7599 std(ddof1) 0.2671  | Boot(W2): std 0.0073 2.5/97.5% [+0.9003,+0.9291]  | Anker 0.915 (W2) / 0.913 (W3)
+  Steigung eta_hat ~ eta_prim        W2=+0.7528  W3=+0.8066  W1s=+0.8109  | 3-Fenster: mean +0.7901 std(ddof1) 0.0324  | Anker 0.75 (W2) / 0.81 (W3)
+  W2 F-a fake-p   : #Fakes >= echt -- corr(eta,.): 0/200 (max -0.127, |max| 0.388)  dR2: 0/200 (max 1.3e-04, mean 1.6e-05; echt 2.0e-04)  corr(eta_hat,.): 0/200 (max -0.125)
+  W2 F-b scramble : #Fakes >= echt -- corr(eta,.): 0/200 (max +0.188, |max| 0.188)  dR2: 0/200 (max 1.5e-04, mean 1.2e-05; echt 2.0e-04)  corr(eta_hat,.): 0/200 (max +0.183)
+  W3 F-a fake-p   : #Fakes >= echt -- corr(eta,.): 0/200 (max -0.122, |max| 0.430)  dR2: 0/200 (max 3.3e-04, mean 5.0e-05; echt 2.1e-03)  corr(eta_hat,.): 0/200 (max -0.125)
+  W3 F-b scramble : #Fakes >= echt -- corr(eta,.): 0/200 (max +0.110, |max| 0.160)  dR2: 0/200 (max 2.9e-04, mean 3.6e-05; echt 2.1e-03)  corr(eta_hat,.): 0/200 (max +0.113)
+  W1s F-a fake-p   : #Fakes >= echt -- corr(eta,.): 0/200 (max -0.025, |max| 0.430)  dR2: 0/200 (max 1.1e-01, mean 3.9e-02; echt 6.0e-01)  corr(eta_hat,.): 0/200 (max +0.053)
+  W1s F-b scramble : #Fakes >= echt -- corr(eta,.): 0/200 (max +0.113, |max| 0.129)  dR2: 0/200 (max 1.6e-02, mean 1.5e-03; echt 6.0e-01)  corr(eta_hat,.): 0/200 (max +0.128)
+  [4.9s]
+====================================================================================================
+A4 THETA  mu_j = Nullstellen von W(z) = sum w_i/(lam_i - z) in (lam_j, lam_{j+1}); theta_j = (mu_j-lam_j)/(lam_{j+1}-lam_j)
+  W2  lam=gamma^2: std theta_z=0.2970 std theta_1=0.1428 | ganz: corr=-0.6964 posadj=-0.7259 | innen (cut 100): corr=-0.7651 posadj=-0.7414 | Steigung logit~dlogw -1.114
+  W2  lam=gamma  : std theta_z=0.2967 std theta_1=0.1434 | ganz: corr=-0.6959 posadj=-0.7254 | innen (cut 100): corr=-0.7641 posadj=-0.7402 | Steigung logit~dlogw -1.113
+  W3  lam=gamma^2: std theta_z=0.3009 std theta_1=0.1416 | ganz: corr=-0.6559 posadj=-0.6731 | innen (cut 100): corr=-0.7474 posadj=-0.7020 | Steigung logit~dlogw -1.084
+  W3  lam=gamma  : std theta_z=0.3008 std theta_1=0.1435 | ganz: corr=-0.6514 posadj=-0.6701 | innen (cut 100): corr=-0.7473 posadj=-0.7019 | Steigung logit~dlogw -1.079
+  W1s lam=gamma^2: std theta_z=0.2569 std theta_1=0.1276 | ganz: corr=-0.7548 posadj=-0.8103 | innen (cut 100): corr=-0.8330 posadj=-0.8214 | Steigung logit~dlogw -1.075
+  W1s lam=gamma  : std theta_z=0.2703 std theta_1=0.1501 | ganz: corr=-0.7353 posadj=-0.8145 | innen (cut 100): corr=-0.8322 posadj=-0.8276 | Steigung logit~dlogw -1.088
+  W1  lam=gamma^2: std theta_z=0.2347 std theta_1=0.1193 | ganz: corr=-0.7846 posadj=-0.8029 | innen (cut 100): corr=-0.8416 posadj=-0.8208 | Steigung logit~dlogw -1.058
+  W1  lam=gamma  : std theta_z=0.2592 std theta_1=0.1552 | ganz: corr=-0.7583 posadj=-0.8153 | innen (cut 100): corr=-0.8471 posadj=-0.8367 | Steigung logit~dlogw -1.088
+  Innenschnitt-Scan W2 (cut: raw / posadj / n): 0: -0.696/-0.726/499  25: -0.719/-0.734/449  50: -0.734/-0.733/399  75: -0.751/-0.734/349  100: -0.765/-0.741/299  125: -0.767/-0.738/249  150: -0.767/-0.723/199  175: -0.810/-0.771/149  200: -0.827/-0.792/99
+  Verifikation mpmath (10 Luecken, dps 40): max |mu_float - mu_mp| / Luecke = 5.86e-13
+  corr(logit theta_z, dlog w) ganz   W2=-0.6964  W3=-0.6559  W1s=-0.7548  | 3-Fenster: mean -0.7024 std(ddof1) 0.0497  | Boot(W2): std 0.0340 2.5/97.5% [-0.7813,-0.6503]  | Anker theta_logit_corr -0.77 (Definition des Bereichs offen)
+  corr(logit theta_z, dlog w) innen100 W2=-0.7651  W3=-0.7474  W1s=-0.8330  | 3-Fenster: mean -0.7818 std(ddof1) 0.0452  | Boot(W2): std 0.0369 2.5/97.5% [-0.8351,-0.6928]  | Anker theta_logit_corr -0.77; posadj -0.74
+  [4.6s]
+w4prep_refs.json, theta_W2.npz geschrieben
+E  Poweranalyse S3: 32 GUE-Abstandsfolgen (R10C-Welten), 10 Hoehenversaetze je Welt und Hypothese, Seeds 7000+
+    W2: Hoehen 1420.7..1980.9; p=2-Periode 7.82..8.30 (Mittel 8.076 Niveaus); Amplitude a_2 im Mittel 0.1708
+    W4: Hoehen 2014.7..2546.8; p=2-Periode 8.32..8.66 (Mittel 8.502 Niveaus); Amplitude a_2 im Mittel 0.1626
+    Vorhergesagte Verschiebung der mittleren Periode: +0.425 Niveaus (Startprompt: 8.1 -> 8.6)
+----------------------------------------------------------------------------------------------------
+  Modulation: alle Linien mit f<0.5 (p^r<exp(L/2)); n = 320 Realisierungen je Hypothese
+    Periodogramm-Peak (Abstandsfolge): W2 8.097 +- 0.118   W4 8.502 +- 0.039   (Vorhersage 8.076 / 8.502); Peak/Median-Rauschen im Band: median 11.3
+    Trennmass d' = 4.61;  Fehlklassifikation am Schwellenwert 8.289: 2.5 %;  Differenz der Mittel = +0.405 Niveaus = 3.26 sigma (Einzelfensterpaar)
+    Periodogramm-Peak (eta_hat):        W2 8.141 +- 0.382   W4 8.574 +- 0.257   d' = 1.33, Fehlklassifikation 5.3 %
+    Chirp-Template-Test (LS-Amplitude p=2, W2- vs W4-Template): Fehlklassifikation 0.0 %
+----------------------------------------------------------------------------------------------------
+  Modulation: nur p=2; n = 320 Realisierungen je Hypothese
+    Periodogramm-Peak (Abstandsfolge): W2 8.081 +- 0.040   W4 8.501 +- 0.022   (Vorhersage 8.076 / 8.502); Peak/Median-Rauschen im Band: median 14.6
+    Trennmass d' = 12.86;  Fehlklassifikation am Schwellenwert 8.289: 0.9 %;  Differenz der Mittel = +0.420 Niveaus = 9.09 sigma (Einzelfensterpaar)
+    Periodogramm-Peak (eta_hat):        W2 8.084 +- 0.053   W4 8.501 +- 0.021   d' = 10.31, Fehlklassifikation 0.9 %
+    Chirp-Template-Test (LS-Amplitude p=2, W2- vs W4-Template): Fehlklassifikation 0.0 %
+  Null (reines GUE, ohne Modulation): Peak im Band bei 7.96 +- 0.89 Niveaus, Peak/Median 4.9 (Vergleich: mit Modulation s.o.)
+----------------------------------------------------------------------------------------------------
+  Kalibrierung an echten Abstandsfolgen (Periodogramm-Peak im p=2-Band; Band an die Fensterhoehe angepasst):
+    W1s (#1-#550): vorhergesagt 3.88..7.07 (Mittel 6.13);  Peak Abstandsfolge 6.46 (Peak/Median 9.3);  Peak eta_hat 6.24 (Peak/Median 11.8)
+    W3  (#476-#1025): vorhergesagt 7.02..7.82 (Mittel 7.46);  Peak Abstandsfolge 7.50 (Peak/Median 1275.5);  Peak eta_hat 7.50 (Peak/Median 103.5)
+    W2  (#976-#1525): vorhergesagt 7.82..8.30 (Mittel 8.08);  Peak Abstandsfolge 8.08 (Peak/Median 3768.0);  Peak eta_hat 8.08 (Peak/Median 156.9)
+  Linienspektrum echt (Periodogramm der Abstandsfolge; Peakhoehe am vorhergesagten Ort / Bandmedian; GUE-Vergleich sd00 im p=2-Band):
+    W3: Median des Periodogramms (0.09<f<0.5) = 13.17; 2:7.49/7.46(21x), 4:3.75/3.73(7x), 8:2.49/2.49(4x), 3:4.73/4.71(20x), 9:2.36/2.35(5x), 5:3.23/3.21(14x), 7:2.65/2.66(11x), 11:2.16/2.16(9x), 13:2.01/2.02(10x)
+    W2: Median des Periodogramms (0.09<f<0.5) = 10.02; 2:8.08/8.08(39x), 4:4.04/4.04(13x), 8:2.72/2.69(5x), 16:2.01/2.02(13x), 3:5.10/5.10(43x), 9:2.55/2.55(13x), 5:3.49/3.48(32x), 7:2.88/2.88(24x), 11:2.33/2.33(15x), 13:2.19/2.18(13x)
+    GUE sd00 (kein Linienspektrum): Median (0.09<f<0.5) = 24.60, Maximum im p=2-Band 41.2
+w4prep_power.json geschrieben [31s]
+prediction curves regenerated: byte-identical False; max |difference| 1.78e-15 over 180 numbers (the paper reads the sealed file; last digits may depend on the numpy/BLAS build)
+[W4/zeta_etahat] Kern #1531-#2030, Puffer #1506-#2055; Entfaltung raw; polyfit-Warnungen=[]
+    zeta_etahat: permB 8/32 [27s]
+    zeta_etahat: permB 16/32 [52s]
+    zeta_etahat: permB 24/32 [76s]
+    zeta_etahat: permB 32/32 [102s]
+W4/zeta_etahat: sigma(eta)=1.050220 PR=153.2 | z_tm=21.1454 (32/32) z_can=21.1454 (32/32) |dz|=2.47e-11 | D_tm(cut)=+1.1919 D_L(cut)=-0.2162 delta=+1.4082 | sum m = 1.000000000000
+  Guard: hoechster gelesener Index: Ordinaten #2055 (Grenze #2055), |zeta'| #0 (Grenze #2030)
+[W4/zeta_poly9a] Kern #1531-#2030, Puffer #1506-#2055; Entfaltung poly9a (Fit #1306-#2055, 750 Niveaus); polyfit-Warnungen=[]
+    zeta_poly9a: permB 8/32 [29s]
+    zeta_poly9a: permB 16/32 [68s]
+    zeta_poly9a: permB 24/32 [133s]
+    zeta_poly9a: permB 32/32 [192s]
+W4/zeta_poly9a: sigma(eta)=1.050370 PR=153.1 | z_tm=21.1041 (32/32) z_can=21.1041 (32/32) |dz|=2.65e-11 | D_tm(cut)=+1.1926 D_L(cut)=-0.2157 delta=+1.4084 | sum m = 1.000000000000
+  Guard: hoechster gelesener Index: Ordinaten #2055 (Grenze #2055), |zeta'| #0 (Grenze #2030)
+[W4/zeta_zprime] gelesen #1506-#2055
+    zeta_zprime: permB 8/32 [49s]
+    zeta_zprime: permB 16/32 [75s]
+    zeta_zprime: permB 24/32 [101s]
+    zeta_zprime: permB 32/32 [143s]
+W4/zeta_zprime: sigma(eta)=1.073745 PR=154.0 | z_tm=20.8104 (32/32) z_can=20.8104 (32/32) |dz|=7.81e-12 | D_tm(cut)=+1.1873 D_L(cut)=-0.2228 delta=+1.4100 | sum m = 1.000000000000
+  Guard: hoechster gelesener Index: Ordinaten #2055 (Grenze #2055), |zeta'| #2030 (Grenze #2030)
+[W4/gue/semi/matched] sigma(eta_hat_zeta[semi]) = 1.050219942802; Seeds 8000+sd
+    gue_semi_matched_sd00: permB 8/32 [33s]
+    gue_semi_matched_sd00: permB 16/32 [58s]
+    gue_semi_matched_sd00: permB 24/32 [84s]
+    gue_semi_matched_sd00: permB 32/32 [128s]
+  seed 8000: sigma_raw=2.187996 scale=0.479992 Fit=None polyfit-Warnungen=[]
+W4/gue_semi_matched_sd00: sigma(eta)=1.050220 PR=116.8 | z_tm=23.8867 (32/32) z_can=23.8867 (32/32) |dz|=5.33e-12 | D_tm(cut)=+1.8261 D_L(cut)=-0.1806 delta=+2.0067 | sum m = 1.000000000000
+  [129s]
+    gue_semi_matched_sd01: permB 8/32 [44s]
+    gue_semi_matched_sd01: permB 16/32 [69s]
+    gue_semi_matched_sd01: permB 24/32 [100s]
+    gue_semi_matched_sd01: permB 32/32 [138s]
+  seed 8001: sigma_raw=2.120147 scale=0.495352 Fit=None polyfit-Warnungen=[]
+W4/gue_semi_matched_sd01: sigma(eta)=1.050220 PR=200.8 | z_tm=23.0615 (32/32) z_can=23.0615 (32/32) |dz|=6.09e-12 | D_tm(cut)=+0.8434 D_L(cut)=-0.3757 delta=+1.2191 | sum m = 1.000000000000
+  [139s]
+    gue_semi_matched_sd02: permB 8/32 [56s]
+    gue_semi_matched_sd02: permB 16/32 [95s]
+    gue_semi_matched_sd02: permB 24/32 [129s]
+    gue_semi_matched_sd02: permB 32/32 [158s]
+  seed 8002: sigma_raw=2.250660 scale=0.466628 Fit=None polyfit-Warnungen=[]
+W4/gue_semi_matched_sd02: sigma(eta)=1.050220 PR=158.9 | z_tm=19.9672 (32/32) z_can=19.9672 (32/32) |dz|=1.61e-11 | D_tm(cut)=+0.8203 D_L(cut)=-0.1757 delta=+0.9961 | sum m = 1.000000000000
+  [159s]
+    gue_semi_matched_sd03: permB 8/32 [38s]
+    gue_semi_matched_sd03: permB 16/32 [76s]
+    gue_semi_matched_sd03: permB 24/32 [119s]
+    gue_semi_matched_sd03: permB 32/32 [155s]
+  seed 8003: sigma_raw=2.047754 scale=0.512864 Fit=None polyfit-Warnungen=[]
+W4/gue_semi_matched_sd03: sigma(eta)=1.050220 PR=98.4 | z_tm=21.5816 (32/32) z_can=21.5816 (32/32) |dz|=2.04e-12 | D_tm(cut)=+1.2378 D_L(cut)=-0.5158 delta=+1.7536 | sum m = 1.000000000000
+  [155s]
+    gue_semi_matched_sd04: permB 8/32 [27s]
+    gue_semi_matched_sd04: permB 16/32 [51s]
+    gue_semi_matched_sd04: permB 24/32 [76s]
+    gue_semi_matched_sd04: permB 32/32 [100s]
+  seed 8004: sigma_raw=2.086429 scale=0.503358 Fit=None polyfit-Warnungen=[]
+W4/gue_semi_matched_sd04: sigma(eta)=1.050220 PR=210.2 | z_tm=16.1150 (32/32) z_can=16.1150 (32/32) |dz|=8.24e-13 | D_tm(cut)=+1.7899 D_L(cut)=-0.2487 delta=+2.0386 | sum m = 1.000000000000
+  [100s]
+    gue_semi_matched_sd05: permB 8/32 [33s]
+    gue_semi_matched_sd05: permB 16/32 [59s]
+    gue_semi_matched_sd05: permB 24/32 [86s]
+    gue_semi_matched_sd05: permB 32/32 [119s]
+  seed 8005: sigma_raw=2.123821 scale=0.494496 Fit=None polyfit-Warnungen=[]
+W4/gue_semi_matched_sd05: sigma(eta)=1.050220 PR=148.5 | z_tm=19.6241 (32/32) z_can=19.6241 (32/32) |dz|=1.74e-12 | D_tm(cut)=+0.9942 D_L(cut)=-0.6547 delta=+1.6490 | sum m = 1.000000000000
+  [119s]
+    gue_semi_matched_sd06: permB 8/32 [44s]
+    gue_semi_matched_sd06: permB 16/32 [89s]
+    gue_semi_matched_sd06: permB 24/32 [134s]
+    gue_semi_matched_sd06: permB 32/32 [169s]
+  seed 8006: sigma_raw=1.997224 scale=0.525840 Fit=None polyfit-Warnungen=[]
+W4/gue_semi_matched_sd06: sigma(eta)=1.050220 PR=212.8 | z_tm=15.1684 (32/32) z_can=15.1684 (32/32) |dz|=1.13e-12 | D_tm(cut)=+1.7045 D_L(cut)=-0.2926 delta=+1.9971 | sum m = 1.000000000000
+  [170s]
+    gue_semi_matched_sd07: permB 8/32 [42s]
+    gue_semi_matched_sd07: permB 16/32 [77s]
+    gue_semi_matched_sd07: permB 24/32 [110s]
+    gue_semi_matched_sd07: permB 32/32 [137s]
+  seed 8007: sigma_raw=2.276313 scale=0.461369 Fit=None polyfit-Warnungen=[]
+W4/gue_semi_matched_sd07: sigma(eta)=1.050220 PR=174.8 | z_tm=28.0090 (32/32) z_can=28.0090 (32/32) |dz|=1.16e-12 | D_tm(cut)=+0.9412 D_L(cut)=-0.3326 delta=+1.2737 | sum m = 1.000000000000
+  [137s]
+    gue_semi_matched_sd08: permB 8/32 [30s]
+    gue_semi_matched_sd08: permB 16/32 [56s]
+    gue_semi_matched_sd08: permB 24/32 [79s]
+    gue_semi_matched_sd08: permB 32/32 [102s]
+  seed 8008: sigma_raw=2.203995 scale=0.476507 Fit=None polyfit-Warnungen=[]
+W4/gue_semi_matched_sd08: sigma(eta)=1.050220 PR=206.6 | z_tm=28.5744 (32/32) z_can=28.5744 (32/32) |dz|=3.22e-12 | D_tm(cut)=+1.2708 D_L(cut)=-0.3342 delta=+1.6050 | sum m = 1.000000000000
+  [103s]
+    gue_semi_matched_sd09: permB 8/32 [27s]
+    gue_semi_matched_sd09: permB 16/32 [51s]
+    gue_semi_matched_sd09: permB 24/32 [75s]
+    gue_semi_matched_sd09: permB 32/32 [99s]
+  seed 8009: sigma_raw=2.050064 scale=0.512286 Fit=None polyfit-Warnungen=[]
+W4/gue_semi_matched_sd09: sigma(eta)=1.050220 PR=173.5 | z_tm=17.3995 (32/32) z_can=17.3995 (32/32) |dz|=5.22e-12 | D_tm(cut)=+0.7595 D_L(cut)=-0.2762 delta=+1.0358 | sum m = 1.000000000000
+  [100s]
+    gue_semi_matched_sd10: permB 8/32 [27s]
+    gue_semi_matched_sd10: permB 16/32 [59s]
+    gue_semi_matched_sd10: permB 24/32 [103s]
+    gue_semi_matched_sd10: permB 32/32 [152s]
+  seed 8010: sigma_raw=2.160521 scale=0.486096 Fit=None polyfit-Warnungen=[]
+W4/gue_semi_matched_sd10: sigma(eta)=1.050220 PR=156.8 | z_tm=35.5690 (32/32) z_can=35.5690 (32/32) |dz|=2.88e-11 | D_tm(cut)=+1.1983 D_L(cut)=-0.3923 delta=+1.5906 | sum m = 1.000000000000
+  [152s]
+    gue_semi_matched_sd11: permB 8/32 [30s]
+    gue_semi_matched_sd11: permB 16/32 [54s]
+    gue_semi_matched_sd11: permB 24/32 [78s]
+    gue_semi_matched_sd11: permB 32/32 [101s]
+  seed 8011: sigma_raw=2.135752 scale=0.491733 Fit=None polyfit-Warnungen=[]
+W4/gue_semi_matched_sd11: sigma(eta)=1.050220 PR=182.0 | z_tm=28.1631 (32/32) z_can=28.1631 (32/32) |dz|=3.71e-11 | D_tm(cut)=+1.6264 D_L(cut)=-0.4235 delta=+2.0498 | sum m = 1.000000000000
+  [102s]
+    gue_semi_matched_sd12: permB 8/32 [26s]
+    gue_semi_matched_sd12: permB 16/32 [49s]
+    gue_semi_matched_sd12: permB 24/32 [71s]
+    gue_semi_matched_sd12: permB 32/32 [94s]
+  seed 8012: sigma_raw=2.229027 scale=0.471156 Fit=None polyfit-Warnungen=[]
+W4/gue_semi_matched_sd12: sigma(eta)=1.050220 PR=205.2 | z_tm=30.7064 (32/32) z_can=30.7064 (32/32) |dz|=3.82e-11 | D_tm(cut)=+1.0056 D_L(cut)=-0.4063 delta=+1.4119 | sum m = 1.000000000000
+  [94s]
+    gue_semi_matched_sd13: permB 8/32 [26s]
+    gue_semi_matched_sd13: permB 16/32 [50s]
+    gue_semi_matched_sd13: permB 24/32 [75s]
+    gue_semi_matched_sd13: permB 32/32 [98s]
+  seed 8013: sigma_raw=2.214909 scale=0.474160 Fit=None polyfit-Warnungen=[]
+W4/gue_semi_matched_sd13: sigma(eta)=1.050220 PR=184.0 | z_tm=21.3612 (32/32) z_can=21.3612 (32/32) |dz|=1.53e-11 | D_tm(cut)=+0.4970 D_L(cut)=-0.2107 delta=+0.7076 | sum m = 1.000000000000
+  [98s]
+    gue_semi_matched_sd14: permB 8/32 [26s]
+    gue_semi_matched_sd14: permB 16/32 [48s]
+    gue_semi_matched_sd14: permB 24/32 [71s]
+    gue_semi_matched_sd14: permB 32/32 [94s]
+  seed 8014: sigma_raw=2.374009 scale=0.442383 Fit=None polyfit-Warnungen=[]
+W4/gue_semi_matched_sd14: sigma(eta)=1.050220 PR=187.0 | z_tm=23.8652 (32/32) z_can=23.8652 (32/32) |dz|=1.91e-11 | D_tm(cut)=+2.4477 D_L(cut)=-0.2455 delta=+2.6932 | sum m = 1.000000000000
+  [94s]
+    gue_semi_matched_sd15: permB 8/32 [25s]
+    gue_semi_matched_sd15: permB 16/32 [48s]
+    gue_semi_matched_sd15: permB 24/32 [71s]
+    gue_semi_matched_sd15: permB 32/32 [93s]
+  seed 8015: sigma_raw=2.005355 scale=0.523708 Fit=None polyfit-Warnungen=[]
+W4/gue_semi_matched_sd15: sigma(eta)=1.050220 PR=120.8 | z_tm=20.1269 (32/32) z_can=20.1269 (32/32) |dz|=5.00e-12 | D_tm(cut)=+1.5925 D_L(cut)=-0.2329 delta=+1.8254 | sum m = 1.000000000000
+  [94s]
+    gue_semi_matched_sd16: permB 8/32 [26s]
+    gue_semi_matched_sd16: permB 16/32 [49s]
+    gue_semi_matched_sd16: permB 24/32 [71s]
+    gue_semi_matched_sd16: permB 32/32 [94s]
+  seed 8016: sigma_raw=1.922842 scale=0.546181 Fit=None polyfit-Warnungen=[]
+W4/gue_semi_matched_sd16: sigma(eta)=1.050220 PR=181.2 | z_tm=26.3065 (32/32) z_can=26.3065 (32/32) |dz|=1.05e-11 | D_tm(cut)=+1.0123 D_L(cut)=-0.1858 delta=+1.1981 | sum m = 1.000000000000
+  [94s]
+    gue_semi_matched_sd17: permB 8/32 [25s]
+    gue_semi_matched_sd17: permB 16/32 [48s]
+    gue_semi_matched_sd17: permB 24/32 [70s]
+    gue_semi_matched_sd17: permB 32/32 [93s]
+  seed 8017: sigma_raw=2.097951 scale=0.500593 Fit=None polyfit-Warnungen=[]
+W4/gue_semi_matched_sd17: sigma(eta)=1.050220 PR=178.8 | z_tm=15.7753 (32/32) z_can=15.7753 (32/32) |dz|=2.53e-12 | D_tm(cut)=+1.4296 D_L(cut)=-0.2465 delta=+1.6761 | sum m = 1.000000000000
+  [93s]
+    gue_semi_matched_sd18: permB 8/32 [26s]
+    gue_semi_matched_sd18: permB 16/32 [48s]
+    gue_semi_matched_sd18: permB 24/32 [71s]
+    gue_semi_matched_sd18: permB 32/32 [93s]
+  seed 8018: sigma_raw=2.295694 scale=0.457474 Fit=None polyfit-Warnungen=[]
+W4/gue_semi_matched_sd18: sigma(eta)=1.050220 PR=151.5 | z_tm=23.0735 (32/32) z_can=23.0735 (32/32) |dz|=5.53e-12 | D_tm(cut)=+1.3242 D_L(cut)=-0.2076 delta=+1.5318 | sum m = 1.000000000000
+  [94s]
+    gue_semi_matched_sd19: permB 8/32 [26s]
+    gue_semi_matched_sd19: permB 16/32 [50s]
+    gue_semi_matched_sd19: permB 24/32 [73s]
+    gue_semi_matched_sd19: permB 32/32 [95s]
+  seed 8019: sigma_raw=2.132838 scale=0.492405 Fit=None polyfit-Warnungen=[]
+W4/gue_semi_matched_sd19: sigma(eta)=1.050220 PR=169.0 | z_tm=20.9133 (32/32) z_can=20.9133 (32/32) |dz|=1.17e-11 | D_tm(cut)=+0.9214 D_L(cut)=-0.1719 delta=+1.0933 | sum m = 1.000000000000
+  [96s]
+    gue_semi_matched_sd20: permB 8/32 [26s]
+    gue_semi_matched_sd20: permB 16/32 [51s]
+    gue_semi_matched_sd20: permB 24/32 [74s]
+    gue_semi_matched_sd20: permB 32/32 [97s]
+  seed 8020: sigma_raw=1.990050 scale=0.527735 Fit=None polyfit-Warnungen=[]
+W4/gue_semi_matched_sd20: sigma(eta)=1.050220 PR=177.4 | z_tm=17.1462 (32/32) z_can=17.1462 (32/32) |dz|=9.03e-12 | D_tm(cut)=+1.6054 D_L(cut)=-0.2265 delta=+1.8319 | sum m = 1.000000000000
+  [97s]
+    gue_semi_matched_sd21: permB 8/32 [26s]
+    gue_semi_matched_sd21: permB 16/32 [50s]
+    gue_semi_matched_sd21: permB 24/32 [73s]
+    gue_semi_matched_sd21: permB 32/32 [96s]
+  seed 8021: sigma_raw=2.090015 scale=0.502494 Fit=None polyfit-Warnungen=[]
+W4/gue_semi_matched_sd21: sigma(eta)=1.050220 PR=194.7 | z_tm=17.0677 (32/32) z_can=17.0677 (32/32) |dz|=6.33e-12 | D_tm(cut)=+2.4412 D_L(cut)=-0.2446 delta=+2.6858 | sum m = 1.000000000000
+  [97s]
+    gue_semi_matched_sd22: permB 8/32 [26s]
+    gue_semi_matched_sd22: permB 16/32 [49s]
+    gue_semi_matched_sd22: permB 24/32 [73s]
+    gue_semi_matched_sd22: permB 32/32 [95s]
+  seed 8022: sigma_raw=2.286548 scale=0.459304 Fit=None polyfit-Warnungen=[]
+W4/gue_semi_matched_sd22: sigma(eta)=1.050220 PR=163.9 | z_tm=24.3483 (32/32) z_can=24.3483 (32/32) |dz|=4.89e-12 | D_tm(cut)=+0.9800 D_L(cut)=-0.2850 delta=+1.2649 | sum m = 1.000000000000
+  [96s]
+    gue_semi_matched_sd23: permB 8/32 [26s]
+    gue_semi_matched_sd23: permB 16/32 [48s]
+    gue_semi_matched_sd23: permB 24/32 [71s]
+    gue_semi_matched_sd23: permB 32/32 [94s]
+  seed 8023: sigma_raw=2.230021 scale=0.470946 Fit=None polyfit-Warnungen=[]
+W4/gue_semi_matched_sd23: sigma(eta)=1.050220 PR=197.6 | z_tm=25.7180 (32/32) z_can=25.7180 (32/32) |dz|=1.36e-11 | D_tm(cut)=+0.6543 D_L(cut)=-0.3126 delta=+0.9670 | sum m = 1.000000000000
+  [95s]
+    gue_semi_matched_sd24: permB 8/32 [26s]
+    gue_semi_matched_sd24: permB 16/32 [49s]
+    gue_semi_matched_sd24: permB 24/32 [72s]
+    gue_semi_matched_sd24: permB 32/32 [95s]
+  seed 8024: sigma_raw=2.050253 scale=0.512239 Fit=None polyfit-Warnungen=[]
+W4/gue_semi_matched_sd24: sigma(eta)=1.050220 PR=183.8 | z_tm=27.7076 (32/32) z_can=27.7076 (32/32) |dz|=1.92e-11 | D_tm(cut)=+1.9820 D_L(cut)=-0.2776 delta=+2.2596 | sum m = 1.000000000000
+  [95s]
+    gue_semi_matched_sd25: permB 8/32 [26s]
+    gue_semi_matched_sd25: permB 16/32 [48s]
+    gue_semi_matched_sd25: permB 24/32 [72s]
+    gue_semi_matched_sd25: permB 32/32 [95s]
+  seed 8025: sigma_raw=2.292087 scale=0.458194 Fit=None polyfit-Warnungen=[]
+W4/gue_semi_matched_sd25: sigma(eta)=1.050220 PR=198.6 | z_tm=23.6320 (32/32) z_can=23.6320 (32/32) |dz|=8.68e-12 | D_tm(cut)=+0.8976 D_L(cut)=-0.2767 delta=+1.1742 | sum m = 1.000000000000
+  [95s]
+    gue_semi_matched_sd26: permB 8/32 [27s]
+    gue_semi_matched_sd26: permB 16/32 [52s]
+    gue_semi_matched_sd26: permB 24/32 [74s]
+    gue_semi_matched_sd26: permB 32/32 [97s]
+  seed 8026: sigma_raw=1.962757 scale=0.535074 Fit=None polyfit-Warnungen=[]
+W4/gue_semi_matched_sd26: sigma(eta)=1.050220 PR=182.3 | z_tm=15.1914 (32/32) z_can=15.1914 (32/32) |dz|=8.47e-12 | D_tm(cut)=+1.0620 D_L(cut)=-0.2191 delta=+1.2811 | sum m = 1.000000000000
+  [97s]
+    gue_semi_matched_sd27: permB 8/32 [25s]
+    gue_semi_matched_sd27: permB 16/32 [48s]
+    gue_semi_matched_sd27: permB 24/32 [70s]
+    gue_semi_matched_sd27: permB 32/32 [93s]
+  seed 8027: sigma_raw=2.334233 scale=0.449921 Fit=None polyfit-Warnungen=[]
+W4/gue_semi_matched_sd27: sigma(eta)=1.050220 PR=160.7 | z_tm=15.9635 (32/32) z_can=15.9635 (32/32) |dz|=9.52e-13 | D_tm(cut)=+1.5659 D_L(cut)=-0.4456 delta=+2.0114 | sum m = 1.000000000000
+  [93s]
+    gue_semi_matched_sd28: permB 8/32 [26s]
+    gue_semi_matched_sd28: permB 16/32 [49s]
+    gue_semi_matched_sd28: permB 24/32 [73s]
+    gue_semi_matched_sd28: permB 32/32 [96s]
+  seed 8028: sigma_raw=2.297129 scale=0.457188 Fit=None polyfit-Warnungen=[]
+W4/gue_semi_matched_sd28: sigma(eta)=1.050220 PR=185.7 | z_tm=17.6866 (32/32) z_can=17.6866 (32/32) |dz|=5.27e-12 | D_tm(cut)=+0.9194 D_L(cut)=-0.4008 delta=+1.3203 | sum m = 1.000000000000
+  [96s]
+    gue_semi_matched_sd29: permB 8/32 [27s]
+    gue_semi_matched_sd29: permB 16/32 [50s]
+    gue_semi_matched_sd29: permB 24/32 [73s]
+    gue_semi_matched_sd29: permB 32/32 [97s]
+  seed 8029: sigma_raw=1.829257 scale=0.574124 Fit=None polyfit-Warnungen=[]
+W4/gue_semi_matched_sd29: sigma(eta)=1.050220 PR=169.8 | z_tm=15.8657 (32/32) z_can=15.8657 (32/32) |dz|=3.66e-12 | D_tm(cut)=+2.7757 D_L(cut)=-0.3013 delta=+3.0770 | sum m = 1.000000000000
+  [97s]
+    gue_semi_matched_sd30: permB 8/32 [26s]
+    gue_semi_matched_sd30: permB 16/32 [48s]
+    gue_semi_matched_sd30: permB 24/32 [71s]
+    gue_semi_matched_sd30: permB 32/32 [94s]
+  seed 8030: sigma_raw=2.104686 scale=0.498991 Fit=None polyfit-Warnungen=[]
+W4/gue_semi_matched_sd30: sigma(eta)=1.050220 PR=188.2 | z_tm=26.0354 (32/32) z_can=26.0354 (32/32) |dz|=2.47e-12 | D_tm(cut)=+1.8037 D_L(cut)=-0.3735 delta=+2.1772 | sum m = 1.000000000000
+  [94s]
+    gue_semi_matched_sd31: permB 8/32 [25s]
+    gue_semi_matched_sd31: permB 16/32 [48s]
+    gue_semi_matched_sd31: permB 24/32 [71s]
+    gue_semi_matched_sd31: permB 32/32 [94s]
+  seed 8031: sigma_raw=2.174709 scale=0.482924 Fit=None polyfit-Warnungen=[]
+W4/gue_semi_matched_sd31: sigma(eta)=1.050220 PR=141.4 | z_tm=18.5112 (32/32) z_can=18.5112 (32/32) |dz|=1.90e-12 | D_tm(cut)=+1.6724 D_L(cut)=-0.1719 delta=+1.8443 | sum m = 1.000000000000
+  [94s]
+  Guard: hoechster gelesener Index: Ordinaten #2055 (Grenze #2055), |zeta'| #0 (Grenze #2030)
+[W4/gue/poly9a/matched] sigma(eta_hat_zeta[poly9a]) = 1.050369888597; Seeds 8000+sd
+    gue_poly9a_matched_sd00: permB 8/32 [43s]
+    gue_poly9a_matched_sd00: permB 16/32 [66s]
+    gue_poly9a_matched_sd00: permB 24/32 [91s]
+    gue_poly9a_matched_sd00: permB 32/32 [114s]
+  seed 8000: sigma_raw=2.159055 scale=0.486495 Fit=(1025, 1774, 750) polyfit-Warnungen=[]
+W4/gue_poly9a_matched_sd00: sigma(eta)=1.050370 PR=118.3 | z_tm=24.7440 (32/32) z_can=24.7440 (32/32) |dz|=1.01e-11 | D_tm(cut)=+1.8771 D_L(cut)=-0.1804 delta=+2.0575 | sum m = 1.000000000000
+  [114s]
+    gue_poly9a_matched_sd01: permB 8/32 [26s]
+    gue_poly9a_matched_sd01: permB 16/32 [49s]
+    gue_poly9a_matched_sd01: permB 24/32 [72s]
+    gue_poly9a_matched_sd01: permB 32/32 [95s]
+  seed 8001: sigma_raw=2.106694 scale=0.498587 Fit=(1025, 1774, 750) polyfit-Warnungen=[]
+W4/gue_poly9a_matched_sd01: sigma(eta)=1.050370 PR=204.0 | z_tm=22.7927 (32/32) z_can=22.7927 (32/32) |dz|=4.12e-12 | D_tm(cut)=+0.8931 D_L(cut)=-0.3330 delta=+1.2261 | sum m = 1.000000000000
+  [95s]
+    gue_poly9a_matched_sd02: permB 8/32 [26s]
+    gue_poly9a_matched_sd02: permB 16/32 [49s]
+    gue_poly9a_matched_sd02: permB 24/32 [72s]
+    gue_poly9a_matched_sd02: permB 32/32 [96s]
+  seed 8002: sigma_raw=2.221638 scale=0.472791 Fit=(1025, 1774, 750) polyfit-Warnungen=[]
+W4/gue_poly9a_matched_sd02: sigma(eta)=1.050370 PR=160.2 | z_tm=21.5965 (32/32) z_can=21.5965 (32/32) |dz|=1.76e-11 | D_tm(cut)=+0.7231 D_L(cut)=-0.2536 delta=+0.9767 | sum m = 1.000000000000
+  [96s]
+    gue_poly9a_matched_sd03: permB 8/32 [26s]
+    gue_poly9a_matched_sd03: permB 16/32 [49s]
+    gue_poly9a_matched_sd03: permB 24/32 [72s]
+    gue_poly9a_matched_sd03: permB 32/32 [95s]
+  seed 8003: sigma_raw=2.061956 scale=0.509405 Fit=(1025, 1774, 750) polyfit-Warnungen=[]
+W4/gue_poly9a_matched_sd03: sigma(eta)=1.050370 PR=99.5 | z_tm=23.5838 (32/32) z_can=23.5838 (32/32) |dz|=1.01e-11 | D_tm(cut)=+1.2194 D_L(cut)=-0.5101 delta=+1.7295 | sum m = 1.000000000000
+  [95s]
+    gue_poly9a_matched_sd04: permB 8/32 [26s]
+    gue_poly9a_matched_sd04: permB 16/32 [49s]
+    gue_poly9a_matched_sd04: permB 24/32 [72s]
+    gue_poly9a_matched_sd04: permB 32/32 [95s]
+  seed 8004: sigma_raw=2.083646 scale=0.504102 Fit=(1025, 1774, 750) polyfit-Warnungen=[]
+W4/gue_poly9a_matched_sd04: sigma(eta)=1.050370 PR=207.5 | z_tm=16.4584 (32/32) z_can=16.4584 (32/32) |dz|=5.81e-12 | D_tm(cut)=+1.8126 D_L(cut)=-0.2228 delta=+2.0354 | sum m = 1.000000000000
+  [95s]
+    gue_poly9a_matched_sd05: permB 8/32 [26s]
+    gue_poly9a_matched_sd05: permB 16/32 [50s]
+    gue_poly9a_matched_sd05: permB 24/32 [72s]
+    gue_poly9a_matched_sd05: permB 32/32 [95s]
+  seed 8005: sigma_raw=2.115516 scale=0.496508 Fit=(1025, 1774, 750) polyfit-Warnungen=[]
+W4/gue_poly9a_matched_sd05: sigma(eta)=1.050370 PR=149.4 | z_tm=20.0483 (32/32) z_can=20.0483 (32/32) |dz|=1.31e-11 | D_tm(cut)=+1.1385 D_L(cut)=-0.5065 delta=+1.6451 | sum m = 1.000000000000
+  [96s]
+    gue_poly9a_matched_sd06: permB 8/32 [26s]
+    gue_poly9a_matched_sd06: permB 16/32 [49s]
+    gue_poly9a_matched_sd06: permB 24/32 [75s]
+    gue_poly9a_matched_sd06: permB 32/32 [98s]
+  seed 8006: sigma_raw=1.995945 scale=0.526252 Fit=(1025, 1774, 750) polyfit-Warnungen=[]
+W4/gue_poly9a_matched_sd06: sigma(eta)=1.050370 PR=212.6 | z_tm=15.2034 (32/32) z_can=15.2034 (32/32) |dz|=4.02e-12 | D_tm(cut)=+1.4683 D_L(cut)=-0.3267 delta=+1.7950 | sum m = 1.000000000000
+  [98s]
+    gue_poly9a_matched_sd07: permB 8/32 [26s]
+    gue_poly9a_matched_sd07: permB 16/32 [49s]
+    gue_poly9a_matched_sd07: permB 24/32 [72s]
+    gue_poly9a_matched_sd07: permB 32/32 [95s]
+  seed 8007: sigma_raw=2.270464 scale=0.462623 Fit=(1025, 1774, 750) polyfit-Warnungen=[]
+W4/gue_poly9a_matched_sd07: sigma(eta)=1.050370 PR=175.9 | z_tm=27.5518 (32/32) z_can=27.5518 (32/32) |dz|=1.45e-12 | D_tm(cut)=+0.9861 D_L(cut)=-0.2879 delta=+1.2740 | sum m = 1.000000000000
+  [95s]
+    gue_poly9a_matched_sd08: permB 8/32 [25s]
+    gue_poly9a_matched_sd08: permB 16/32 [49s]
+    gue_poly9a_matched_sd08: permB 24/32 [71s]
+    gue_poly9a_matched_sd08: permB 32/32 [96s]
+  seed 8008: sigma_raw=2.214162 scale=0.474387 Fit=(1025, 1774, 750) polyfit-Warnungen=[]
+W4/gue_poly9a_matched_sd08: sigma(eta)=1.050370 PR=205.5 | z_tm=32.0635 (32/32) z_can=32.0635 (32/32) |dz|=1.72e-11 | D_tm(cut)=+1.2734 D_L(cut)=-0.2948 delta=+1.5681 | sum m = 1.000000000000
+  [97s]
+    gue_poly9a_matched_sd09: permB 8/32 [48s]
+    gue_poly9a_matched_sd09: permB 16/32 [90s]
+    gue_poly9a_matched_sd09: permB 24/32 [133s]
+    gue_poly9a_matched_sd09: permB 32/32 [176s]
+  seed 8009: sigma_raw=2.049365 scale=0.512534 Fit=(1025, 1774, 750) polyfit-Warnungen=[]
+W4/gue_poly9a_matched_sd09: sigma(eta)=1.050370 PR=173.8 | z_tm=16.7686 (32/32) z_can=16.7686 (32/32) |dz|=1.78e-12 | D_tm(cut)=+0.8389 D_L(cut)=-0.2091 delta=+1.0479 | sum m = 1.000000000000
+  [177s]
+    gue_poly9a_matched_sd10: permB 8/32 [34s]
+    gue_poly9a_matched_sd10: permB 16/32 [56s]
+    gue_poly9a_matched_sd10: permB 24/32 [79s]
+    gue_poly9a_matched_sd10: permB 32/32 [102s]
+  seed 8010: sigma_raw=2.153033 scale=0.487856 Fit=(1025, 1774, 750) polyfit-Warnungen=[]
+W4/gue_poly9a_matched_sd10: sigma(eta)=1.050370 PR=151.3 | z_tm=34.6159 (32/32) z_can=34.6159 (32/32) |dz|=2.84e-12 | D_tm(cut)=+1.3371 D_L(cut)=-0.3745 delta=+1.7117 | sum m = 1.000000000000
+  [102s]
+    gue_poly9a_matched_sd11: permB 8/32 [25s]
+    gue_poly9a_matched_sd11: permB 16/32 [48s]
+    gue_poly9a_matched_sd11: permB 24/32 [71s]
+    gue_poly9a_matched_sd11: permB 32/32 [94s]
+  seed 8011: sigma_raw=2.137642 scale=0.491369 Fit=(1025, 1774, 750) polyfit-Warnungen=[]
+W4/gue_poly9a_matched_sd11: sigma(eta)=1.050370 PR=182.1 | z_tm=28.0756 (32/32) z_can=28.0756 (32/32) |dz|=1.84e-11 | D_tm(cut)=+1.5469 D_L(cut)=-0.4802 delta=+2.0272 | sum m = 1.000000000000
+  [94s]
+    gue_poly9a_matched_sd12: permB 8/32 [29s]
+    gue_poly9a_matched_sd12: permB 16/32 [51s]
+    gue_poly9a_matched_sd12: permB 24/32 [74s]
+    gue_poly9a_matched_sd12: permB 32/32 [96s]
+  seed 8012: sigma_raw=2.235475 scale=0.469864 Fit=(1025, 1774, 750) polyfit-Warnungen=[]
+W4/gue_poly9a_matched_sd12: sigma(eta)=1.050370 PR=203.9 | z_tm=29.9179 (32/32) z_can=29.9179 (32/32) |dz|=1.80e-11 | D_tm(cut)=+1.0069 D_L(cut)=-0.4168 delta=+1.4236 | sum m = 1.000000000000
+  [97s]
+    gue_poly9a_matched_sd13: permB 8/32 [25s]
+    gue_poly9a_matched_sd13: permB 16/32 [49s]
+    gue_poly9a_matched_sd13: permB 24/32 [71s]
+    gue_poly9a_matched_sd13: permB 32/32 [94s]
+  seed 8013: sigma_raw=2.207829 scale=0.475748 Fit=(1025, 1774, 750) polyfit-Warnungen=[]
+W4/gue_poly9a_matched_sd13: sigma(eta)=1.050370 PR=185.7 | z_tm=20.1290 (32/32) z_can=20.1290 (32/32) |dz|=4.21e-12 | D_tm(cut)=+0.4398 D_L(cut)=-0.2631 delta=+0.7029 | sum m = 1.000000000000
+  [94s]
+    gue_poly9a_matched_sd14: permB 8/32 [25s]
+    gue_poly9a_matched_sd14: permB 16/32 [49s]
+    gue_poly9a_matched_sd14: permB 24/32 [72s]
+    gue_poly9a_matched_sd14: permB 32/32 [94s]
+  seed 8014: sigma_raw=2.365614 scale=0.444016 Fit=(1025, 1774, 750) polyfit-Warnungen=[]
+W4/gue_poly9a_matched_sd14: sigma(eta)=1.050370 PR=188.9 | z_tm=24.2449 (32/32) z_can=24.2449 (32/32) |dz|=2.87e-11 | D_tm(cut)=+2.3772 D_L(cut)=-0.3170 delta=+2.6942 | sum m = 1.000000000000
+  [95s]
+    gue_poly9a_matched_sd15: permB 8/32 [26s]
+    gue_poly9a_matched_sd15: permB 16/32 [48s]
+    gue_poly9a_matched_sd15: permB 24/32 [71s]
+    gue_poly9a_matched_sd15: permB 32/32 [103s]
+  seed 8015: sigma_raw=2.004741 scale=0.523943 Fit=(1025, 1774, 750) polyfit-Warnungen=[]
+W4/gue_poly9a_matched_sd15: sigma(eta)=1.050370 PR=123.0 | z_tm=20.6075 (32/32) z_can=20.6075 (32/32) |dz|=2.89e-11 | D_tm(cut)=+1.6097 D_L(cut)=-0.2024 delta=+1.8121 | sum m = 1.000000000000
+  [103s]
+    gue_poly9a_matched_sd16: permB 8/32 [47s]
+    gue_poly9a_matched_sd16: permB 16/32 [89s]
+    gue_poly9a_matched_sd16: permB 24/32 [131s]
+    gue_poly9a_matched_sd16: permB 32/32 [173s]
+  seed 8016: sigma_raw=1.917778 scale=0.547701 Fit=(1025, 1774, 750) polyfit-Warnungen=[]
+W4/gue_poly9a_matched_sd16: sigma(eta)=1.050370 PR=185.5 | z_tm=26.0199 (32/32) z_can=26.0199 (32/32) |dz|=1.17e-11 | D_tm(cut)=+0.9951 D_L(cut)=-0.2004 delta=+1.1955 | sum m = 1.000000000000
+  [174s]
+    gue_poly9a_matched_sd17: permB 8/32 [48s]
+    gue_poly9a_matched_sd17: permB 16/32 [96s]
+    gue_poly9a_matched_sd17: permB 24/32 [138s]
+    gue_poly9a_matched_sd17: permB 32/32 [182s]
+  seed 8017: sigma_raw=2.096180 scale=0.501088 Fit=(1025, 1774, 750) polyfit-Warnungen=[]
+W4/gue_poly9a_matched_sd17: sigma(eta)=1.050370 PR=175.6 | z_tm=15.1565 (32/32) z_can=15.1565 (32/32) |dz|=5.97e-13 | D_tm(cut)=+1.5118 D_L(cut)=-0.2884 delta=+1.8002 | sum m = 1.000000000000
+  [182s]
+    gue_poly9a_matched_sd18: permB 8/32 [40s]
+    gue_poly9a_matched_sd18: permB 16/32 [63s]
+    gue_poly9a_matched_sd18: permB 24/32 [87s]
+    gue_poly9a_matched_sd18: permB 32/32 [110s]
+  seed 8018: sigma_raw=2.302850 scale=0.456117 Fit=(1025, 1774, 750) polyfit-Warnungen=[]
+W4/gue_poly9a_matched_sd18: sigma(eta)=1.050370 PR=148.6 | z_tm=25.2134 (32/32) z_can=25.2134 (32/32) |dz|=3.30e-12 | D_tm(cut)=+1.2299 D_L(cut)=-0.3176 delta=+1.5475 | sum m = 1.000000000000
+  [110s]
+    gue_poly9a_matched_sd19: permB 8/32 [27s]
+    gue_poly9a_matched_sd19: permB 16/32 [50s]
+    gue_poly9a_matched_sd19: permB 24/32 [72s]
+    gue_poly9a_matched_sd19: permB 32/32 [95s]
+  seed 8019: sigma_raw=2.148966 scale=0.488779 Fit=(1025, 1774, 750) polyfit-Warnungen=[]
+W4/gue_poly9a_matched_sd19: sigma(eta)=1.050370 PR=171.5 | z_tm=19.0060 (32/32) z_can=19.0060 (32/32) |dz|=1.76e-12 | D_tm(cut)=+0.8845 D_L(cut)=-0.1886 delta=+1.0731 | sum m = 1.000000000000
+  [95s]
+    gue_poly9a_matched_sd20: permB 8/32 [26s]
+    gue_poly9a_matched_sd20: permB 16/32 [49s]
+    gue_poly9a_matched_sd20: permB 24/32 [73s]
+    gue_poly9a_matched_sd20: permB 32/32 [96s]
+  seed 8020: sigma_raw=1.979745 scale=0.530558 Fit=(1025, 1774, 750) polyfit-Warnungen=[]
+W4/gue_poly9a_matched_sd20: sigma(eta)=1.050370 PR=180.7 | z_tm=17.0768 (32/32) z_can=17.0768 (32/32) |dz|=1.21e-11 | D_tm(cut)=+1.6167 D_L(cut)=-0.2172 delta=+1.8339 | sum m = 1.000000000000
+  [97s]
+    gue_poly9a_matched_sd21: permB 8/32 [25s]
+    gue_poly9a_matched_sd21: permB 16/32 [48s]
+    gue_poly9a_matched_sd21: permB 24/32 [71s]
+    gue_poly9a_matched_sd21: permB 32/32 [94s]
+  seed 8021: sigma_raw=2.090347 scale=0.502486 Fit=(1025, 1774, 750) polyfit-Warnungen=[]
+W4/gue_poly9a_matched_sd21: sigma(eta)=1.050370 PR=191.9 | z_tm=17.4890 (32/32) z_can=17.4890 (32/32) |dz|=3.40e-12 | D_tm(cut)=+2.3872 D_L(cut)=-0.2875 delta=+2.6747 | sum m = 1.000000000000
+  [94s]
+    gue_poly9a_matched_sd22: permB 8/32 [25s]
+    gue_poly9a_matched_sd22: permB 16/32 [48s]
+    gue_poly9a_matched_sd22: permB 24/32 [73s]
+    gue_poly9a_matched_sd22: permB 32/32 [96s]
+  seed 8022: sigma_raw=2.283769 scale=0.459928 Fit=(1025, 1774, 750) polyfit-Warnungen=[]
+W4/gue_poly9a_matched_sd22: sigma(eta)=1.050370 PR=165.4 | z_tm=25.3549 (32/32) z_can=25.3549 (32/32) |dz|=2.49e-11 | D_tm(cut)=+0.8970 D_L(cut)=-0.3404 delta=+1.2374 | sum m = 1.000000000000
+  [96s]
+    gue_poly9a_matched_sd23: permB 8/32 [26s]
+    gue_poly9a_matched_sd23: permB 16/32 [49s]
+    gue_poly9a_matched_sd23: permB 24/32 [71s]
+    gue_poly9a_matched_sd23: permB 32/32 [94s]
+  seed 8023: sigma_raw=2.228618 scale=0.471310 Fit=(1025, 1774, 750) polyfit-Warnungen=[]
+W4/gue_poly9a_matched_sd23: sigma(eta)=1.050370 PR=202.3 | z_tm=27.0641 (32/32) z_can=27.0641 (32/32) |dz|=2.14e-11 | D_tm(cut)=+0.8448 D_L(cut)=-0.2863 delta=+1.1311 | sum m = 1.000000000000
+  [94s]
+    gue_poly9a_matched_sd24: permB 8/32 [25s]
+    gue_poly9a_matched_sd24: permB 16/32 [48s]
+    gue_poly9a_matched_sd24: permB 24/32 [71s]
+    gue_poly9a_matched_sd24: permB 32/32 [95s]
+  seed 8024: sigma_raw=2.050405 scale=0.512274 Fit=(1025, 1774, 750) polyfit-Warnungen=[]
+W4/gue_poly9a_matched_sd24: sigma(eta)=1.050370 PR=183.0 | z_tm=28.6006 (32/32) z_can=28.6006 (32/32) |dz|=1.32e-11 | D_tm(cut)=+1.9337 D_L(cut)=-0.2762 delta=+2.2099 | sum m = 1.000000000000
+  [95s]
+    gue_poly9a_matched_sd25: permB 8/32 [26s]
+    gue_poly9a_matched_sd25: permB 16/32 [49s]
+    gue_poly9a_matched_sd25: permB 24/32 [73s]
+    gue_poly9a_matched_sd25: permB 32/32 [98s]
+  seed 8025: sigma_raw=2.287771 scale=0.459124 Fit=(1025, 1774, 750) polyfit-Warnungen=[]
+W4/gue_poly9a_matched_sd25: sigma(eta)=1.050370 PR=198.5 | z_tm=23.5304 (32/32) z_can=23.5304 (32/32) |dz|=1.46e-11 | D_tm(cut)=+0.8146 D_L(cut)=-0.3219 delta=+1.1365 | sum m = 1.000000000000
+  [98s]
+    gue_poly9a_matched_sd26: permB 8/32 [27s]
+    gue_poly9a_matched_sd26: permB 16/32 [51s]
+    gue_poly9a_matched_sd26: permB 24/32 [74s]
+    gue_poly9a_matched_sd26: permB 32/32 [98s]
+  seed 8026: sigma_raw=1.968820 scale=0.533502 Fit=(1025, 1774, 750) polyfit-Warnungen=[]
+W4/gue_poly9a_matched_sd26: sigma(eta)=1.050370 PR=182.9 | z_tm=15.0869 (32/32) z_can=15.0869 (32/32) |dz|=1.20e-11 | D_tm(cut)=+1.0617 D_L(cut)=-0.1861 delta=+1.2478 | sum m = 1.000000000000
+  [98s]
+    gue_poly9a_matched_sd27: permB 8/32 [25s]
+    gue_poly9a_matched_sd27: permB 16/32 [48s]
+    gue_poly9a_matched_sd27: permB 24/32 [72s]
+    gue_poly9a_matched_sd27: permB 32/32 [96s]
+  seed 8027: sigma_raw=2.348253 scale=0.447298 Fit=(1025, 1774, 750) polyfit-Warnungen=[]
+W4/gue_poly9a_matched_sd27: sigma(eta)=1.050370 PR=164.5 | z_tm=15.8183 (32/32) z_can=15.8183 (32/32) |dz|=6.19e-12 | D_tm(cut)=+1.5226 D_L(cut)=-0.4699 delta=+1.9925 | sum m = 1.000000000000
+  [97s]
+    gue_poly9a_matched_sd28: permB 8/32 [27s]
+    gue_poly9a_matched_sd28: permB 16/32 [50s]
+    gue_poly9a_matched_sd28: permB 24/32 [73s]
+    gue_poly9a_matched_sd28: permB 32/32 [99s]
+  seed 8028: sigma_raw=2.281612 scale=0.460363 Fit=(1025, 1774, 750) polyfit-Warnungen=[]
+W4/gue_poly9a_matched_sd28: sigma(eta)=1.050370 PR=181.6 | z_tm=18.2281 (32/32) z_can=18.2281 (32/32) |dz|=1.48e-11 | D_tm(cut)=+0.9640 D_L(cut)=-0.3840 delta=+1.3480 | sum m = 1.000000000000
+  [99s]
+    gue_poly9a_matched_sd29: permB 8/32 [27s]
+    gue_poly9a_matched_sd29: permB 16/32 [50s]
+    gue_poly9a_matched_sd29: permB 24/32 [74s]
+    gue_poly9a_matched_sd29: permB 32/32 [97s]
+  seed 8029: sigma_raw=1.829128 scale=0.574246 Fit=(1025, 1774, 750) polyfit-Warnungen=[]
+W4/gue_poly9a_matched_sd29: sigma(eta)=1.050370 PR=170.4 | z_tm=15.5587 (32/32) z_can=15.5587 (32/32) |dz|=9.14e-12 | D_tm(cut)=+2.7766 D_L(cut)=-0.2311 delta=+3.0077 | sum m = 1.000000000000
+  [98s]
+    gue_poly9a_matched_sd30: permB 8/32 [26s]
+    gue_poly9a_matched_sd30: permB 16/32 [50s]
+    gue_poly9a_matched_sd30: permB 24/32 [73s]
+    gue_poly9a_matched_sd30: permB 32/32 [97s]
+  seed 8030: sigma_raw=2.104658 scale=0.499069 Fit=(1025, 1774, 750) polyfit-Warnungen=[]
+W4/gue_poly9a_matched_sd30: sigma(eta)=1.050370 PR=192.2 | z_tm=27.9378 (32/32) z_can=27.9378 (32/32) |dz|=1.26e-12 | D_tm(cut)=+1.8430 D_L(cut)=-0.3505 delta=+2.1935 | sum m = 1.000000000000
+  [97s]
+    gue_poly9a_matched_sd31: permB 8/32 [27s]
+    gue_poly9a_matched_sd31: permB 16/32 [52s]
+    gue_poly9a_matched_sd31: permB 24/32 [77s]
+    gue_poly9a_matched_sd31: permB 32/32 [102s]
+  seed 8031: sigma_raw=2.154564 scale=0.487509 Fit=(1025, 1774, 750) polyfit-Warnungen=[]
+W4/gue_poly9a_matched_sd31: sigma(eta)=1.050370 PR=144.6 | z_tm=18.7851 (32/32) z_can=18.7851 (32/32) |dz|=1.10e-11 | D_tm(cut)=+1.7043 D_L(cut)=-0.1326 delta=+1.8370 | sum m = 1.000000000000
+  [102s]
+  Guard: hoechster gelesener Index: Ordinaten #2055 (Grenze #2055), |zeta'| #0 (Grenze #2030)
+[W4/blind] gelesen #1506-#2055 (Grenze #2055)
+    blind_W4_meas: permB 8/32 [27s]
+    blind_W4_meas: permB 16/32 [58s]
+    blind_W4_meas: permB 24/32 [101s]
+    blind_W4_meas: permB 32/32 [143s]
+W4/blind_W4_meas: sigma(eta)=1.073745 PR=154.0 | z_tm=20.8104 (32/32) z_can=20.8104 (32/32) |dz|=7.81e-12 | D_tm(cut)=+1.1873 D_L(cut)=-0.2228 delta=+1.4100 | sum m = 1.000000000000
+    blind_W4_pred: permB 8/32 [48s]
+    blind_W4_pred: permB 16/32 [91s]
+    blind_W4_pred: permB 24/32 [137s]
+    blind_W4_pred: permB 32/32 [180s]
+W4/blind_W4_pred: sigma(eta)=1.050189 PR=154.9 | z_tm=21.1494 (32/32) z_can=21.1494 (32/32) |dz|=6.91e-12 | D_tm(cut)=+1.1912 D_L(cut)=-0.2163 delta=+1.4075 | sum m = 1.000000000000
+  Guard: hoechster gelesener Index: Ordinaten #2055 (Grenze #2055), |zeta'| #2030 (Grenze #2030)
+--------------------------------------------------------------------------------------------------------------
+P5 VARIANTE semi -- (i) PRIMAER: analytisch beidseitig | n_GUE = 32 | W6 Seeds 8000+sd: True
+  zeta: z = 21.1454 (32/32)  z_can = 21.1454  sigma(eta_hat) = 1.050220  D_tm(cut) +1.1919  D^L(cut) -0.2162  Var(s) 0.1513
+  GUE : z mean 22.0038 std(ddof1) 5.1785 [min 15.168 median 21.471 max 35.569]
+  A = -0.1658 (kanonisch -0.1658)   z_zeta > 15/32, < 17/32   |A| >= 3: False   ausserhalb aller: False
+  ENTSCHEIDUNG (PREREG P5): INNERHALB der Klasse
+  Bootstrap (20000, Seed 11400) ueber die GUE-Welten: A in [-0.504, +0.198]  | p (Gauss, zweiseitig) 0.868, p (Rang, zweiseitig) 0.97
+  Sekundaer D^L(cut): zeta -0.2162 vs GUE -0.3014 +- 0.1099  A_level +0.775
+  S1 Var GUE/zeta (mittlere Var, roh) = 4.176  [Anker W2 4.39; parameterfreie Vorhersage W4 4.36]
+  W5 Gauge (33 Welten): max|z_tm - z_can| = 3.82e-11; min|delta(cut)| = 0.7076 (Niveaus verschieden); max Spannweite delta ueber r = 2.23e-12; max|sum m - 1| = 0.0e+00  => PASS
+--------------------------------------------------------------------------------------------------------------
+P5 VARIANTE poly9a -- (ii) Robustheit: Polynom Grad 9 beidseitig, Pad 200/0 | n_GUE = 32 | W6 Seeds 8000+sd: True
+  zeta: z = 21.1041 (32/32)  z_can = 21.1041  sigma(eta_hat) = 1.050370  D_tm(cut) +1.1926  D^L(cut) -0.2157  Var(s) 0.1513
+  GUE : z mean 22.3228 std(ddof1) 5.4297 [min 15.087 median 22.195 max 34.616]
+  A = -0.2244 (kanonisch -0.2244)   z_zeta > 15/32, < 17/32   |A| >= 3: False   ausserhalb aller: False
+  ENTSCHEIDUNG (PREREG P5): INNERHALB der Klasse
+  Bootstrap (20000, Seed 11400) ueber die GUE-Welten: A in [-0.572, +0.127]  | p (Gauss, zweiseitig) 0.822, p (Rang, zweiseitig) 0.97
+  Sekundaer D^L(cut): zeta -0.2157 vs GUE -0.3018 +- 0.0982  A_level +0.876
+  S1 Var GUE/zeta (mittlere Var, roh) = 4.162  [Anker W2 4.39; parameterfreie Vorhersage W4 4.36]
+  W5 Gauge (33 Welten): max|z_tm - z_can| = 2.89e-11; min|delta(cut)| = 0.7029 (Niveaus verschieden); max Spannweite delta ueber r = 2.34e-12; max|sum m - 1| = 0.0e+00  => PASS
+--------------------------------------------------------------------------------------------------------------
+W4 IDENTISCHE ENTFALTUNG -- Kontrollausgabe beidseitig (Kernabstaende, Mittel und Var der entfalteten Abstaende)
+  (i) zeta: N(T) (glatte Zaehlfunktion) an den rohen Ordinaten
+       GUE: Halbkreis-Zaehlfunktion M(1/2 + x sqrt(R^2-x^2)/(pi R^2) + arcsin(x/R)/pi), R = 2 sqrt(2M)
+       Kern-Abstaende: zeta <s> 0.9990 Var 0.1526 | GUE (alle Welten) <s> 0.9994 Var 0.1766 | Rueckabbildung GUE: max|N(gext) - (counts + 1530)| = 6.8e-13 (beide Seiten im selben N(T)-Koordinatensystem)
+  (ii) zeta: polyfit Grad 9 ueber #1306-#2055 (750 Niveaus; Pad 200 unten / 0 oben)
+       GUE: polyfit Grad 9 ueber Raenge i0-200 .. i0+549 (750 Niveaus; Pad 200 / 0)
+       Kern-Abstaende: zeta <s> 0.9990 Var 0.1526 | GUE (alle Welten) <s> 0.9999 Var 0.1768 | Rueckabbildung GUE: max|N(gext) - (counts + 1530)| = 6.8e-13 (beide Seiten im selben N(T)-Koordinatensystem)
+w4_analyze.json aktualisiert (P5) | hoechster gelesener Index: Ordinaten #0 (Grenze #2055), |zeta'| #0 (Grenze #2030)
+--------------------------------------------------------------------------------------------------------------
+P3 BLINDVORHERSAGE W4 (#1506-#2055): w_pred = (log(g/2pi))^-2 exp(eta_hat) vs w_meas = 1/|zeta'|^2, permB 700+s
+  [tm ] D_meas(cut) +1.1873  D_pred(cut) +1.1912  Verhaeltnis 1.0033  Profil-corr 0.9991  | 4x8 permB: Verh. 0.998..1.016; SEM Null 0.060
+  [can] D_meas(cut) -0.2228  D_pred(cut) -0.2163  Verhaeltnis 0.9712  Profil-corr 0.9991  | 4x8 permB: Verh. 0.967..0.976; SEM Null 0.015
+  z_meas 20.810 (32/32)  z_pred 21.149 (32/32)  | W5: |dz| meas 7.8e-12, pred 6.9e-12
+  KRITERIUM (gauge-invariant, kanonisch): corr 0.9991 >= 0.970: True | D^L_pred/D^L_meas 0.9712 in [0.85, 1.15]: True  => P3 BESTAETIGT
+w4_analyze.json aktualisiert (P3) | hoechster gelesener Index: Ordinaten #0 (Grenze #2055), |zeta'| #0 (Grenze #2030)
+--------------------------------------------------------------------------------------------------------------
+W7: w4_prediction_curves.json GELESEN, sha256 37ea571f5335514a81e99900e2981974b901f1754f927a09bb0a0a1d1441151b (nicht neu erzeugt); rho_prim(1) 0.4746, rho_gue(1) 0.8103, R_prim(0) 0.9392, R_gue(0) 4.0915
+P6 (i) PRIMAER: n_GUE = 32
+  k        :       1       2       3       4       5       6       7       8       9      10
+  rho_hat  :  +0.436  -0.223  -0.374  -0.342  -0.195  -0.033  +0.081  +0.163  +0.231  +0.244
+  rho_prim :  +0.475  -0.271  -0.526  -0.487  -0.277  -0.003  +0.196  +0.295  +0.389  +0.392
+  rho_gue  :  +0.810  +0.512  +0.310  +0.163  +0.049  -0.043  -0.119  -0.182  -0.236  -0.282
+  P6a: d_prim = 0.3653  d_gue = 1.4547  | GUE-Welten d_prim: min 1.4961 median 1.7186 (mean 1.726 +- 0.122)
+       d_prim < d_gue: True | d_prim < min(GUE): True | d_prim <= 0.84: True  => P6a TRIFFT
+  P6b: Var(eta_hat_W4) = 1.1030  (Vorhersage 0.939, RMT 4.09, Schwelle 1.96)  => SAETTIGUNG WIE VORHERGESAGT
+       Var_GUE(W4-Welten)/Var_zeta(W4) = 4.176  gegen parameterfreie Vorhersage 4.36 (W2-Messung 4.39)
+  Kalibrierband IAAFT (200, Seeds 10000+s; NICHT Kriterium): d_prim 5/50/95 % = 0.320/0.418/0.544  (echt 0.365; Anteil Surrogate <= echt 0.24);  d_gue 50 % 1.381
+  (Holm-Vorbereitung) z(d_prim gegen GUE-Welten) = -11.16: p Gauss (einseitig) 3.16e-29, p Rang 0.0303
+w4_analyze.json aktualisiert (P6) | hoechster gelesener Index: Ordinaten #0 (Grenze #2055), |zeta'| #0 (Grenze #2030)
+--------------------------------------------------------------------------------------------------------------
+S3 (explorativ) Primperiode p = 2 auf der entfalteten Abstandsfolge W4 (#1506-#2055, 549 Abstaende):
+  vorhergesagt log(t/2pi)/log 2: 8.325..8.663, Mittel 8.502  [PREP: 8.502; W2 8.076 -> gemessen 8.08]
+  Periodogramm-Peak (Hann, NFFT 32768): 8.503 Niveaus (Peak/Median 3255.9);  Abweichung +0.002;  Verschiebung gegen W2-Peak 8.08: +0.423 (vorhergesagt +0.425)
+  eta_hat (Nebenwert): 8.501 (Peak/Median 160.1);  Chirp-Template LS-Amplitude^2: W4-Hoehen 2.71e-02 vs W2-Hoehen 7.61e-05
+S4 (explorativ) R10C-Deskriptiva auf W4, Variante (i):  D7 (zeta - mean GUE)/std
+    rho1    : zeta +0.436   GUE +0.778 +- 0.028   z -12.1   [W2: zeta 0.416/-0.265/-0.196/+0.214/0.087/-0.27]
+    rho2    : zeta -0.223   GUE +0.474 +- 0.060   z -11.7   [W2: zeta 0.416/-0.265/-0.196/+0.214/0.087/-0.27]
+    rho5    : zeta -0.195   GUE +0.036 +- 0.088   z -2.6   [W2: zeta 0.416/-0.265/-0.196/+0.214/0.087/-0.27]
+    rho10   : zeta +0.244   GUE -0.274 +- 0.065   z +7.9   [W2: zeta 0.416/-0.265/-0.196/+0.214/0.087/-0.27]
+    lowfrac : zeta +0.101   GUE +0.626 +- 0.062   z -8.4   [W2: zeta 0.416/-0.265/-0.196/+0.214/0.087/-0.27]
+    kurt    : zeta -0.284   GUE -0.008 +- 0.239   z -1.2   [W2: zeta 0.416/-0.265/-0.196/+0.214/0.087/-0.27]
+    D6 Var(entfaltete Abstaende): zeta 0.1513  GUE 0.1773 +- 0.0127  [W2: 0.1513 / 0.1832]
+    Drift der zeta'-Welt (1/|zeta'|^2) auf W4: z = 20.8104 (32/32), D_tm(cut) +1.1873, D^L(cut) -0.2228  [W2: 14.62, +0.8745/-0.2149]
+S1 (explorativ) Var GUE/zeta auf W4: (i) 4.176, (ii) 4.162411095101833  [Anker W2 4.39; Vorhersage 4.36]
+--------------------------------------------------------------------------------------------------------------
+W7: w4_prediction_curves.json GELESEN, sha256 37ea571f5335514a81e99900e2981974b901f1754f927a09bb0a0a1d1441151b (nicht neu erzeugt); rho_prim(1) 0.4746, rho_gue(1) 0.8103, R_prim(0) 0.9392, R_gue(0) 4.0915
+P6 (ii) S5, explorativ: n_GUE = 32
+  k        :       1       2       3       4       5       6       7       8       9      10
+  rho_hat  :  +0.436  -0.223  -0.375  -0.342  -0.195  -0.033  +0.081  +0.164  +0.231  +0.244
+  rho_prim :  +0.475  -0.271  -0.526  -0.487  -0.277  -0.003  +0.196  +0.295  +0.389  +0.392
+  rho_gue  :  +0.810  +0.512  +0.310  +0.163  +0.049  -0.043  -0.119  -0.182  -0.236  -0.282
+  P6a: d_prim = 0.3650  d_gue = 1.4548  | GUE-Welten d_prim: min 1.4991 median 1.7141 (mean 1.724 +- 0.123)
+       d_prim < d_gue: True | d_prim < min(GUE): True | d_prim <= 0.84: True  => P6a TRIFFT
+  P6b: Var(eta_hat_W4) = 1.1033  (Vorhersage 0.939, RMT 4.09, Schwelle 1.96)  => SAETTIGUNG WIE VORHERGESAGT
+       Var_GUE(W4-Welten)/Var_zeta(W4) = 4.162  gegen parameterfreie Vorhersage 4.36 (W2-Messung 4.39)
+  (Holm-Vorbereitung) z(d_prim gegen GUE-Welten) = -11.04: p Gauss (einseitig) 1.28e-28, p Rang 0.0303
+w4_analyze.json aktualisiert (S) | hoechster gelesener Index: Ordinaten #2055 (Grenze #2055), |zeta'| #2030 (Grenze #2030)
+run_all: complete (outputs in /home/utehrani/winshare/Inverse-Spectral-theory/Satz-I/paper-SI/krein-strings/krein/run_output)
+

@@ -1,0 +1,2598 @@
+{
+  "_meta": {
+    "description": "Notation Contract — Single Source of Truth for all symbol definitions in the AnalysisLab series.",
+    "replaces": "VAR_Mapping_Rev31.md",
+    "used_by": [
+      "verify_series.py",
+      "all paper .tex files",
+      "all companion .tex files"
+    ],
+    "rules": [
+      "One symbol = one object in the entire series.",
+      "Every paper's Notation section must be derivable from this file.",
+      "verify_series.py checks every .tex file against this contract.",
+      "New symbols: add here FIRST, then use in papers.",
+      "Schema v2 fields (tex_form_canonical, tex_form_forbidden, defined_in) are advisory for v1 symbols; mandatory for newly added symbols."
+    ],
+    "schema_version": "2.8.11",
+    "schema_v2_changes": [
+      "Added per-symbol fields: tex_form_canonical, tex_form_forbidden, defined_in.",
+      "Added new symbols: V_p, f_p, c_p_eta, c_p_ren, Z_p_plus, Z_tilde_p_full, rank_T_tilde.",
+      "Added forbidden patterns: explicit L1..L6, rank-overclaim, c_p=sqrt(V_p) HIGH-4 catch.",
+      "GW convention: identity Z_tilde_p_full = 2*Z_p_plus made explicit (HIGH 1).",
+      "All v1.x symbols preserved verbatim. v2 fields are additive only."
+    ],
+    "schema_v2_1_changes": [
+      "Added formal_assumptions section (top-level): explicit named hypotheses with status (HYPOTHESIS, CONDITIONAL_THEOREM_INPUT, etc.).",
+      "First entry: A_doublestar (Cancellation Hypothesis, log-form, P-Form) — Sprint Stat-II May 2026.",
+      "Added forbidden patterns: A** equivalent to RH (anti-confusion).",
+      "Added new symbols: log_gamma_1 as anchor constant, P_kappa as Chebyshev theta function.",
+      "All v2.0 symbols preserved verbatim. v2.1 fields are additive only."
+    ],
+    "schema_v2_2_changes": [
+      "Added convention notes to curvature.B, curvature.curvature_identity, and guinand_weil.r_p_infinity",
+      "Documents Sprint Selection-Direct (May 2026) finding: O''(1/2) > 0 is NOT uniform for finite (kappa, eps) — 7 sign-failures observed at large kappa and large eps.",
+      "Added forbidden pattern: O''(1/2) > 0 universal claim (must be asymptotic).",
+      "OF-CONST-1 r_p_infinity = 1/2 statement remains correct as a limit statement (eps -> 0 at fixed kappa).",
+      "All v2.1 entries preserved verbatim. v2.2 fields are additive only."
+    ],
+    "schema_v2_3_changes": [
+      "Added forbidden pattern: \"intrinsic adele factorisation\" or \"Adelen-im-Operator\" in Paper texts.",
+      "Sprint LIOUV-π-II Phase 1A (PARTIAL FAIL, May 2026): Limes A_∞ probably Type I_∞;",
+      "\"Adelen-im-Operator\" conjecture (intrinsic adele factorisation in Lesart A) NOT SUPPORTED.",
+      "Forbidden pattern protects future Paper texts from this internal terminology leaking through.",
+      "All v2.2 entries preserved verbatim."
+    ],
+    "schema_v2_4_changes": [
+      "Added 7 new forbidden_patterns: 1 schicht-3-leakage (PZRM), 6 physical-heuristic (feldstaerke, resonance-solidif, self-stabiliz, intrinsic-time, progressive-resonance, burst-struct).",
+      "Added language_watchlist section: 3 phrases (prime field, field strength, coupling) — NOT forbidden, require manual review in formal sections.",
+      "Title Discipline and Three-Layer Language Discipline anchored in ChatGPT_Instruction.md v2.4 (§9, §10).",
+      "All v2.3 entries preserved verbatim."
+    ],
+    "version": "2.8.61",
+    "last_updated": "2026-08-11",
+    "changelog": "v2.8.61 (Aug 2026, K9 Zyklus 27): zwei Nachzuegler derselben Klasse. (1) forbidden_patterns[19].reason trug weiterhin die Kurzform 'A** is strictly weaker than RH' - genau die Implikationssprache, die v2.8.60 beseitigen sollte (Reviewer-NORMAL-1 des Zyklus-27-Reviews). Ursache: der v2.8.60-Edit ergaenzte non_implications, ohne die Datei invertiert nach der Formel zu scannen - Muster- statt Token-Vollstaendigkeit, Vol4-Fehler. Ersetzt durch Cancellation-Staerke-Vergleich plus explizite Nicht-Implikation, synchron zu Paper 7 v0.17 und Instruction v2.31. (2) B_sm.status verwies auf smooth_a.py; das Artefakt heisst seit K9 Zyklus 21 certify_smooth_controls.py (Codename-Entfernung, Review N5) - toter Zeiger in einem normativen Dokument, korrigiert. Geprueft und NICHT zu beanstanden: die fuenf 5343.91-Vorkommen sind Erwaehnungen in Changelog/not_confused_with, die die E-6-Korrektur dokumentieren (use vs. mention), kein aktiver Wert. Keine Definition, kein Referenzwert, keine papers-Liste geaendert. Nach dem Update alle vier Gates frisch. 0 FAIL maintained. | v2.8.60 (Aug 2026, K9 Zyklus 25): formal_assumptions.A_doublestar.non_implications um die RH-Nicht-Implikation ergaenzt (Reviewer-NORMAL-2). Der Kontrakt trug die weiche, korrekte Form (strength: 'Formally weaker in content than RH'), sagte aber nirgends, dass A** NICHT bekanntermassen aus RH folgt - genau die Luecke, durch die die Kurzform 'strictly weaker than RH' in die Paper-7-Synopse von Paper 9 geriet. Reiner Zusatz: Definition, latex_def, strength, papers, used_in_theorems unveraendert. Parallel: ChatGPT_Instruction v2.30 -> v2.31 (drei Stellen). Nach dem Update alle vier Gates frisch. 0 FAIL maintained. | v2.8.59 (Aug 2026, K9 Zyklus 24): Beurling-Systemindex - additive Publikationsform (Reviewer-NORMAL-3): theta_B, pi_B und D_delta tragen jetzt ein Feld publication_form, das die Paper-9-Schreibweise \\vartheta_{\\mathfrak{B}} / \\pi_{\\mathfrak{B}} / \\mathcal{D}_\\delta mit explizitem Mengenbinder \\mathfrak{B} festhaelt. Grund: die drei Eintraege sind SSOT-scope (papers: [], defined_in SSOT \u00a775) und beschreiben die dortige B-Schreibweise korrekt; Paper 9 hat den Index in Zyklus 21 auf \\mathfrak{B} migriert, weil B in Publikationskontext die Kruemmungskonstante ist. Ein Ueberschreiben der kanonischen Eintraege haette den Kontrakt gegen SSOT \u00a775 in Widerspruch gesetzt; die vollstaendige Migration von SSOT \u00a775 steht auf der Rev-73-Sammelliste. Keine Definition, kein Referenzwert, keine papers-Liste geaendert. Nach dem Update alle vier Gates frisch. 0 FAIL maintained. | v2.8.58 (Aug 2026, K9 Zyklus 23): W_gamma_eps_N.description-Korrektur (Reviewer-NORMAL-3/C3): die Abgrenzung nannte W_{eps,N}=A(eps,N)/pi(kappa) und behauptete damit eine pi(kappa)-Normierung, die weder der kanonische W_eps_N-Block (latex_def ... = A(varepsilon,N); description 'NOT normalized by pi(kappa)') noch das not_confused_with-Feld desselben Eintrags kennt - interner Widerspruch des Kontrakts. Ersetzt durch 'Distinct from W_{eps,N}=A(eps,N), the unweighted Gaussian sum of Papers 5/6 and 9.' Keine mathematische Definition, kein Referenzwert, keine papers-Liste geaendert (1.37306 / 28.42 unveraendert); Paper 9 nutzt W_{eps,N} korrekt, keine Manuskript-Aenderung. last_updated auf das Editdatum gesetzt (v2.8.57 trug Changelog 'Aug 2026' bei Datum 2026-07-30). Nach dem Update alle vier Gates frisch. 0 FAIL maintained. | v2.8.57 (Aug 2026, K9 Zyklus 17): W_eps_N-Metadaten-Sync (Reviewer-NORMAL-1/C3): papers [5,6] -> [5,6,9], defined_in um Paper 9 \u00a73 ergaenzt, description erklaert die Carrier-Uebernahme (Ersatz des nackten W; Paper-2-Kollision, Zyklus-16-HIGH). Mathematische Definition und Referenzwert 1.37306 unveraendert. Nach dem Update alle vier Gates frisch. 0 FAIL maintained. | v2.8.56 (Aug 2026, K9 Zyklus 16): +B_sm als kanonischer Publikations-Eintrag (Reviewer-NORMAL-1: Paper 9 nutzt B_sm prominent, der Kontrakt fuehrte dasselbe Objekt nur als B_glatt und B_sm nur beilaeufig in der Delta_disc-Prosa \u2014 add-here-FIRST-Verstoss, aufgeloest zugunsten des Manuskript-Symbols); B_glatt erhaelt superseded_for_publication-Vermerk (bleibt Akten-/SSOT-Name, KEIN forbidden_pattern \u2014 kein Paper nutzt B_glatt, kein Kollisionsrisiko). Delta_disc-Prosa referenziert B_sm damit konsistent. Nach dem Update alle vier Gates frisch. 0 FAIL maintained. | v2.8.55 (Aug 2026, K9 Zyklus 15): (1) +K_kappa_eps (\\mathcal{K}_{\\kappa,\\varepsilon}, aggregierter Kruemmungs-Testkern, papers [9], Anker-Relation Sum_k K(gamma_k) = B) \u2014 Reviewer-NORMAL-1 berechtigt: die Zyklus-14-Vol3-Entscheidung, die Kontrakt-Aufnahme auf den Rev-Bump zu verschieben, widersprach der eigenen Add-here-FIRST-Regel; hiermit korrigiert. (2) Delta_disc: 5343.91 -> 5343.90 in latex_def und not_confused_with \u2014 E-6: die SMOOTH-A/SSOT-\u00a776-Verbuchung rundete eine zertifizierte UNTERGRENZE nearest statt downward (echtes Fenster-Minimum am Endpunkt eps=0.07: 5343.9077131579...; Vol3- und Reviewer-Nachrechnung unabhaengig 60-stellig deckungsgleich); diskrete Marge 5416.28 geprueft downward-safe (Minimum 5416.5206). SSOT-\u00a776-Korrektur beim Rev-Bump. Nach dem Update alle vier Gates frisch. 0 FAIL maintained. | v2.8.54 (Aug 2026, K9 Zyklus 13 / Release-Sync): trace_formula.Delta_disc latex_def auf den DISKRETEN Vergleich umgestellt (Reviewer-Befund Zyklus 13, NORMAL-2). Der Eintrag definierte das Symbol ueber den GLATTEN Vergleich (B_glatt, 5343.91) und fuehrte 5416.28 nur als Klammerwert \u2014 Paper 9 Thm 5.4/5.5 definiert Delta_disc dagegen ausdruecklich als die Marge des diskreten Vergleichs (5416.28), die in L* = 35.51 eingeht. Ein Symbol, zwei Traeger: Verstoss gegen die Ein-Symbol-Ein-Objekt-Regel. Aufgeloest zugunsten der Manuskript-Verwendung (semantisch passend: disc = diskrete Welt A). 5343.91 bleibt symbolloses Literal, 5000 der vorregistrierte Zielwert; beide in not_confused_with gefuehrt. papers [] -> [9], defined_in nennt jetzt Paper 9 §5. NACHZIEHER Rev-Bump: SSOT verwendet Delta_disc selbst uneinheitlich (§76 als Zielwert 5000 im Quotienten 32.78; A-Achsen-Zeile als >= 5343.91) \u2014 beim SSOT Rev 73 an die hier fixierte Bedeutung angleichen. Nach dem Update alle vier Gates frisch gelaufen. 0 FAIL maintained. | v2.8.53 (Aug 2026, K9 Zyklus 11 / Release-Sync): forbidden_patterns[18] (bare c_p vs. sqrt(V_p(...))) reason text corrected \u2014 it had stated the relationship in reverse (c_p^eta = sqrt(f_p)) since its creation (Sprint AUDIT May 2026, HIGH 4), a finding that was itself refuted the same month by K7c but whose correction only reached the canonical c_p_eta entry, never this sibling forbidden_pattern (Reviewer finding B-N3, Cycle-11 review of v0.11). Pattern regex unchanged \u2014 it correctly forbids bare/unadorned c_p; only the explanatory text was wrong. Full-document scan found no other live occurrence of the reversed relationship. Paper 9 uses only the correctly superscripted c_p^eta/c_p^ren throughout, so no manuscript was affected. Lehre: when a canonical entry is corrected, grep forbidden_patterns reason texts for restatements of the same fact \u2014 they do not auto-sync. 0 FAIL maintained. | v2.8.52 (Aug 2026, K9 Zyklus 10 / Release-Sync): zeta_A -> zeta_sm umbenannt (Reviewer-Befund B-N4: Paper 9 Def. 5.1 reserviert A fuer die diskrete Quadraturwelt, der Kontrakt trug noch die alte Rolle) inkl. forbidden_pattern gegen \\zeta_A (severity HIGH, papers_affected [9]; kein Treffer in P1-8 vorab verifiziert) und Praezisierung global/Restriktion. +r_x (endliches Spektralverhaeltnis r(x); not_confused_with r_p^infty, rho, R(u)) \u2014 Vol3-Zusage aus Zyklus 2 eingeloest. Nach dem Update alle vier Gates frisch gelaufen (Lehre v2.8.50). 0 FAIL maintained. | v2.8.51 (Jul 2026, Vol3 Gate-Fix): severity: HIGH nachgetragen bei den zwei v2.8.50-forbidden_patterns (omega_0-Schutz kanon_lemma; INVARIANT/KANON/UNI-Lambda-Kuerzel-Bann) — Feld fehlte seit Einfuegung; verify_series.py v2.6 brach deshalb mit KeyError ab, das Serien-Gate war seit v2.8.50 nicht lauffaehig (Vol3-Frischlauf-Fund). Keine Pattern-/Reason-Aenderung. 0 FAIL maintained. | v2.8.49 (Jul 2026, INVARIANT-2/G2): +b_tilde (not_confused_with beta!), +N_W, +eps_tilde, +B_tilde_W, +gate_scales (S_i/D_i), +n_eff. Vorschlaege Sprint INVARIANT-2 \u00a710 angenommen; W_syn0/W_jit sprint-lokal belassen. 0 FAIL maintained. | v2.8.48 (Jul 2026, SMOOTH-A): +Delta_disc (not_confused_with Delta_0), +d_BL (mit Konventionsfeld flat vs. Dudley), +mu_P/mu_A ((log)^2-gewichtet, Moebius-Kollisionsvermerk), +zeta_A (nullstellenfreie Kontrollwelt). Vorschlaege Sprint SMOOTH-A \u00a711 angenommen (I_k sprint-lokal, nicht aufgenommen). 0 FAIL maintained. | v2.8.47 (Jul 2026, INVARIANT-0): +theta_B, pi_B, D_delta (Klassendefinition), +h_tilde/hat-h, +f_osc-Familie (Sideband, Lemma O). Vorschlaege Sprint INVARIANT-0 \u00a712 angenommen; pi_B mit not_confused_with N_B (Ganzzahl-Kollision). 0 FAIL maintained. | v2.8.46 (Jul 2026, Konsolidierung): +Q_u, R_u, Delta0_sep (SSOT \u00a771, RENORM-PROOF), +B_glatt (SMOOTH-A Verdikt-Traeger), +O_obs (INVARIANT-Observable, not_confused_with O(sigma)). Symbolvorschlaege Sprint-Chats angenommen (MPI \u00a78 Weg). 0 FAIL maintained. | v2.8.45 (Jul 2026, RH-frei-Umbau): W_bridge_conclusion.next_route neutralisiert — Bridge-I∞ + Connes-Moscovici von RESERVE auf ERSCHÖPFT (RH-Hebel), konsistent mit Sprint_Reservoir Rev 67 (Falsifiziert/Erschöpft); Reaktivierungs-Klausel (RH-teleologisch) entfernt; RH-Ziel entfällt, Framework-Fokus. Restliche RH-Nennungen bewusst unveraendert (Nicht-Zirkularitaet, CONDITIONAL-Status, Anti-Overclaim-Patterns). 0 FAIL maintained. | v2.8.44 (Jun 2026, Sprint WEIL-TRANSFER): W_bridge_conclusion.next_route updated — Bridge-I∞ and Connes-Moscovici retired as active RH-lever (RESERVE, not falsified). Resolves the Startprompt (WEIL-DIRECT exclusive) vs Reservoir/notation (Bridge-I∞ primary) inconsistency. WEIL-TRANSFER FAIL: no new weight-transfer identity B_GW<->W; obstruction = §68 (gamma^2 weight, positivity form indefinite) + DIAG-DOM (m=1 vs m>=1, freq log p vs log p^2), overdetermined by W-Bridge (degree 1 vs 2); prime-indexed Gaussian representation does not escape the wall; W^0 and W^2 both PSD (RH-content-free); F_B 87/100 negative. No new symbols. SSOT Rev 66 (§70). 0 FAIL maintained. | v2.8.43 (Jun 2026, D_SEL value-scope): NEW field value_stated_in [5,6,7] on D_SEL. Paper 8 uses the symbol D_SEL (papers[] correctly retains 8 - D_SEL appears 6x in the trace formula Tr(T-tilde(sigma)) = D_SEL - O(sigma)) but does NOT state the numeric value 10.985, which it cites from its Paper 5 definition. verify_series v2.6 now checks the value only within value_stated_in, falling back to papers[] when the field is absent, removing a false-positive Paper-8 FAIL introduced by the v2.8.42 papers[]-sync. papers[] unchanged; published Paper 8 correct. Series gate 660/0. 0 FAIL maintained. | v2.8.42 (Jun 2026, Paper 8 papers[]-Sync): Paper 8 added to papers[] arrays of 17 inherited series-wide symbols actively used in Paper 8 (kappa, varepsilon, N, sigma_0, gamma_k, rho_k, H_str, H_null, Phi, T_tilde, O_prime_half, D_SEL, O, P_kappa, B, curvature_identity, O_double_prime_sigma). Main_p intentionally NOT tagged (Paper 8 uses M(eps)=S_3/(8 sqrt(pi) eps^3), kappa-summed form, NOT the per-prime Main_p of Papers 6-7; verified at source). New-symbol gaps (B_GW^inf, B_line^inf, M(eps)) deferred to a separate entry step. 0 FAIL maintained. | v2.8.41 (Jun 2026, Paper 8 Cycle 16): I_4 description domain corrected — removed the unproven 'monotone increasing on (0,1/4]' claim; replaced by the actual proof structure (endpoint eps=1/4 Arb-certified 2408.17 + uniform bound on (0,0.05] via supremum 2097.44, NO monotonicity, Cycle-12 correction). Paper 8 is correct; metadata was stale. 0 FAIL maintained. | v2.8.40 (Jun 2026, Paper 8): h2_curvature (h^{(2)}_{p,eps}, unweighted) and h2w_weighted (h^{(2,w)}_{p,eps}:=(log p)^2 h^{(2)}) added to guinand_weil with not_confused_with (resolves the h^{(2)} weighted/unweighted double-definition). 0 FAIL maintained. | v2.8.39 (Jun 2026, Sprint INTERGAP, exploratory): D_kappa argument_convention added (real form t / complex form s, relation D(s)=D(is), single symbol overloaded). INTERGAP_findings: complex dimensions = zeros of D_kappa(s), 15/18/21/28; NON-LATTICE decided (no effective kappa-lattice, Poisson-level coherence); O-prime instability = trace-at-zeros not dimension-structure; A** off-diagonal trace partial. Fractal/Cantor direction honestly closed (model-side, no bridge 4). | v2.8.38 (Jun 2026, Sprint OFF-CRIT): NEW E_p_off (off-line contribution, quadrupel sum, magnitude bound), OFFCRIT_theorem — off-line-fest SATZ: §60-63 theorems unconditional, no critical-line assumption. E_low=0 (Platt-Trudgian H0=3e12, verified fact NOT RH), E_tail Gauss-killed, eps_off~3e-12. BRIDGE 3 closed for B^inf. LIMIT: magnitude not sign (Weil transfer separate). U-MAG: startprompt e^{eps^2/2}->e^{eps^2/4} corrected. PFLICHT 0 (Holschuld) first fulfilled. | v2.8.37 (Jun 2026, REL-STAT Nachtrag): canonical_verification added to RELSTAT_theorem — sup-kernel verified as valid conservative majorant vs exact cross-kernel; eps_1 sharpenable to 0.036814 (+19%) with exact kernel, C unchanged. Main-Chat independently re-verified. | v2.8.36 (Jun 2026, Sprint REL-STAT): NEW Delta_star (relative stationarity quotient), RELSTAT_theorem — SELEKTIONSSATZ |Delta*| <= 1.7052 eps log(1/eps) for eps <= eps_1 = 0.030905 BEWIESEN unconditional (first selection theorem; C_W = 0.060470, C_E = 1827.75, c_4 = 1/2). Variante (a) FALSIFIZIERT (structural log^2 gap 152 L^2). Profil-Infeasibility of hypothesis (W) — numerically false for actual O. Truth gap 4000-16500 = A** content in Delta* language. eps_1_selection registered. U-CAL-2 (factor-2 in Main-Chat calibration table) corrected. | v2.8.35 (Jun 2026, Sprint QuadLS): NEW D_kappa (Dirichlet polynomial, calligraphic, collision-free vs Paper-2 D), QuadLS_theorem — E_2(53,0.05) <= 118063, |O-prime(1/2)| <= 8849 UNCONDITIONAL (first L6A bound; Trudgian + Gallagher + exact Gaussian means I_M/I_Mprime/J2M). Loss audit x4675 (derivative term 87% bottleneck). A** first quantified (factor 24.4). Startprompt Q3 formula corrected (I_C vs I_D). | v2.8.34 (Jun 2026, Sprint GAMMA-SHARP): eps_0(53) superseded 0.004 -> 0.047/0.05(BEWIESEN)/0.0819(zertifiziert). NEW: I_4 (archimedean L1 bound, Gamma^{(2)} = O(1) BEWIESEN, boundary-free since psi_R even), eps_0_kappa_uniform = 1/(4e kappa sqrt(log kappa)) for kappa >= 202 (FIRST UNIFORM THEOREM), psi_prime_quarter = pi^2+8G (with tex-typo caution). delta_min corrections: 101 -> 0.019608, 809 -> 0.002469 (prime powers not restricted to cutoff). | v2.8.33 (Jun 2026, Sprint B2-NEG): CRITICAL U-POL correction — pole term in H1^{(2)} is -(1/8)POL^0 not -(1/4)POL^0 (factor-2 error in v2.8.30-31). B_decomposition corrected: B_pol=-101.45, B_prim=-19246.14 (full q-sum, 99.5%), B_gamma=+5.04 (0.026%). NEW: B2NEG_theorem — SATZ B^inf(53,eps)<0 BEWIESEN for eps<=0.004, S_3(53)=87.4247, grid-certified 0.042. L6B closed at finite kappa. | v2.8.32 (Jun 2026, Sprint T-MODE): operator_modes section added. delta_j (Hellmann-Feynman eigenvalue derivative, signs FD-verified: delta_1=-20.296, delta_2=+10.575, delta_4=+9.604, delta_6=-7.651). kern_moden_theorem (BEWIESEN): kernel modes contribute exactly 0; O_prime(1/2) = sum over exactly pi(kappa) mode derivatives. Cancellation = mode projection in prime space. not_confused_with delta in A(1/2+delta). | v2.8.31 (Jun 2026, Sprint W-Bridge Phase 3): weil_bridge fully consolidated. B_decomposition: B_pol=-202.89, B_prim=-23611.82, B_gamma_exact=+4472.17 (bulk p<=43: +82.65=0.43%, bdry: +4389.51). Phase-2 B_gamma estimate +8024 SUPERSEDED. W_bridge_conclusion: FALSIFIED_CANONICAL. E2_QuadLS added. B<0 for eps in [0.01,0.60] (NUMERISCH). Sprint Bridge-I∞ = primary Gate 5.0. | v2.8.25 (Jun 2026, NotationQuality Sprint): Systematic latex_def/description/papers/defined_in completions for 132 WARNs. structural_note added for identity/convention entries (trace_identity, curvature_identity, GW_factor_2_identity, three_term_decomp, cosh_not_cos, convention, Const_p_asymptotic, h_even_peak_evaluation, GW_identity). sprint_note for sprint-only operators (Liouvillean, sigma_t_modular, C_emp, varrho_modular). O_prime_half papers=[5,6,7] corrected. All additions verified against Papers 1–7 .tex source. 0 FAIL maintained. | v2.8.12 (Mai 2026, K7f normative update): (1) eta_orig.Paper4.range corrected [0.598,0.704]->[0.669,0.820] (K7c had fixed c_p^eta; Paper 4 uses c_p^ren=sqrt(f_p), range [0.669,0.820] from verify_paper4.py). (2) r_p_infinity.papers: [7]->[6,7] (Paper 6 v1.24 uses r_p^infty<=1/2 numerically). (3) W_{eps,N} added to trace_formula (CR18: W*P/log gamma_1 = 23.3). (4) S_kappa(gamma) added to phasor_sums (Paper 6 OP 8.1 nontrivial target). | v2.8.11 (Mai 2026, K7e CR13): Z_p_inf.asymptotics: Main_p (nicht Main_p/2) — Z_p^inf = 2*Z_{p,N}^+, daher vollen Hauptterm. | v2.8.10 (Mai 2026, K7e CR12): Z_p_inf.relation_to_Z_tilde_GW: stale \"(1/2)Re\" entry entfernt; Z_p^infty ist REELL per Definition, Re(Z_p^infty)=Z_p^infty; Z_tilde_p_full.relation: Paper-5-Konvention präzisiert. | v2.8.9 (Mai 2026, K7e CR9): Z_p2_inf (Z_{p,2}^infty) eingetragen — gamma_k^2-gewichteter infinite ordinate proxy (OP 6.3). | v2.8.8 (Mai 2026, K7e Reports Review): (1) eta_ren.range [0.598,0.704]->[0.669,0.820] + papers [4,5]; (2) Z_p_N_plus (Z_{p,N}^+) neu eingetragen; (3) R_pN_inf (R_{p,N}^infty) neu eingetragen. | v2.8.7 (Mai 2026, K7e CR7): Z_p_inf.relation_to_Z_p auf v1.10 Konvention aktualisiert (R_{p,N}^infty = 2Z_{p,N}^+ - Z_p^infty). | v2.8.6 (Mai 2026, K7e Option I): Z_p_inf (Z_p^infty) als neues Symbol eingefügt — infinite ordinate proxy, Objekt der Bias Conjecture (Paper 5). | v2.8.5 (Mai 2026, K7e GW-Bridge): GW_factor_2_identity CONDITIONAL(RH); B_int auf Z_p; GW_identity Ordinate-Proxy Reframing. Kern-Resultate unverändert. |  v2.5: H_xi, H_local, H_dual, psi_1 added (Paper 1 objects, K7a cleanup May 2026). v2.5.1: D value corrected 9.471 -> 9.470. v2.5.2: Z_+^inf (Problem 7.3 infinite form), delta_kappa added. v2.5.3: 3 new forbidden patterns (changelog, review cycle markers, forward series references). v2.5.4: c_p_eta CORRECTED: sqrt(V_p(1/2)) not sqrt(f_p). These are different objects. c_p^ren = sqrt(f_p) remains for Weil-context. v2.5.5: c_p_eta description cleaned (legacy sqrt(f_p) reference removed). v2.5.6: c_p_eta fully cleaned — value_check, HIGH_4_correction, description, convention all corrected to sqrt(V_p(1/2)). Legacy sqrt(f_p) references eliminated. v2.5.7: c_p_ren block cleaned — stale equality c_p^ren = c_p^eta removed. Both description and key_identity now correct. v2.5.8: c_p_eta restricted to Paper 3 only. c_p_ren papers=[2,4]. Paper-specific conventions clarified. Stale _comment corrected. v2.5.9: E_Delta and E_pair assumptions added (Paper 4). E_Delta = direct energy lower bound; E_pair = pair-cancellation motivation. v2.6.0: E_rem added as normative assumption (Paper 4 v9, Theorem 5.3). E_Delta deprecated. rho_max=0.479 on tested grid {23,53,101,199}. v2.6.1: eta_orig paper-specific values documented. Cross-paper warning added: same symbol, different c_p. v2.7.0: General functional eta[c] introduced. eta_orig deprecated. Paper 3: eta^(V) with sqrt(V_p(1/2)). Paper 4: eta^(f) with sqrt(f_p). Architecture decision K7d May 2026. v2.7.1: eta_ren = Paper 4 symbol (c_p^ren=sqrt(f_p)). eta_orig stays in Paper 3 (c_p^eta=sqrt(V_p(1/2))). eta_V and eta_f removed (superseded). v2.7.2: Phi convention clarified: Papers 1-4 = sin(gamma_k log p); Papers 5-6 = sin(sigma*gamma_k log p). v2.8.0: Added after K7d CR9: Da (operator), D_SEL, Delta_Burst (constants), q_j (paper4_local, replaces B_j), C_T OLS definition, rank(T̃)≤min{N,π(κ)}, Da_pos assumption. v2.8.1: E_spec and W_1 added (from paper4 macro scan). v2.8.2: Papers 1-3 macro scan additions: H_xi, H_dual, S_ad, H_ren, Z_ren, G_norm, a_can, D_can. v2.8.3: E_osc added (Paper 4 auxiliary route). E_pair updated to reference E_rem (not deprecated E_Delta). E_rem rho_max updated to 0.583 on full grid {23..1009}. v2.8.4: E_rem status field: stale rho<0.5 replaced by rho_max=0.583<1. eta_orig reference in E_rem → eta_ren. | v2.8.15-18: Symbol fixes (H_xi, H_dual, S_ad, H_local, f_p, Phi, W_eps_N, M_k), added G_un, E_str, gamma_k, rho_k, varrho_modular, A_eps_N, Delta/Cross/Stream, S_r, T_ren, Err_other/pk, epsilon_int, proxy_transfer. Removed duplicate curvature entries. | v2.8.21: S_k_paper7 added (Paper 7 v0.15 rename); M_k_paper7 deprecated; M_k_paper4 conflict resolved. | v2.8.22: a_can UNNORMALIZED (critical fix); f_p desc + not_confused_with; H_ren latex_def+collision; Phi paper_specific_conventions; G_norm/D_can/Z_ren latex_def; Z_tilde canonical GW,full; papers[] T_tilde/Z_p_N_plus/f_p/c_p_ren/P_kappa/B/B_int/O +P7. | v2.8.23: N-01 B_int tex_form_canonical (Z_tilde→Z_p_N_plus); N-02 D_SEL duplicate removed; N-03 A duplicate removed; N-04..09 papers[] +P7/P5; N-10 B_int_plus alias; N-12 S_k +P6; N-14 rho collision; N-15 eta_orig +P5; N-17 c_p_ren +P3. | v2.8.24: Systematische Double-Backslash Bereinigung (26 Stellen). | v2.8.26: L1 C_eta.papers +3; L2 Const_p_asymptotic.papers +6. | v2.8.27: forbidden_patterns Python 3.12 regex fix. | v2.8.27: forbidden_patterns Python 3.12 regex compat fix.",
+    "schema_v2_8_14_changes": "Paper 7 Cycle 2: Z_p_plus_infty, Const_p_infty, SAA.",
+    "schema_v2_8_13_changes": "Paper 7 Cycle 1: W_gamma_eps_N, h_even_peak_evaluation, three_term_decomp, B_int_infty.",
+    "companion_note": "Companion .tex files consume notation.json as read-only reference. No changes from companion side."
+  },
+  "parameters": {
+    "kappa": {
+      "latex": "\\kappa",
+      "value": 53,
+      "description": "Prime cutoff (16 active primes p <= kappa)",
+      "latex_def": "\\kappa",
+      "papers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "defined_in": "Papers 1–7 (global parameter, Notation and Conventions)"
+    },
+    "varepsilon": {
+      "latex": "\\varepsilon",
+      "value": 0.05,
+      "description": "Gaussian regularization parameter",
+      "never": "\\epsilon",
+      "latex_def": "\\varepsilon",
+      "papers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "defined_in": "Papers 1–7 (global parameter, Notation and Conventions)"
+    },
+    "N": {
+      "latex": "N",
+      "value": 100,
+      "description": "Number of Riemann zeros employed",
+      "latex_def": "N",
+      "papers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "defined_in": "Papers 1–7 (global parameter, Notation and Conventions)"
+    },
+    "sigma_0": {
+      "latex": "\\sigma_0",
+      "value": 0.5,
+      "description": "Critical line evaluation point",
+      "latex_def": "\\sigma_0 := \\tfrac12",
+      "papers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "defined_in": "Papers 1–7 (global parameter)"
+    },
+    "delta_kappa": {
+      "latex": "\\delta_\\kappa",
+      "tex_form_canonical": "\\delta_\\kappa",
+      "description": "Minimum logarithmic separation among primes up to kappa.",
+      "definition": "delta_kappa := min_{p != q <= kappa} |log p - log q| > 0",
+      "papers": [
+        2
+      ],
+      "latex_def": "\\delta_\\kappa := \\min_{p \\ne q \\le \\kappa} |\\log p - \\log q|",
+      "defined_in": "Paper 2, Notation (minimum log-spacing of primes)"
+    },
+    "gamma_k": {
+      "name": "gamma_k",
+      "latex": "\\gamma_k",
+      "latex_def": "\\gamma_k := \\operatorname{Im}(\\rho_k), \\quad \\rho_k = \\tfrac12 + i\\gamma_k",
+      "tex_form_canonical": "\\gamma_k",
+      "description": "Imaginary part of the k-th non-trivial zero of zeta. The fundamental ordinate object of the series. All operator constructions (Phi, T_tilde, O, B, etc.) depend on gamma_k.",
+      "convention": "rho_k = 1/2 + i*gamma_k is the standard parametrisation. gamma_k > 0 by convention (positive ordinates). gamma_1 = 14.134725..., gamma_100 = 236.524.",
+      "defined_in": "Paper 1 (Notation)",
+      "papers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "status": "DEFINITION",
+      "not_confused_with": "varrho_modular (density matrix, uses \\varrho, not \\rho)"
+    },
+    "rho_k": {
+      "name": "rho_k",
+      "latex": "\\rho_k",
+      "latex_def": "\\rho_k = \\tfrac12 + i\\gamma_k",
+      "tex_form_canonical": "\\rho_k",
+      "description": "The k-th non-trivial zero of the Riemann zeta function. Standard notation throughout the series.",
+      "convention": "Ordered by positive imaginary part: 0 < gamma_1 < gamma_2 < ... The series uses gamma_k (the ordinate) as the primary computational object; rho_k appears mainly in Guinand-Weil summations.",
+      "defined_in": "Paper 1 (Notation)",
+      "papers": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        8
+      ],
+      "status": "DEFINITION",
+      "not_confused_with": "varrho_modular (density matrix, different symbol \\varrho) | In Paper 4, rho also denotes the remainder bound rho < 1 in (E_rem) — completely different object."
+    }
+  },
+  "spaces": {
+    "H_str": {
+      "latex": "H_{\\mathrm{str}}",
+      "latex_def": "\\ell^2(\\{p \\text{ prime}: p\\leq\\kappa\\})",
+      "description": "Hilbert space over primes",
+      "papers": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "defined_in": "Paper 3, §2 (Notation)"
+    },
+    "H_null": {
+      "latex": "H_{\\mathrm{null}}",
+      "description": "Hilbert space over zeros",
+      "latex_def": "\\ell^2(\\{\\gamma_k : k = 1,\\ldots,N\\})",
+      "papers": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "defined_in": "Paper 3, §2 (Notation)"
+    }
+  },
+  "operators": {
+    "G": {
+      "latex": "G(u)",
+      "latex_def": "G(u) := \\sum_k e^{-\\varepsilon^2\\gamma_k^2} \\cos(\\sigma\\gamma_k u)",
+      "description": "Damped inverse spectrum. Kernel identity T_{p,q} = (1/2)[G(log(p/q)) - G(log(pq))] (Paper 9 Sec. 2 = T9.2; SSOT §72). First published in Paper 9; entered v2.8.50.",
+      "not_confused_with": "g (lemma-local unimodular candidate, canonicity lemma)"
+    },
+    "T_tilde_Lambda": {
+      "latex": "\\tilde{T}_\\Lambda",
+      "description": "Lambda-completed coupling operator: mode set = prime powers <= kappa (24 modes), unweighted phasor columns. Design variant only — normative anchors stay on W_0 (primes). Paper 9 Sec. 2 remark R9.2; SSOT §79.",
+      "not_confused_with": "subscript Lambda = Mangoldt completion, not an index"
+    },
+    "B_Lambda": {
+      "latex": "B_\\Lambda",
+      "description": "Second-moment curvature of the Lambda-completed variant; three weight conventions, paper shows formulas only ((log n)^2, Lambda(n) log n, Lambda(n)^2). Sign-stable negative; shifts toward zero <= 10.8 % (SSOT §79)."
+    },
+    "O_Lambda": {
+      "latex": "O_\\Lambda(\\sigma), D_{SEL,\\Lambda}",
+      "description": "Lambda-completed trace-formula constituents; Tr(tilde T_Lambda) = D_{SEL,Lambda} - O_Lambda(1/2) exact (proved; SSOT §79)."
+    },
+    "Phi": {
+      "latex": "\\Phi(\\sigma)",
+      "latex_def": "\\Phi(\\sigma)_{k,p} := e^{-\\varepsilon^2\\gamma_k^2/2}\\sin(\\sigma\\gamma_k\\log p)",
+      "description": "Encoding map H_str -> H_null. Convention differs: Papers 3-4 evaluate at sigma=1/2 (no sigma factor in sine); Papers 5-7 use full sigma-dependent form. See paper_specific_conventions.",
+      "papers": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "note": "Phi as formal symbol introduced in Paper 3. Papers 1-2 use similar constructions but not the Phi notation.",
+      "paper_specific_conventions": {
+        "Papers_3_to_4": {
+          "formula": "\\Phi_{k,p} := e^{-\\varepsilon^2\\gamma_k^2/2}\\sin(\\gamma_k\\log p)",
+          "note": "sigma fixed at 1/2; NO sigma factor. Paper 3 Notation: no additional sigma-factor."
+        },
+        "Papers_5_to_7": {
+          "formula": "\\Phi(\\sigma)_{k,p} := e^{-\\varepsilon^2\\gamma_k^2/2}\\sin(\\sigma\\gamma_k\\log p)",
+          "note": "Full sigma-dependent form. This is what latex_def reflects."
+        }
+      },
+      "defined_in": "Paper 3, §2; Papers 5–7 (sigma-dependent form)"
+    },
+    "T_tilde": {
+      "latex": "\\tilde T(\\sigma)",
+      "latex_def": "\\tilde T(\\sigma) = \\Phi(\\sigma)\\Phi(\\sigma)^*",
+      "description": "Tehrani operator on H_null. NOT a Hilbert-Polya operator.",
+      "papers": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "rank_bound": "rank(T̃) ≤ min{N, π(κ)}. If N≥π(κ): T̃ has N-π(κ) additional zero eigenvalues. If π(κ)>N: T has π(κ)-N additional zero eigenvalues. Corrected in CR9 (v15) from old rank(T̃) ≤ π(κ).",
+      "defined_in": "Paper 4, §3 (Tehrani operator)"
+    },
+    "T_loop": {
+      "latex": "T",
+      "latex_def": "T = \\Phi^*\\Phi",
+      "description": "Self-adjoint loop operator on H_str",
+      "papers": [
+        3,
+        4
+      ],
+      "defined_in": "Paper 3, §3 (self-adjoint loop operator)"
+    },
+    "L": {
+      "latex": "L",
+      "latex_def": "L := -\\frac{d^2}{d\\sigma^2}\\tilde T(\\sigma)\\big|_{\\sigma=1/2}",
+      "description": "Curvature operator. L != T_tilde.",
+      "papers": [
+        5,
+        6
+      ],
+      "defined_in": "Paper 5, §4 (curvature operator); Paper 6, §2"
+    },
+    "Liouvillean": {
+      "latex": "\\log\\tilde T(\\sigma)",
+      "latex_def": "Liouvillean := \\log\\tilde T(\\sigma) (on ran T̃)",
+      "description": "Modular Liouvillean (generator of sigma_t). Sprint LIOUV-pi, May 2026. Different from L (curvature operator, see not_confused_with).",
+      "papers": [],
+      "ssot_ref": "§50",
+      "not_confused_with": "L (curvature operator, §48)",
+      "sprint_note": "Sprint LIOUV-pi (May 2026). Not yet in published papers.",
+      "defined_in": "Sprint LIOUV-pi (May 2026)"
+    },
+    "sigma_t_modular": {
+      "latex": "\\sigma_t",
+      "latex_def": "\\sigma_t(A) := \\tilde T(\\sigma)^{it} A \\tilde T(\\sigma)^{-it} = \\mathrm{Ad}(\\varrho^{it})(A)",
+      "description": "Modular flow on B(ran T_tilde) from Tomita-Takesaki construction. KMS at beta=1.",
+      "papers": [],
+      "ssot_ref": "§50",
+      "sprint_note": "Sprint LIOUV-pi (May 2026). Not yet in published papers.",
+      "defined_in": "Sprint LIOUV-pi (May 2026)"
+    },
+    "O_prime_half": {
+      "latex": "O'(1/2)",
+      "latex_def": "O'(\\sigma) := -\\sum_{k,p} e^{-\\varepsilon^2\\gamma_k^2}\\,\\gamma_k\\log p\\,\\sin(2\\sigma\\gamma_k\\log p)",
+      "value_at_ref": "+2.4751 (kappa=53, eps=0.05, N=100)",
+      "description": "First derivative of O(sigma) at sigma=1/2. Sign convention: positive at reference parameters with O(sigma) = (1/2) sum exp(-eps^2 gamma_k^2) cos(2 sigma gamma_k log p). Historical value -2.475 was sign artifact (Sprint Stat May 2026 correction).",
+      "papers": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "ssot_ref": "§46",
+      "defined_in": "Paper 7, §4 Notation and Proposition 7.1; Paper 6, §2 (sign convention); Paper 5, §3 (open problem)"
+    },
+    "C_emp": {
+      "latex": "C_{\\mathrm{emp}}(\\kappa, \\varepsilon)",
+      "latex_def": "C_{\\mathrm{emp}}(\\kappa, \\varepsilon) := |O'(1/2)| \\cdot \\log\\kappa / (2 W \\cdot P)",
+      "description": "Empirical observable from Sprint Stat (May 2026, FAIL). NOT a proven constant. C_emp(0.05) sup over kappa = 0.253. NOT to be confused with theorem-grade constants C_eta, C_T.",
+      "status": "empirical only; no proven uniform bound exists",
+      "papers": [],
+      "ssot_ref": "§46",
+      "not_confused_with": "C_eta (§33), C_T (§42)",
+      "sprint_note": "Sprint Stat (May 2026, FAIL). Internal empirical observable. Not in published papers.",
+      "defined_in": "Sprint Stat (May 2026, internal)"
+    },
+    "rank_T_tilde": {
+      "latex": "\\mathrm{rank}(\\tilde T)",
+      "latex_def": "\\mathrm{rank}(\\tilde T) \\le \\pi(\\kappa)",
+      "tex_form_canonical": [
+        "\\mathrm{rank}(\\tilde T) \\le \\pi(\\kappa)",
+        "\\mathrm{rank}(\\tilde T) \\leq \\pi(\\kappa)",
+        "\\mathrm{rank}(\\tilde T) = \\pi(\\kappa)"
+      ],
+      "tex_form_forbidden": [
+        "\\mathrm{rank}(\\tilde T) = \\pi(\\kappa). \\checkmark"
+      ],
+      "defined_in": "Paper 4, §3.2",
+      "description": "Rank of the Tehrani operator T_tilde = Phi Phi*. Equality rank(T_tilde) = rank(Phi) = pi(kappa) holds if and only if the prime vectors {a_p}_{p<=kappa} are linearly independent in H_null. The inequality rank(T_tilde) <= pi(kappa) is unconditional (rank of product of linear maps). HIGH 5 audit catch: Paper 4 currently states equality without citing an independence lemma.",
+      "HIGH_5_correction": "Either replace '= pi(kappa)' with 'at most pi(kappa)' (weaker, unconditional), OR add an independence lemma proving {a_p}_{p<=kappa} linearly independent (numerically supported by ttilde_analysis.py: max |mu_j| for j>16 is 1.15e-18, consistent with rank exactly 16 = pi(53), but no analytic proof yet).",
+      "status": "INEQUALITY: PROVED. EQUALITY: CONDITIONAL on independence of {a_p}.",
+      "value_check": "Numerical evidence (ttilde_analysis.py snapshot, kappa=53): max |mu_j| for j > 16 is 1.15e-18 -> consistent with rank = 16 exactly, but this is NUMERICAL not PROVED.",
+      "papers": [
+        4
+      ],
+      "established_by": "Sprint AUDIT, May 2026 (HIGH 5 clarification)",
+      "schema_v2_pilot": true
+    },
+    "Da": {
+      "latex": "D_a",
+      "tex_form_canonical": "D_a",
+      "description": "Diagonal norm matrix in Paper 4. D_a := diag(||a_p||²)_{p≤κ}.",
+      "note": "Paper 4 uses D_a for the diagonal matrix to avoid conflict with Paper 2's scalar D≈9.470.",
+      "papers": [
+        4
+      ],
+      "well_defined_condition": "||a_p||² > 0 for all active primes (Assumption ass:Da-pos, CR9).",
+      "latex_def": "D_a := \\mathrm{diag}(\\|a_p\\|^2)_{p \\le \\kappa}",
+      "defined_in": "Paper 4, §3.2"
+    },
+    "W_1": {
+      "latex": "W_1",
+      "description": "HP candidate in Paper 4. W_1 = C_T * T̃^+ (pseudoinverse scaled by C_T).",
+      "status": "NOT an asymptotic HP-operator (numerical evidence on tested grid).",
+      "note": "C_T is OLS-calibrated on zero ordinates → W_1 not input-free.",
+      "papers": [
+        4
+      ],
+      "latex_def": "W_1 := C_T \\cdot \\widetilde{T}^+",
+      "defined_in": "Paper 4, §3.3"
+    },
+    "H_xi": {
+      "latex": "H_\\xi",
+      "description": "Curvature field. Central object of Paper 1. Second logarithmic derivative of the completed zeta function xi with respect to sigma. A scalar field (function of sigma and t), NOT a Hilbert space or auxiliary space.",
+      "papers": [
+        1,
+        2
+      ],
+      "latex_def": "H_\\xi(\\sigma,t) := \\frac{d^2}{d\\sigma^2}\\log|\\xi(\\sigma+it)|^2 = -2\\,\\Re\\sum_\\rho\\frac{1}{(s-\\rho)^2}",
+      "tex_form_canonical": "H_\\xi(\\sigma,t)",
+      "defined_in": "Paper 1, §2, eq. (1)"
+    },
+    "H_dual": {
+      "latex": "H_{\\mathrm{dual}}",
+      "description": "Bookkeeping remainder. Difference H_xi minus H_local at finite cutoff kappa. A real-valued function, NOT a dual space or operator. H^* is WRONG (that would be the adjoint operator).",
+      "papers": [
+        1,
+        2
+      ],
+      "latex_def": "H_{\\mathrm{dual}}(\\sigma,t,\\kappa) := H_\\xi(\\sigma,t) - H_{\\mathrm{local}}(\\sigma,\\kappa)",
+      "tex_form_canonical": "H_{\\mathrm{dual}}",
+      "tex_form_forbidden": [
+        "H^*",
+        "H_{dual}"
+      ],
+      "defined_in": "Paper 1, §2, eq. (4)"
+    },
+    "S_ad": {
+      "latex": "S_{\\mathrm{ad}}",
+      "description": "Admissible class of test functions for the Weil explicit formula (Lagarias formulation). Conditions: (1) Schwartz class, (2) g(0)=hat{g}(0)=0, (3) absolute convergence of prime-side and zero-side sums. NOT a self-adjoint extension (Funktionalanalysis-Terminus) — that is a completely different concept.",
+      "papers": [
+        1,
+        2
+      ],
+      "tex_form_canonical": "S_{\\mathrm{ad}}",
+      "source": "Lagarias 1999",
+      "defined_in": "Paper 1, §8; Paper 2, §2",
+      "latex_def": "S_{\\mathrm{ad}} := \\{g \\in \\mathcal{S}(\\mathbb{R}) : g(0)=\\hat g(0)=0, \\text{ abs. conv.}\\}"
+    },
+    "G_norm": {
+      "latex": "G^{\\mathrm{norm}}",
+      "description": "Normalized Gram matrix. G^norm = D^{-1/2} G^un D^{-1/2}. σ-invariant.",
+      "papers": [
+        3
+      ],
+      "latex_def": "G^{\\mathrm{norm}}_{pq} := G^{\\mathrm{un}}_{pq} / (\\|a_p^{\\mathrm{can}}\\|\\cdot\\|a_q^{\\mathrm{can}}\\|)",
+      "defined_in": "Paper 3, §3, Definition 3.4",
+      "sigma_invariance": "PROVED (Prop. 3.5iv): sigma-factor cancels in normalized ratio"
+    },
+    "a_can": {
+      "latex": "a_p^{\\mathrm{can}}",
+      "description": "Canonical resonance vector at sigma=1/2 (UNNORMALIZED). canonical = fixed at sigma=1/2, NOT unit-normalized. ||a_p^can||^2 = D^can_{pp} != 1 in general.",
+      "papers": [
+        3,
+        4
+      ],
+      "latex_def": "a_p^{\\mathrm{can}} := \\bigl(e^{-\\varepsilon^2\\gamma_k^2/2}\\sin(\\gamma_k\\log p)\\bigr)_{k=1}^N",
+      "tex_form_canonical": "a_p^{\\mathrm{can}}",
+      "tex_form_forbidden": [
+        "a_p / \\|a_p\\|",
+        "a_p^{\\mathrm{can}} = a_p/\\|a_p\\|"
+      ],
+      "defined_in": "Paper 3, §3, Definition 3.1",
+      "not_confused_with": "Normalized a_p/||a_p|| appears only inside G^norm — no standalone symbol exists"
+    },
+    "D_can": {
+      "latex": "D^{\\mathrm{can}}",
+      "description": "Diagonal matrix D^can = diag(||a_p||²). Paper 3 name for what Paper 4 calls D_a.",
+      "cross_paper": "D^can (Paper 3) = D_a (Paper 4) — same object, different notation.",
+      "papers": [
+        3
+      ],
+      "latex_def": "D^{\\mathrm{can}} := \\mathrm{diag}\\bigl(\\|a_p^{\\mathrm{can}}\\|^2\\bigr)_{p\\le\\kappa}",
+      "defined_in": "Paper 3, §4, Definition 4.1"
+    },
+    "varrho_modular": {
+      "latex": "\\varrho",
+      "latex_def": "\\varrho := \\tilde T(\\sigma) / \\mathrm{Tr}\\,\\tilde T(\\sigma)",
+      "description": "Density matrix / KMS state on A = B(ran T_tilde). Faithful, PSD on ran T_tilde.",
+      "papers": [],
+      "ssot_ref": "§50",
+      "tex_form_canonical": "\\varrho",
+      "tex_form_forbidden": [
+        "\\rho (when meaning density matrix)"
+      ],
+      "not_confused_with": "rho_k = non-trivial zero of zeta. Standard notation rho or rho_k always means zeros in this series. varrho is reserved for the density matrix / KMS state.",
+      "sprint_note": "Sprint LIOUV-pi (May 2026). Not yet in published papers.",
+      "defined_in": "Sprint LIOUV-pi (May 2026)"
+    },
+    "H_local": {
+      "latex": "H_{\\mathrm{local}}(\\sigma,\\kappa)",
+      "latex_def": "H_{\\mathrm{local}}(\\sigma,\\kappa) := \\psi_1(\\sigma) + \\sum_{p\\le\\kappa} V_p(\\sigma)",
+      "tex_form_canonical": "H_{\\mathrm{local}}(\\sigma,\\kappa)",
+      "tex_form_forbidden": [
+        "H_loc",
+        "H_{loc}"
+      ],
+      "description": "Truncated local curvature at prime cutoff kappa. Sum of archimedean trigamma term psi_1(sigma) and finite Euler-factor contributions V_p(sigma). Diverges as 2(log kappa)^2 on critical line sigma=1/2.",
+      "defined_in": "Paper 1, §2, eq. (2)",
+      "papers": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "M_k_paper4": {
+      "latex": "M_k(\\kappa)",
+      "latex_def": "M_k(\\kappa) := \\max_{y\\le\\kappa}\\Bigl|\\sum_{p\\le y}\\sin(\\gamma_k\\log p)\\Bigr|",
+      "tex_form_canonical": "M_k(\\kappa)",
+      "description": "Partial-sum maximum of prime sine sums (Paper 4 definition). Maximum over all partial sums up to kappa.",
+      "defined_in": "Paper 4",
+      "papers": [
+        4
+      ],
+      "not_confused_with": "M_k_paper7 (Paper 7 definition: weighted sum with log p factor — different object!)"
+    },
+    "M_k_paper7": {
+      "latex": "M_k(\\kappa)",
+      "latex_def": "M_k(\\kappa) := \\sum_{p\\le\\kappa}(\\log p)\\sin(\\gamma_k\\log p)",
+      "tex_form_canonical": "M_k(\\kappa)",
+      "description": "Weighted prime exponential sum (Paper 7 definition). Sum of (log p) sin(gamma_k log p) over primes up to kappa. Used in Proposition 7.1 (A** derivative bound).",
+      "defined_in": "Paper 7, §5",
+      "papers": [
+        7
+      ],
+      "not_confused_with": "M_k_paper4 (Paper 4 definition: partial-sum maximum — different object with same symbol!)",
+      "symbol_conflict": "WARNING: Same symbol M_k(kappa) used for two different objects in Paper 4 and Paper 7. Context determines which is meant. Paper 7 is the log-weighted sum; Paper 4 is the partial-sum maximum.",
+      "status": "DEPRECATED in v0.15 — Paper 7 now uses S_k(kappa) to avoid collision with Paper 4. See S_k_paper7.",
+      "deprecated": true
+    },
+    "G_un": {
+      "latex": "G^{\\mathrm{un}}",
+      "latex_def": "G^{\\mathrm{un}}_{pq} := \\langle a_p^{\\mathrm{can}}, a_q^{\\mathrm{can}}\\rangle = \\sum_k e^{-\\varepsilon^2\\gamma_k^2}\\sin(\\gamma_k\\log p)\\sin(\\gamma_k\\log q)",
+      "tex_form_canonical": "G^{\\mathrm{un}}",
+      "tex_form_forbidden": [
+        "G^un",
+        "G_un"
+      ],
+      "description": "Unnormalized Gram matrix. Matrix of inner products of resonance vectors. T_{pq} = G^un_{pq} (Paper 3). Fundamental object in Papers 3-7.",
+      "defined_in": "Paper 3, §3",
+      "papers": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "not_confused_with": "G^norm (normalized Gram matrix, sigma-invariant); D^can (diagonal of G^un)"
+    },
+    "S_r": {
+      "latex": "S(r)",
+      "latex_def": "S(r) := \\sum_{k=1}^N e^{-\\varepsilon^2\\gamma_k^2}\\cos(\\gamma_k\\log r)",
+      "tex_form_canonical": "S(r)",
+      "description": "Prime correlation function. Used in Burst/Cross/Stream energy decomposition (Paper 4).",
+      "defined_in": "Paper 4, §5.2",
+      "papers": [
+        4
+      ]
+    },
+    "T_ren": {
+      "latex": "T_{\\mathrm{ren}}",
+      "latex_def": "T_{\\mathrm{ren}} := (D^{\\mathrm{can}})^{-1/2} T (D^{\\mathrm{can}})^{-1/2}",
+      "tex_form_canonical": "T_{\\mathrm{ren}}",
+      "description": "Renormalized loop-operator. eta_orig > 0 iff Rayleigh quotient <T_ren c, c> < 1.",
+      "defined_in": "Paper 3, §5; Paper 4, §5.1",
+      "papers": [
+        3,
+        4
+      ]
+    },
+    "S_k_paper7": {
+      "latex": "S_k(\\kappa)",
+      "latex_def": "S_k(\\kappa) := \\sum_{p\\le\\kappa}(\\log p)\\sin(\\gamma_k\\log p)",
+      "tex_form_canonical": "S_k(\\kappa)",
+      "description": "Paper 7 log-weighted prime phasor sum. Introduced in v0.15 to replace M_k(kappa) (Paper 7 usage) and avoid collision with Paper 4 symbol.",
+      "defined_in": "Paper 7 v0.15, Notation and Conventions",
+      "papers": [
+        6,
+        7
+      ],
+      "relation": "S_k(kappa) = S_kappa(gamma_k). Paper 6 OP 8.1 defines S_kappa(gamma); Paper 7 uses S_k(kappa) = S_kappa(gamma_k).",
+      "not_confused_with": "M_k_paper4: partial-sum maximum max_{y<=kappa}|sum_{p<=y} sin(gamma_k log p)|"
+    }
+  },
+  "trace_formula": {
+    "b_tilde": {
+      "latex": "\\tilde b_k",
+      "latex_def": "\\tilde b_k := N_W(b_k) \u2014 entfaltete Ordinate (Einheitsdichte, P3-lite \u00a72)",
+      "defined_in": "P3-lite \u00a72; SSOT \u00a777",
+      "not_confused_with": "\u03b2 (VERBOTENE Lage-Groesse \u2014 nie als Input!), b_k (rohe Ordinate)",
+      "papers": [],
+      "status": "Programm-Konvention (unfolded)"
+    },
+    "N_W": {
+      "latex": "N_W(T)",
+      "latex_def": "welteigene glatte Zaehlfunktion (Selbst-Entfaltung); \u03b6: (T/2\\pi)log(T/2\\pi e)+7/8; Grad-1 Leiter q: (T/2\\pi)log(qT/2\\pi e)+1/8 (ungerade, kein Pol)",
+      "defined_in": "P3-lite \u00a72; SSOT \u00a777 (Kalibrierung: Residuen-Mittel <= 0.006)",
+      "not_confused_with": "N (Anzahl Nullstellen, MPI \u00a73), N_B (Beurling-Ganzzahlzaehlung)",
+      "papers": [],
+      "status": "NUMERISCH kalibriert je Welt"
+    },
+    "eps_tilde": {
+      "latex": "\\tilde\\varepsilon",
+      "latex_def": "Regularisierung auf entfalteter Skala; Default 0.25 (hergeleitet: aequivalente effektive Bandbreite zu W\u2080 bei \u03b5=0.05)",
+      "defined_in": "P3-lite \u00a73",
+      "not_confused_with": "\u03b5 = 0.05 (raw, normativ \u00a73 MPI)",
+      "papers": [],
+      "status": "Programm-Default (P3-lite)"
+    },
+    "B_tilde_W": {
+      "latex": "\\tilde B[W](\\tilde\\varepsilon)",
+      "latex_def": "Kruemmungs-Analogon auf entfalteter Skala (Konvention ohne 1/2-Faktor, fuer alle Welten identisch)",
+      "defined_in": "SSOT \u00a777 (Pipeline-Deklaration)",
+      "not_confused_with": "B (raw, \u00a752-Anker), B_glatt",
+      "papers": [],
+      "status": "Gate-Observable O1 (INVARIANT-2)"
+    },
+    "gate_scales": {
+      "latex": "S_i, D_i(W)",
+      "latex_def": "S_i = max ueber Jitter-Replikate |O_i(W_jit)-O_i(W_syn0)| (Streuskala); D_i(W) = |O_i(W)-O_i(W_syn0)|; PASS gdw D_i > 3 S_i (vorregistriert)",
+      "defined_in": "SSOT \u00a777 (Gate-Kriterium)",
+      "not_confused_with": "S_k (MPI \u00a78), D_SEL, D_delta",
+      "papers": [],
+      "status": "Gate-Konvention (vorregistriert, INVARIANT-2)"
+    },
+    "n_eff": {
+      "latex": "n_{\\mathrm{eff}}",
+      "latex_def": "effektive Ordinatenzahl (\\Sigma w)^2/\\Sigma w^2; bei \\tilde\\varepsilon=0.25: 7.1, bei 0.10: 17.6",
+      "defined_in": "SSOT \u00a777 (\u00a76.5 des Reports)",
+      "not_confused_with": "N (MPI \u00a73), N_W",
+      "papers": [],
+      "status": "Diagnostik (quantifizierte schwaechste Stelle)"
+    },
+    "Delta_disc": {
+      "latex": "\\Delta_{\\mathrm{disc}}",
+      "latex_def": "|B[P](\\varepsilon) - B[A](\\varepsilon)| \\ge \\Delta_{\\mathrm{disc}} = 5416.28 \\ uniform auf [0.04, 0.07] \u2014 Marge des DISKRETEN Vergleichs (Quadraturwelt A); dies ist die Marge, die in die Faktorisierungsschranke eingeht (L* = \\Delta_{\\mathrm{disc}}/d_BL = 35.51). Die Marge des GLATTEN Vergleichs, |B[P] - B_sm| \\ge 5343.90 (downward-gerundet; E-6), ist ein separates Literal und traegt KEIN Symbol; der vorregistrierte Zielwert war 5000 (L* = 32.78).",
+      "defined_in": "Paper 9, Section 5 (Theorem 5.4); Werte aus SSOT \u00a776 (Sprint SMOOTH-A, T-DISC)",
+      "not_confused_with": "\u0394\u2080 (\u00a771-Separation), \u0394_Burst, \u0394 (Paper 3), 5343.90 (glatter Vergleich, downward-gerundet \u2014 symbollos; E-6: fruehere Verbuchung 5343.91 war nearest-gerundet und als Untergrenze falsch), 5000 (vorregistrierter Zielwert)",
+      "papers": [
+        9
+      ],
+      "status": "ZERTIFIZIERT (Arb 192 bit, 800 Ball-Teilintervalle)"
+    },
+    "K_kappa_eps": {
+      "latex": "\\mathcal{K}_{\\kappa,\\varepsilon}(z)",
+      "latex_def": "\\mathcal{K}_{\\kappa,\\varepsilon}(z) = \\sum_{p \\le \\kappa} (log p)^2 z^2 e^{-\\varepsilon^2 z^2} cos(z log p) \u2014 aggregierter ganzer Kruemmungs-Testkern (Summe ueber PRIMZAHLEN, Fortsetzungsvariable = Ordinaten-Variable z). Anker-Relation: \\sum_k \\mathcal{K}_{\\kappa,\\varepsilon}(\\gamma_k) = B = -19342.5476 ([R]-Waechter seit verify v0.15).",
+      "defined_in": "Paper 9, Section 6 (vor Theorem 6.1)",
+      "not_confused_with": "G(u) (damped inverse spectrum \u2014 Summe ueber ORDINATEN in der Verhaeltnis-Variable u; Traeger der Kernel-Identitaet, NICHT der Kruemmungsfortsetzung), K_\\varepsilon(t)/K\u0302_\\varepsilon(t) (Orts-Kruemmungskerne, \u00a75), h^{(2)}_{p,\\varepsilon} (Paper 8, per-prime Baustein)",
+      "papers": [
+        9
+      ],
+      "status": "definiert (Zyklus 15, Reviewer-C1 + Vol3-Anker-Bindung)"
+    },
+    "d_BL": {
+      "latex": "d_{\\mathrm{BL}}(\\mu_P, \\mu_A)",
+      "latex_def": "sup{\\int f d(\\mu-\\nu): ||f||_inf <= 1 UND Lip(f) <= 1} \u2014 KONVENTION: flat metric (Dudley-Summenvariante ||f||+Lip <= 1 ist kleiner, Saetze gelten a fortiori); Wert 152.529455 beidseitig rigoros",
+      "defined_in": "SSOT \u00a776 (T-FACT); LP + Arb-Primal/Dual",
+      "not_confused_with": "W_1 (Wasserstein, nur Lip-Bedingung, gleiche Massen)",
+      "papers": [],
+      "status": "BEWIESEN (beidseitig eingeschlossen)"
+    },
+    "mu_P": {
+      "latex": "\\mu_P, \\mu_A",
+      "latex_def": "(log)^2-gewichtete Zaehlmasse auf [2,53]: \\mu_P = \\sum_{p<=53} (log p)^2 \\delta_p, \\mu_A analog ueber a_j; Massen 141.6150 / 139.0471",
+      "defined_in": "SSOT \u00a776 (T-FACT)",
+      "not_confused_with": "\u03bc(n) (Moebius-Funktion) \u2014 Namenskollisionsliste MPI \u00a78; \u03bc_j (Eigenwerte)",
+      "papers": [],
+      "status": "Definition (T-FACT-Traeger)"
+    },
+    "zeta_sm": {
+      "latex": "\\zeta_{\\mathrm{sm}}(s)",
+      "latex_def": "\\zeta_{\\mathrm{sm}}(s) = exp(E_1((s-1) log 2)) \u2014 intrinsische Zeta der glatten Kontrollwelt (dt/log t auf [2,infty)); NULLSTELLENFREI, Pol e^{-\\gamma_E}/((s-1) log 2). Die endliche Restriktion auf [2,kappa] ist entire und traegt KEINE Singularitaet.",
+      "defined_in": "Paper 9, Section 5 (Remark 5.2); SSOT \u00a776, Remark (a)",
+      "not_confused_with": "\u03b6(s) (Riemann), \u03b6_B (allgemeine Beurling-Zeta, Literatur), A (diskrete Quadraturwelt \u2014 Paper 9 Def. 5.1 reserviert A ausschliesslich dafuer)",
+      "papers": [
+        9
+      ],
+      "status": "BEWIESEN (Einzeiler: exp verschwindet nie)",
+      "supersedes": "zeta_A (v2.8.48\u2013v2.8.51) \u2014 in dieser Rolle deprecated und per forbidden_pattern gesperrt."
+    },
+    "theta_B": {
+      "latex": "\\vartheta_B(x)",
+      "latex_def": "\\vartheta_B(x) := \\sum_{q_j \\le x} \\log q_j \\ (Beurling-Chebyshev)",
+      "defined_in": "SSOT \u00a775 (Sprint INVARIANT-0)",
+      "not_confused_with": "\u03d1(x) (W\u2080-Chebyshev), \u03b8(t) (Riemann-Siegel)",
+      "papers": [],
+      "publication_form": "Paper 9 writes \\vartheta_{\\mathfrak{B}}(x); the B-subscript is the SSOT-/sprint-scope form of \u00a775 and is not used in publication, where B is the curvature constant. Same object, different index letter (K9 cycle 21 migration).",
+      "status": "Klassendefinition D_delta"
+    },
+    "pi_B": {
+      "latex": "\\pi_B(x)",
+      "latex_def": "\\pi_B(x) := \\#\\{j: q_j \\le x\\}",
+      "defined_in": "SSOT \u00a775",
+      "not_confused_with": "N_B (Beurling-GANZZAHL-Z\u00e4hlfunktion, nur Literatur-Remarks); \u03c0(x)",
+      "papers": [],
+      "publication_form": "Paper 9 writes \\pi_{\\mathfrak{B}}(x); see theta_B.publication_form for the index-letter rule.",
+      "status": "BEWIESEN-Kontext (I0.1)"
+    },
+    "D_delta": {
+      "latex": "D_{\\delta}",
+      "latex_def": "D_{\\delta} := \\{A: \\vartheta_B(x) = x + O(x/(\\log x)^{2+\\delta})\\}",
+      "defined_in": "SSOT \u00a775; Subklassen D_{\\delta}(C_E, x_0); erweitert D'_{\\alpha} (K3-Karte ii)",
+      "not_confused_with": "D_SEL, D_weil, \u0394 \u2014 optisch nah, zwingend trennen",
+      "papers": [],
+      "publication_form": "Paper 9 writes \\mathcal{D}_\\delta = \\{\\mathfrak{B}: \\vartheta_{\\mathfrak{B}}(x) = x + O(x/(\\log x)^{2+\\delta})\\} with an explicit set binder; the A-binder above is the pre-cycle-21 sprint form and must not appear in a paper (collision with the quadrature control world A).",
+      "status": "Zulaessigkeitsklasse (Theorem I0.1/I0.2)"
+    },
+    "h_tilde": {
+      "latex": "\\tilde h(\\varphi,u); \\hat h(\\theta,u)",
+      "latex_def": "\\tilde h = \\mathrm{Im}[e^{i\\varphi u}/(1+i\\varphi)]; \\hat h = h + (a/2)[\\tilde h(\\theta+\\omega,u) - \\tilde h(\\theta-\\omega,u)]",
+      "defined_in": "SSOT \u00a775 (Lemma O, Sideband-Transfer)",
+      "not_confused_with": "h(\u03b8,u) (Basis-Profil, \u00a771)",
+      "papers": [],
+      "status": "BEWIESEN (glatte Mass-Familie)"
+    },
+    "f_osc": {
+      "latex": "Q_{\\mathrm{osc}}, R_{\\mathrm{osc}}, f_{\\mathrm{osc}}, \\langle f_{\\mathrm{osc}}\\rangle",
+      "latex_def": "Sideband-Grenzobjekte der Probe (a,\\omega)=(0.3, 2\\pi/3); \\langle f_{osc}\\rangle/\\langle f\\rangle = 1.04749",
+      "defined_in": "SSOT \u00a775 (Lemma O); Verhaeltnis-Test 0.25%",
+      "not_confused_with": "Q(u), R(u), f(u) (D_delta-Objekte)",
+      "papers": [],
+      "status": "BEWIESEN (Formel) / NUMERISCH (W_osc-Messung)"
+    },
+    "Q_u": {
+      "latex": "Q(u)",
+      "latex_def": "Q(u) := \\lim_{x\\to\\infty} \\tilde T(x)/\\pi(x),\\ u=\\log x \\ (elementweise, quasi-periodisch)",
+      "defined_in": "SSOT \u00a771 (Sprint RENORM-PROOF)",
+      "not_confused_with": "Q (quadratische Form Epstein)",
+      "papers": [],
+      "status": "BEWIESEN (Elementgrenzwert, PNT)"
+    },
+    "R_u": {
+      "latex": "R(u)",
+      "latex_def": "R(u) := \\lambda_{\\max}(Q(u))/\\mathrm{Tr}\\,Q(u)",
+      "defined_in": "SSOT \u00a771",
+      "not_confused_with": "r_1, r_2 (Overlap-Ratios)",
+      "papers": [],
+      "status": "zertifizierte Separation \u0394\u2080 \u2265 0.0840112"
+    },
+    "r_x": {
+      "latex": "r(x)",
+      "latex_def": "r(x) := \\lambda_{\\max}(\\widetilde T(x)) / \\mathrm{Tr}\\,\\widetilde T(x) \u2014 normalisiertes fuehrendes Spektralverhaeltnis am Primzahl-Cutoff x; Referenzdaten (N,eps) = (100,0.05)",
+      "defined_in": "Paper 9, Section 3 (vor Theorem 3.1)",
+      "not_confused_with": "r_p^\u221e (Bias-Verhaeltnisse Papers 6\u20137), \u03c1 (Nullstelle), R(u) (Limesfunktion, u = log x)",
+      "relation_to_R_u": "|r(x) - R(log x)| <= K\u2032/log x (Weyl-Transfer, Paper 9 Thm 3.1 Step 3)",
+      "papers": [
+        9
+      ],
+      "status": "definiert"
+    },
+    "Delta0_sep": {
+      "latex": "\\Delta_0",
+      "latex_def": "\\Delta_0 := R(17.6170) - R(7.1815) \\ge 0.0840112",
+      "defined_in": "SSOT \u00a771 (Lemma D2)",
+      "not_confused_with": "\u0394 = E_str - E_spec (Paper 3)",
+      "papers": [],
+      "status": "zertifiziert (mpmath dps=40; Main-Chat 11 Stellen reproduziert)"
+    },
+    "B_glatt": {
+      "latex": "B_{\\mathrm{glatt}}(\\varepsilon,\\kappa)",
+      "superseded_for_publication": "Paper 9 publiziert dasselbe Objekt als B_sm (siehe trace_formula.B_sm, Zyklus-16-Review NORMAL-1); B_glatt bleibt der Akten-/SSOT-Name (\u00a776, Sprint SMOOTH-A). Ein Objekt, zwei Namensraeume \u2014 Publikation: B_sm, Akte: B_glatt.",
+      "latex_def": "B_{\\mathrm{glatt}} := \\int_2^{\\kappa} \\log t \\sum_k e^{-\\varepsilon^2\\gamma_k^2}\\gamma_k^2\\cos(\\gamma_k\\log t)\\,dt",
+      "defined_in": "SSOT \u00a774 (SMOOTH-A); kanonisches Vergleichsobjekt, Verdikt-Tr\u00e4ger f\u00fcr DISC-B",
+      "not_confused_with": "B (Prim-Welt-Wert), B_int",
+      "papers": [],
+      "status": "KONZEPT (Vorab-Numerik verifiziert: -241.15 bei \u03b5=0.05)"
+    },
+    "B_sm": {
+      "latex": "B_{\\mathrm{sm}}(\\varepsilon)",
+      "latex_def": "B_{\\mathrm{sm}}(\\varepsilon) := \\int_2^{\\kappa} log t \\sum_k e^{-\\varepsilon^2\\gamma_k^2}\\gamma_k^2 cos(\\gamma_k log t) dt = \\int K_\\varepsilon d\\mu_sm \u2014 Kruemmung der glatten Kontrollwelt (geschlossene Stammfunktion Re[e^{zu}(u/z - 1/z^2)], z = 1+i\\gamma_k). Zertifizierte Fenster-Untergrenze: |B[P](\\varepsilon) - B_sm(\\varepsilon)| >= 5343.90 downward auf [0.04, 0.07] (E-6; Minimum am Endpunkt 0.07: 5343.9077...).",
+      "defined_in": "Paper 9, Section 5; identisches Objekt: B_glatt (SSOT \u00a776, Sprint SMOOTH-A)",
+      "not_confused_with": "B_glatt (identisches Objekt, historischer Aktenname \u2014 Publikationsname ist B_sm), B (Prim-Kruemmungssumme -19342.5476), B[P]/B[A] (Funktional-Schreibweise der Vergleichswelten), B_int^+(\\varepsilon,N)",
+      "papers": [
+        9
+      ],
+      "status": "definiert; Publikationssymbol der glatten Kruemmung (certify_smooth_controls.py v2.0, SMOOTH_MARGIN_TARGET downward)"
+    },
+    "O_obs": {
+      "latex": "\\mathcal{O}",
+      "latex_def": "\\mathcal{O}: W \\to \\mathbb{R} \\ (normiertes Spektral-/Energiefunktional, INVARIANT-Observable)",
+      "defined_in": "SSOT \u00a774; Pr\u00e4zisierung folgt in P3-lite",
+      "not_confused_with": "O(\u03c3) (Prim-Summe der Spurformel) \u2014 NIE verwechseln",
+      "papers": [],
+      "status": "KONZEPT (Merkposten aus Diskussionsnotiz Juli 2026)"
+    },
+    "D_SEL": {
+      "latex": "D_{\\mathrm{SEL}}",
+      "latex_def": "D_{\\mathrm{SEL}} := \\tfrac{1}{2}\\,A(\\varepsilon,N)\\cdot\\pi(\\kappa)",
+      "value": 10.985,
+      "value_stated_in": [
+        5,
+        6,
+        7
+      ],
+      "not_confused_with": "D",
+      "papers": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "description": "Sigma-independent constant in the trace formula. D_SEL = (1/2) A(eps,N) pi(kappa). At reference parameters: D_SEL = 10.985. Not confused with D (Paper 2 diagonal energy, value 9.470).",
+      "defined_in": "Paper 5, §3, Theorem 3.1"
+    },
+    "O": {
+      "latex": "O(\\sigma)",
+      "latex_def": "O(\\sigma) := \\tfrac{1}{2}\\sum_{k=1}^N\\sum_{p\\leq\\kappa} e^{-\\varepsilon^2\\gamma_k^2}\\cos(2\\sigma\\gamma_k\\log p)",
+      "papers": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "description": "Oscillatory sum over primes and zeros. Carries the full sigma-dependence of the spectral trace. O(sigma) = (1/2) sum_{k,p} e^{-eps^2 gamma_k^2} cos(2 sigma gamma_k log p).",
+      "defined_in": "Paper 5, §2 (Notation and Conventions)"
+    },
+    "trace_identity": {
+      "latex": "\\sum_j \\mu_j(\\sigma) = D_{\\mathrm{SEL}} - O(\\sigma)",
+      "status": "PROVED",
+      "papers": [
+        5
+      ],
+      "structural_note": "Algebraic identity Tr(T_tilde(sigma)) = D_SEL - O(sigma). PROVED in Paper 5, Theorem 3.1. Not a standalone symbol.",
+      "description": "Trace formula identity: Tr(T_tilde(sigma)) = D_SEL - O(sigma). Proved in Paper 5, Theorem 3.1. Numerical error < 10^{-14}.",
+      "defined_in": "Paper 5, §3, Theorem 3.1"
+    },
+    "W_eps_N": {
+      "latex": "W_{\\varepsilon,N}",
+      "latex_def": "W_{\\varepsilon,N} := \\sum_{k=1}^N e^{-\\varepsilon^2\\gamma_k^2} = A(\\varepsilon,N)",
+      "tex_form_canonical": "W_{\\varepsilon,N}",
+      "description": "Unweighted Gauss-damped zero sum. Equals A(varepsilon,N). Used in Papers 5-6 and 9 (Paper 9 v0.17: carrier of the eta-divergence scalar in Thm 3.4 / OP 9.1, replacing the historical bare W that collided with the Paper-2 Weil functional — Cycle-16 HIGH). NOT normalized by pi(kappa). Value at reference: W_{0.05,100} = 1.373. Distinct from mathcal{W}_{varepsilon,N} (gamma_k-weighted, Paper 7).",
+      "value_at_ref": "1.37306 (eps=0.05, N=100)",
+      "not_confused_with": "mathcal{W}_{varepsilon,N} (gamma_k-weighted version introduced in Paper 7, approx 28.42)",
+      "defined_in": "Paper 5, §4; Paper 6, Notation; Paper 9, §3 (redeclared at first use, \\WeN macro)",
+      "papers": [
+        5,
+        6,
+        9
+      ],
+      "CR18_correction": "W_{eps,N} * P(kappa) / log(gamma_1) = 23.3 (corrected from 22.5, K7f CR18)",
+      "convention": "Papers 5-6: W_{varepsilon,N} = A(varepsilon,N) (unweighted). Paper 7 introduces mathcal{W}_{varepsilon,N} (gamma_k-weighted, approx 28.42). Never confuse the two."
+    },
+    "W_gamma_eps_N": {
+      "latex": "\\mathcal{W}_{\\varepsilon,N}",
+      "latex_def": "\\mathcal{W}_{\\varepsilon,N} := \\sum_{k=1}^N e^{-\\varepsilon^2\\gamma_k^2}\\,\\gamma_k",
+      "tex_form_canonical": "\\mathcal{W}_{\\varepsilon,N}",
+      "tex_form_forbidden": [
+        "\\Wbar",
+        "W_{\\varepsilon,N}\\gamma"
+      ],
+      "description": "Gamma_k-weighted spectral sum (Stat-II/Paper 7 convention). Distinct from W_{eps,N}=A(eps,N), the unweighted Gaussian sum of Papers 5/6 and 9.",
+      "value_at_ref": "approx 28.42 at (eps=0.05, N=100)",
+      "not_confused_with": "W_{eps,N} (trace_formula.W_eps_N): unweighted sum A(eps,N) = sum e^{-eps^2 gamma_k^2} approx 1.373. W_gamma is gamma_k-weighted (approx 28.42). Differ by factor ~20.",
+      "defined_in": "Paper 7, Notation",
+      "papers": [
+        7
+      ],
+      "established_by": "Stat-II convention; symbol assigned Paper 7 Cycle 1 CR"
+    },
+    "three_term_decomp": {
+      "latex": "O'(\\tfrac12) = T_{\\mathrm{pol}} + T_{\\mathrm{main}} + T_{\\mathrm{res}}",
+      "description": "Three-term decomposition of O'(1/2). T_pol from pole term, T_main from GW main term, T_res defined residually. Status: DEFINITION (tautological as theorem). Numerical content in Observation 4.2.",
+      "status": "DEFINITION",
+      "T_pol": {
+        "latex_def": "T_{\\mathrm{pol}}(\\varepsilon) := \\tfrac14\\sum_{p\\le\\kappa}(\\log p)\\,e^{\\varepsilon^2/4}\\sinh(\\tfrac{\\log p}{2})",
+        "value_at_ref": "+27.67",
+        "note": "Coefficient 1/4 is CORRECT."
+      },
+      "T_main": {
+        "latex_def": "T_{\\mathrm{main}}(\\varepsilon) := -\\sum_{p\\le\\kappa}(\\log p)\\frac{1-\\frac12\\log p}{4\\sqrt\\pi\\,\\varepsilon\\sqrt p}",
+        "value_at_ref": "+11.18"
+      },
+      "T_res": {
+        "latex_def": "T_{\\mathrm{res}} := O'(\\tfrac12) - T_{\\mathrm{pol}} - T_{\\mathrm{main}}",
+        "value_at_ref": "-36.37"
+      },
+      "papers": [
+        7
+      ],
+      "established_by": "Sprint SR-03 (NUM) + Paper 7 Cycle 1 naming",
+      "structural_note": "Bookkeeping decomposition of O'(1/2) into three explicit terms. Paper 7, Definition 4.1. Not a standalone symbol.",
+      "defined_in": "Paper 7, §4 (Definition and Observation)"
+    },
+    "A_eps_N": {
+      "latex": "A(\\varepsilon,N)",
+      "latex_def": "A(\\varepsilon,N) := \\sum_{k=1}^N e^{-\\varepsilon^2\\gamma_k^2}",
+      "tex_form_canonical": "A(\\varepsilon,N)",
+      "description": "Unweighted Gauss-damped zero sum. Equals W_{eps,N} (Paper 6 notation). Value at reference: A(0.05,100) = 1.373.",
+      "defined_in": "Paper 5",
+      "papers": [
+        5,
+        6,
+        7
+      ],
+      "not_confused_with": "W_gamma_eps_N (gamma_k-weighted version, approx 28.42)"
+    }
+  },
+  "phasor_sums": {
+    "Z_p": {
+      "latex": "Z_p",
+      "latex_def": "Z_p := \\sum_{k=1}^{N} e^{-\\varepsilon^2\\gamma_k^2}\\,p^{i\\gamma_k}",
+      "has_gamma_sq_weight": false,
+      "description": "Unweighted finite phasor sum",
+      "real_part_latex": "\\Re(Z_p) = \\sum_{k=1}^{N} e^{-\\varepsilon^2\\gamma_k^2}\\cos(\\gamma_k\\log p)",
+      "not_confused_with": "Z_p_2",
+      "papers": [
+        5,
+        6,
+        7
+      ],
+      "tex_form_canonical": [
+        "Z_p := \\sum_{k=1}^{N} e^{-\\varepsilon^2\\gamma_k^2}\\,p^{i\\gamma_k}"
+      ],
+      "tex_form_forbidden": [],
+      "defined_in": "Paper 5, §3.1",
+      "convention": "Half-sum: positive ordinates only (k=1..N, gamma_k > 0)."
+    },
+    "Z_p_2": {
+      "latex": "Z_p^{(2)}",
+      "latex_def": "Z_p^{(2)} := \\sum_{k=1}^{N} \\gamma_k^2\\,e^{-\\varepsilon^2\\gamma_k^2}\\,p^{i\\gamma_k}",
+      "has_gamma_sq_weight": true,
+      "description": "Gamma-squared weighted phasor sum. Needed for B decomposition.",
+      "not_confused_with": "Z_p",
+      "papers": [
+        5,
+        6,
+        7
+      ],
+      "tex_form_canonical": [
+        "Z_p^{(2)} := \\sum_{k=1}^{N} \\gamma_k^2\\,e^{-\\varepsilon^2\\gamma_k^2}\\,p^{i\\gamma_k}"
+      ],
+      "tex_form_forbidden": [],
+      "defined_in": "Paper 5, §6.2",
+      "convention": "gamma_k^2-weighted phasor sum. Used in B-decomposition only. NEVER substitute Z_p (no weight) in B identity."
+    },
+    "Z_tilde_p": {
+      "latex": "\\tilde Z_p(\\varepsilon)",
+      "latex_def": "\\tilde Z_p(\\varepsilon) := \\sum_{\\rho} h^{\\mathrm{even}}_{p,\\varepsilon}((\\rho-\\tfrac12)/i)",
+      "description": "Guinand-Weil object over ALL non-trivial zeros",
+      "relation_to_Z_p": "FORMALLY DISTINCT. Z_tilde_p sums over ALL non-trivial zeros; Z_p sums only over ordinates gamma_k. Identity Re(Z_tilde_p)=2*Re(Z_p) holds ONLY under RH. Papers 5-6 compute Z_p (ordinate proxy).",
+      "not_confused_with": "Z_p",
+      "papers": [
+        5,
+        6
+      ],
+      "tex_form_canonical": "\\widetilde Z_p^{\\mathrm{GW,full}}(\\varepsilon)",
+      "tex_form_forbidden": [],
+      "defined_in": "Paper 5, §6; Paper 6, §1.2",
+      "convention": "Paper 7 introduced GW,full form. Future papers use Z_tilde_p^{GW,full}.",
+      "alias_for": "Z_tilde_p_full",
+      "tex_form_aliases": [
+        "\\widetilde Z_p^{\\mathrm{full}} (Papers 5-6)",
+        "\\widetilde Z_p^{\\mathrm{GW}} (Paper 5)"
+      ]
+    },
+    "Z_tilde_p_full": {
+      "latex": "\\widetilde Z_p^{\\mathrm{full}}(\\varepsilon)",
+      "latex_def": "\\widetilde Z_p^{\\mathrm{full}}(\\varepsilon) := \\sum_{\\rho} h^{\\mathrm{even}}_{p,\\varepsilon}((\\rho-\\tfrac12)/i)",
+      "tex_form_canonical": "\\widetilde Z_p^{\\mathrm{GW,full}}(\\varepsilon)",
+      "tex_form_forbidden": [],
+      "defined_in": "Paper 5, §6; Paper 6, §1.2",
+      "description": "Canonical name for the FULL Guinand-Weil object: sum over all non-trivial zeros rho of zeta (both signs of imaginary part). Synonymous with the v1 symbol Z_tilde_p; the explicit ^{full} superscript is preferred when Z_p_plus also appears in the same context (HIGH 1 disambiguation).",
+      "relation_to_Z_p_plus": "Z_tilde_p_full = 2 * Z_p_plus (h_even, N→∞) CONDITIONAL on RH. Under Paper-5 convention: Z_p^infty = Z_tilde_p^GW under RH. Z_p_plus = (1/2) Z_p^infty [NOT (1/2) Re(Z_tilde_p^GW) directly]. (Corrected K7e CR12.)",
+      "convention": "Paper 7 introduced GW,full form. Future papers use Z_tilde_p^{GW,full}.",
+      "value_at_ref": "matches 2 * Re(Z_p_plus) at (kappa=53, eps=0.05, N=100) within 1e-7",
+      "not_confused_with": "Z_p_plus (the half-sum, positive ordinates only, off by factor 2)",
+      "papers": [
+        5,
+        6,
+        7
+      ],
+      "established_by": "Sprint AUDIT, May 2026 (HIGH 1 disambiguation)",
+      "schema_v2_pilot": true,
+      "tex_form_aliases": [
+        "\\widetilde Z_p^{\\mathrm{full}} (Papers 5-6)",
+        "\\widetilde Z_p^{\\mathrm{GW}} (Paper 5)"
+      ]
+    },
+    "Z_p_plus": {
+      "latex": "Z_p^{+}(\\varepsilon)",
+      "latex_def": "Z_p^{+}(\\varepsilon) := \\sum_{k=1}^{N} h^{\\mathrm{even}}_{p,\\varepsilon}(\\gamma_k)",
+      "tex_form_canonical": [
+        "Z_p^{+}(\\varepsilon)",
+        "Z_p^{+}",
+        "Z_p^+(\\varepsilon)"
+      ],
+      "tex_form_forbidden": [],
+      "defined_in": "Sprint Const, Sprint OF-CONST-1; Paper 7 (planned)",
+      "description": "Half-sum analogue of the Guinand-Weil object: sum runs over POSITIVE ordinates only (k=1..N, gamma_k > 0). Used in Sprint OF-CONST-1 Const_p decomposition. Differs from Z_tilde_p_full by exactly factor 2 for h_even, N -> infinity.",
+      "alias_v1": "Z_p^{num} (mentioned in convention block of guinand_weil.convention.Z_p_summation)",
+      "relation_to_Z_tilde_p_full": "2 * Z_p_plus = Z_tilde_p_full  (h_even, N -> infinity).",
+      "convention": "Half-sum, positive ordinates only. The factor 1/2 in identities like Z_p^{num} = (1/2) POL + Gamma_p - PRIMS + (1/2) CST stems from this convention being applied to the LHS of the GW formula.",
+      "not_confused_with": "Z_tilde_p_full (full sum, both signs)",
+      "papers": [
+        5,
+        6,
+        7
+      ],
+      "established_by": "Sprint AUDIT, May 2026 (HIGH 1 promotion of Z_p^num to first-class symbol)",
+      "schema_v2_pilot": true
+    },
+    "GW_factor_2_identity": {
+      "latex": "\\widetilde Z_p^{\\mathrm{full}}(\\varepsilon) = 2\\,Z_p^{+}(\\varepsilon)",
+      "scope": "h_even (POL contribution symmetric in u), N -> infinity (truncation tail negligible at reference parameters).",
+      "consequence": "Confusion of Z_tilde_p_full vs Z_p_plus = factor-2 numerical error. HIGH-1 audit catch.",
+      "verification": "Verified numerically across 144 test points (16 primes, 9 epsilons) in Sprint OF-CONST-1.",
+      "status": "CONDITIONAL (requires all non-trivial zeros on Re(rho)=1/2 = RH). As ordinate-proxy identity Z_p^num = Z_p^+ by construction: EXACT. NUMERICAL: verified at N=100 using ordinate proxy only.",
+      "papers": [
+        5,
+        6,
+        7
+      ],
+      "established_by": "Sprint AUDIT, May 2026 (made explicit as named identity)",
+      "caveat": "Z_tilde_p_full = 2*Z_p_plus is NOT an unconditional analytic theorem. Papers 5-6 compute ordinate proxy Z_p^num throughout. GW bridge (Z_p_plus vs Z_tilde_p^GW) is an open problem (Paper 5 OP-GW).",
+      "structural_note": "Conditional identity Z_tilde_p^GW,full = 2 Z_p^+ under RH. Papers 5–7. Not a standalone symbol.",
+      "description": "Guinand-Weil factor-2 identity. Under RH: Z_tilde_p^GW,full(eps) = 2 Z_p^infty(eps). CONDITIONAL on RH. Papers 5–6 compute the finite-N proxy; Paper 7 uses the infinite-sum form.",
+      "defined_in": "Paper 5, §6; Paper 6, §5; Paper 7, §3.3"
+    },
+    "P_kappa": {
+      "description": "Chebyshev theta function (cumulative log-prime sum)",
+      "latex": "P(\\kappa)",
+      "latex_def": "P(\\kappa) := \\sum_{p\\le\\kappa}\\log p = \\theta(\\kappa)",
+      "tex_form_canonical": "P(\\kappa)",
+      "tex_form_forbidden": [
+        "\\theta(\\kappa)"
+      ],
+      "convention": "Used in A** P-Form normalisation (Sprint Stat-II) — distinguished from pi(kappa). Identity to Chebyshev theta is mentioned but P notation is preferred series-wide.",
+      "defined_in": "Sprint Stat-II (May 2026)",
+      "papers": [
+        6,
+        7,
+        8
+      ]
+    },
+    "Z_ren": {
+      "latex": "Z_{\\mathrm{ren}}",
+      "description": "Renormalized Z_p in Paper 2.",
+      "papers": [
+        2
+      ],
+      "latex_def": "Z_{\\mathrm{ren}}(\\kappa) := \\sum_{k=1}^N e^{-\\varepsilon^2\\gamma_k^2}\\Bigl(\\sum_{p\\le\\kappa}c_p^{\\mathrm{ren}}\\sin(\\gamma_k\\log p)\\Bigr)^2",
+      "defined_in": "Paper 2, §6 (renormalised zero sum, Definition via Fourier transform)"
+    },
+    "Z_p_inf": {
+      "latex": "Z_p^\\infty(\\varepsilon)",
+      "latex_def": "Z_p^\\infty(\\varepsilon) := 2\\sum_{k=1}^{\\infty} e^{-\\varepsilon^2\\gamma_k^2}\\cos(\\gamma_k\\log p)",
+      "tex_form_canonical": [
+        "Z_p^\\infty(\\varepsilon)",
+        "Z_p^{\\infty}(\\varepsilon)"
+      ],
+      "tex_form_forbidden": [
+        "\\widetilde Z_p^{\\mathrm{ord}}",
+        "\\Zt_p"
+      ],
+      "description": "Infinite ordinate proxy: infinite sum over ALL positive ordinates gamma_k. This is the object for which the Bias Conjecture is stated (Paper 5, §5.3). The finite truncation Z_p(N) approximates Z_p^inf with tail |R^+_{p,N}| < 1e-61 at N=100, eps=0.05.",
+      "relation_to_Z_p": "Z_{p,N}^+ := Re(Z_p) = sum_{k=1}^N w_k cos(gamma_k log p). R_{p,N}^infty := 2*Z_{p,N}^+ - Z_p^infty = -2*sum_{k>N} w_k cos(gamma_k log p). Hence Z_{p,N}^+ = (1/2)(Z_p^infty + R_{p,N}^infty). [v1.10 convention, Paper 5 Def 5.6]",
+      "relation_to_Z_tilde_GW": "Under critical-line localization (RH): Z_tilde_p^GW = Z_p^infty (in N→∞ limit). Without RH: Z_tilde_p^GW = Z_p^infty + E_p^off. Note: Z_p^infty is REAL by definition (= 2*sum e^{-eps^2 gamma_k^2} cos(gamma_k log p)), so Re(Z_p^infty) = Z_p^infty. The entry \"Z_p_inf = (1/2)Re(Z_tilde_p^GW)\" was stale -- corrected K7e CR12 Mai 2026.",
+      "asymptotics": "As eps -> 0+: Z_p^inf(eps) ~ Main_p(eps) = -log(p)/(2*sqrt(pi)*eps*sqrt(p)) < 0. (Z_p^inf = 2*Z_{p,N}^+, so the full main term applies, not Main_p/2. Z_{p,N}^+ ~ Main_p/2 = -log(p)/(4*sqrt(pi)*eps*sqrt(p)). Corrected K7e CR13, Mai 2026.)",
+      "status": "DEFINED (Paper 5 v1.9); Bias Conjecture OPEN",
+      "defined_in": "Paper 5, §5.3 (v1.9)",
+      "papers": [
+        5
+      ],
+      "convention": "Factor 2 from summing only positive ordinates (k=1..inf, gamma_k > 0). Differs from Z_p (finite N) by truncation tail only.",
+      "not_confused_with": "Z_p (finite N truncation); Z_tilde_p^GW (full GW object over all rho); Z_plus_inf in Paper 2 (different object: quadratic form in test function)"
+    },
+    "Z_p_N_plus": {
+      "latex": "Z_{p,N}^{+}(\\varepsilon)",
+      "latex_def": "Z_{p,N}^+(\\varepsilon) := \\Re Z_p(\\varepsilon) = \\sum_{k=1}^N e^{-\\varepsilon^2\\gamma_k^2}\\cos(\\gamma_k\\log p)",
+      "tex_form_canonical": "Z_{p,N}^{+}(\\varepsilon)",
+      "description": "Finite positive-ordinate half-sum = Re(Z_p). Truncation of Z_p^infty to first N terms, divided by 2. Z_{p,N}^+ = (1/2)(Z_p^infty + R_{p,N}^infty).",
+      "relation_to_Z_p_inf": "Z_{p,N}^+ = (1/2)(Z_p^infty + R_{p,N}^infty). R_{p,N}^infty = 2*Z_{p,N}^+ - Z_p^infty (truncation tail).",
+      "defined_in": "Paper 5 v1.10, Definition 5.6",
+      "papers": [
+        5,
+        6,
+        7
+      ],
+      "not_confused_with": "Z_p (complex full sum); Z_p^infty (infinite real sum)"
+    },
+    "R_pN_inf": {
+      "latex": "R_{p,N}^{\\infty}(\\varepsilon)",
+      "latex_def": "R_{p,N}^\\infty(\\varepsilon) := 2Z_{p,N}^+(\\varepsilon) - Z_p^\\infty(\\varepsilon) = -2\\sum_{k>N} e^{-\\varepsilon^2\\gamma_k^2}\\cos(\\gamma_k\\log p)",
+      "tex_form_canonical": "R_{p,N}^{\\infty}(\\varepsilon)",
+      "description": "Truncation tail for the infinite ordinate proxy. R_{p,N}^infty = 2*Re(Z_p) - Z_p^infty. At N=100, eps=0.05: |R_{p,N}^infty| < 1e-61.",
+      "status": "NUMERICALLY BOUNDED: |R| < 1e-61 at N=100, eps=0.05",
+      "defined_in": "Paper 5 v1.10, Definition 5.6",
+      "papers": [
+        5
+      ]
+    },
+    "Z_p2_inf": {
+      "latex": "Z_{p,2}^\\infty(\\varepsilon)",
+      "latex_def": "Z_{p,2}^\\infty(\\varepsilon) := 2\\sum_{k=1}^\\infty \\gamma_k^2 e^{-\\varepsilon^2\\gamma_k^2}\\cos(\\gamma_k\\log p)",
+      "tex_form_canonical": "Z_{p,2}^{\\infty}(\\varepsilon)",
+      "description": "Gamma_k^2-weighted infinite ordinate proxy. Weighted analogue of Z_p^infty for the curvature quantity B. Open Problem 6.3: does Re(Z_p^infty)<0 imply Re(Z_{p,2}^infty)<0?",
+      "defined_in": "Paper 5 v1.13, Open Problem 6.3",
+      "papers": [
+        5
+      ],
+      "not_confused_with": "Z_p^infty (unweighted); Z_p^{(2)} (finite gamma_k^2-weighted complex sum for B)"
+    },
+    "S_kappa": {
+      "latex": "S_\\kappa(\\gamma)",
+      "latex_def": "S_\\kappa(\\gamma) := \\sum_{p\\le\\kappa}\\log p\\,\\sin(\\gamma\\log p)",
+      "tex_form_canonical": "S_\\kappa(\\gamma)",
+      "description": "Prime phasor sine sum. Appears in the nontrivial target of Paper 6 OP 8.1 (First-derivative cancellation): |S_kappa(gamma_k)| <= C_0 * P(kappa) / (gamma * (log gamma)^A). This is the key cancellation object in A_doublestar.",
+      "relation_to_A_doublestar": "A_doublestar asserts |S_kappa(gamma)| <= C_0 * P(kappa) / (log gamma)^A. OP 8.1 asks for the nontrivial bound with additional gamma factor.",
+      "trivial_bound": "|S_kappa(gamma)| <= P(kappa) (triangle inequality)",
+      "nontrivial_target": "|S_kappa(gamma)| <= C_0 * P(kappa) / (gamma * (log gamma)^A)",
+      "defined_in": "Paper 6 v1.24, Open Problem 8.1",
+      "papers": [
+        6,
+        7
+      ],
+      "status": "OPEN — analytic nontrivial bound not proved"
+    },
+    "Z_p_plus_infty": {
+      "latex": "Z_{p,\\infty}^+(\\varepsilon)",
+      "latex_def": "Z_{p,\\infty}^+(\\varepsilon) := \\sum_{k=1}^\\infty e^{-\\varepsilon^2\\gamma_k^2}\\cos(\\gamma_k\\log p)",
+      "description": "Infinite positive-ordinate proxy. Used in Theorem 3.1 (Paper 7) for r_p^inf=1/2. With fixed N and eps->0: Z_{p,N}^+ -> finite while Main_p->inf, giving wrong ratio. Only Z_{p,infty}^+ gives r_p^inf=1/2.",
+      "relation_to_Z_infty": "Z_p^infty(eps) = 2 * Z_{p,infty}^+(eps)",
+      "not_confused_with": "Z_{p,N}^+ (finite N, numerical computations only)",
+      "status": "PROVED r_p^inf=1/2 conditional on SAA (Paper 7 Thm 3.1)",
+      "papers": [
+        7
+      ],
+      "established_by": "Paper 7 Cycle 2 CR (A1 fix)",
+      "defined_in": "Paper 7, §3.2 (infinite positive-ordinate proxy)"
+    }
+  },
+  "curvature": {
+    "B": {
+      "latex": "B",
+      "latex_def": "B := \\sum_{p\\le\\kappa}(\\log p)^2\\,\\Re(Z_p^{(2)})",
+      "expanded": "B = \\sum_{k,p} e^{-\\varepsilon^2\\gamma_k^2}(\\gamma_k\\log p)^2\\cos(\\gamma_k\\log p)",
+      "value_at_ref": -19342.5,
+      "has_gamma_sq": true,
+      "not_confused_with": "B_int",
+      "identity": "O''(1/2) = -2B",
+      "status": "PROVED (decomposition), NUMERICAL (sign)",
+      "papers": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "CRITICAL": "The factor gamma_k^2 is essential. B = sum (log p)^2 Re(Z_p) is WRONG — that gives B_int.",
+      "tex_form_canonical": [
+        "B := \\sum_{p\\le\\kappa}(\\log p)^2\\,\\Re(Z_p^{(2)})",
+        "B := \\sum_{p\\leq\\kappa}(\\log p)^2\\,\\Re(Z_p^{(2)})"
+      ],
+      "tex_form_forbidden": [
+        "B := \\sum_{p\\le\\kappa}(\\log p)^2\\,\\Re(Z_p)",
+        "B = \\sum_p (\\log p)^2 \\Re(Z_p)"
+      ],
+      "defined_in": "Paper 5, §6 (decomposition); Paper 6, §1.2 (curvature identity)",
+      "convention_sign_universality": "B < 0 is an ASYMPTOTIC statement (eps -> 0 at fixed kappa, Sprint OF-CONST-1 May 2026, internal). NOT uniform for finite (kappa, eps). Sprint Selection-Direct (May 2026) documented 7 sign-failures at (kappa in {2003, 5003}, eps in {0.075, ..., 0.20}) where B > 0 (and consequently O''(1/2) < 0). The asymptotic regime (eps small enough relative to kappa) must be specified before claiming B < 0.",
+      "description": "Direct curvature sum. B = sum_{k,p} e^{-eps^2 gamma_k^2} (gamma_k log p)^2 cos(gamma_k log p). Negative at reference parameters: B = -19342.5. Enters O''(1/2) = -2B."
+    },
+    "B_int": {
+      "latex": "B_{\\mathrm{int}}",
+      "latex_def": "B_{\\mathrm{int}} := \\sum_{p\\le\\kappa}(\\log p)^2\\,\\Re(Z_p(\\varepsilon))",
+      "value_at_ref": -42.21,
+      "has_gamma_sq": false,
+      "not_confused_with": "B",
+      "description": "Integrated bias via Guinand-Weil object. Different weighting from B.",
+      "papers": [
+        5,
+        6,
+        7
+      ],
+      "CRITICAL": "B_int uses ordinate proxy Z_{p,N}^+(eps) = Re(Z_p), NOT Z_tilde_p (GW object). Never conflate.",
+      "tex_form_canonical": "B_{int}^+(\\varepsilon,N) := \\sum_{p\\le\\kappa}(\\log p)^2\\,Z_{p,N}^+(\\varepsilon)",
+      "tex_form_forbidden": [],
+      "defined_in": "Paper 5, §6; Paper 6, Theorem 6.1",
+      "convention": "COMPUTED as ordinate proxy: sum_p (log p)^2 Re(Z_p). This is what verify_paper5.py and verify_paper6.py compute. Formal GW version requires GW bridge (open problem, Paper 5 OP-GW). Under RH: B_int^GW = 2*B_int."
+    },
+    "curvature_identity": {
+      "latex": "O''(\\tfrac12) = -2B",
+      "value_check": "O''(1/2) = +38685.1 = -2 * (-19342.5)",
+      "status": "PROVED",
+      "papers": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "convention_universality": "The identity O''(1/2) = -2B holds for all finite (kappa, eps) (this is the algebraic identity, PROVED). The CONSEQUENCE O''(1/2) > 0 follows from B < 0 only ASYMPTOTICALLY (eps -> 0 at fixed kappa). For finite (kappa, eps), B may be positive (Sprint Selection-Direct May 2026: 7 sign-failures at kappa in {2003, 5003}, eps >= 0.075). Universal claim 'O''(1/2) > 0 for all (kappa, eps)' is FALSE.",
+      "structural_note": "Algebraic identity O''(1/2) = -2B. PROVED in Paper 6, Theorem 2.1. Not a standalone symbol.",
+      "description": "Curvature identity: O''(1/2) = -2B. PROVED in Paper 6, Theorem 2.1. At reference parameters: O''(1/2) = +38685.1 = -2 * (-19342.5).",
+      "defined_in": "Paper 6, Theorem 2.1; Paper 7, §2 (Background)"
+    },
+    "B_int_infty": {
+      "latex": "B_{\\mathrm{int}}^\\infty(\\kappa,\\varepsilon)",
+      "latex_def": "B_{\\mathrm{int}}^\\infty(\\kappa,\\varepsilon) := \\sum_{p\\le\\kappa}(\\log p)^2\\,Z_{p,\\infty}^+(\\varepsilon)",
+      "description": "Asymptotic integrated bias. PROVED negative for eps < eps_int(kappa) (Paper 7 Prop 6.1, conditional on SAA). Transfer to B<0 is OPEN (Weighted Bias Bridge).",
+      "status": "PROVED negative (conditional on SAA)",
+      "not_confused_with": "B = sum (log p)^2 Re(Z_p^{(2)}) uses gamma_k^2 weights. Transfer B_int^inf<0 => B<0 is OPEN.",
+      "papers": [
+        7
+      ],
+      "established_by": "Paper 7 Cycle 1 (H1 fix)",
+      "defined_in": "Paper 7, §6 (Proposition 7.3: integrated-bias window)"
+    },
+    "O_double_prime_sigma": {
+      "latex": "O''(\\sigma)",
+      "latex_def": "O''(\\sigma) = -2\\sum_{k,p}e^{-\\varepsilon^2\\gamma_k^2}(\\gamma_k\\log p)^2\\cos(2\\sigma\\gamma_k\\log p)",
+      "sign_convention": "MINUS 2, not plus 2. Derivation: d^2/dsigma^2 of (1/2)cos(2sigma gamma logp) = (1/2)(-4)(gamma logp)^2 cos(2sigma gamma logp) = -2(gamma logp)^2 cos(2sigma gamma logp).",
+      "evaluation_at_half": "O''(1/2) = -2B = +38685.0952 at reference parameters",
+      "verify_check": "verify_paper7.py MUST check: finite-difference O''(1/2) agrees with -2*sum formula. A +2 sign error survived 11 review cycles (May 2026).",
+      "status": "DEFINITION",
+      "papers": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "description": "Second derivative of O(sigma). O''(sigma) = -2 sum_{k,p} e^{-eps^2 gamma_k^2} (gamma_k log p)^2 cos(2 sigma gamma_k log p). At sigma=1/2: O''(1/2) = +38685.1.",
+      "defined_in": "Paper 5, §3; Paper 6, Notation and Conventions"
+    },
+    "B_int_plus": {
+      "latex": "B_{int}^+(\\varepsilon,N)",
+      "latex_def": "B_{int}^+(\\varepsilon,N) := \\sum_{p\\le\\kappa}(\\log p)^2\\,Z_{p,N}^+(\\varepsilon)",
+      "tex_form_canonical": "B_{int}^+(\\varepsilon,N)",
+      "description": "Integrated bias with explicit + superscript (Papers 6-7 notation). Identical to B_int — superscript marks use of positive-ordinate proxy Z_{p,N}^+.",
+      "papers": [
+        5,
+        6,
+        7
+      ],
+      "alias_of": "curvature.B_int"
+    }
+  },
+  "energy": {
+    "D": {
+      "latex": "D",
+      "value": 9.47,
+      "description": "Renormalized energy sum (Paper 2, Family 1)",
+      "not_confused_with": "D_SEL",
+      "papers": [
+        2,
+        3,
+        4
+      ],
+      "value_precise": "9.4702318356 (partial sum p<10^7), tail < 2.7e-4",
+      "value_range": "(9.4702318, 9.4704965)",
+      "latex_def": "D := \\sum_p f_p \\approx 9.470",
+      "defined_in": "Paper 2, §6, Theorem 6.1"
+    },
+    "eta_orig": {
+      "latex": "\\eta_{\\mathrm{orig}}",
+      "latex_def": "\\eta_{\\mathrm{orig}} := 1 - \\frac{c^T G^{\\mathrm{un}} c}{E_{\\mathrm{str}}}",
+      "value_at_ref": 0.669,
+      "papers": [
+        3,
+        4,
+        5
+      ],
+      "paper_specific_values": {
+        "Paper3": {
+          "c_p": "sqrt(V_p(1/2)) = c_p^eta",
+          "anchor": 0.69078176,
+          "range": "[0.650, 0.700]",
+          "note": "K7c corrected value"
+        },
+        "Paper4": {
+          "c_p": "sqrt(f_p) = c_p^ren",
+          "anchor": 0.66926873,
+          "range": "[0.669, 0.820]",
+          "note": "K7d/K7e corrected range (c_p=sqrt(f_p)=c_p^ren; was [0.598,0.704] pre-K7c)"
+        }
+      },
+      "cross_paper_warning": "SAME SYMBOL, DIFFERENT INPUT VECTORS. Paper 3 uses c_p^eta=sqrt(V_p(1/2)); Paper 4 uses c_p=sqrt(f_p). Both papers must carry an explicit notation warning. Numerical values differ: 0.6908 vs 0.6693.",
+      "status": "DEPRECATED as series-wide symbol. Replaced by eta^(V) (Paper 3) and eta^(f) (Paper 4). The general functional is eta[c]. See K7d decision May 2026.",
+      "description": "Relative energy gap. eta_orig = 1 - E_spec/E_str. Paper 3: c_p = sqrt(V_p(1/2)), range [0.650, 0.700] at reference parameters. Paper 4: c_p = sqrt(f_p) (eta_ren), range [0.669, 0.820].",
+      "defined_in": "Paper 3, §4, Definition 4.2"
+    },
+    "eta_inf": {
+      "latex": "\\eta_\\infty",
+      "latex_def": "\\eta_\\infty := \\lim_{\\kappa\\to\\infty}\\eta_{\\mathrm{orig}}(\\kappa)",
+      "value": 0.81,
+      "status": "NUMERICAL",
+      "papers": [
+        4,
+        5
+      ],
+      "description": "Asymptotic limit of eta_orig as kappa -> infinity. Numerically eta_inf approx 0.81 (convergent). Status: NUMERICAL.",
+      "defined_in": "Paper 4, §5; Paper 5, §5"
+    },
+    "psi_1": {
+      "latex": "\\psi_1(\\sigma)",
+      "tex_form_canonical": "\\psi_1(\\sigma)",
+      "tex_form_forbidden": [
+        "\\psi_1'",
+        "\\psi^{(1)}(\\sigma)"
+      ],
+      "description": "Archimedean contribution to H_local. Gamma-factor curvature term.",
+      "definition": "psi_1(sigma) = (1/8) psi^(1)(sigma/2) where psi^(1) is the trigamma function",
+      "convention": "Refers to Gamma-factor contribution ONLY. Polynomial factor s(s-1) in xi(s) is NOT included.",
+      "positivity": "psi_1(sigma) >= 0 for all sigma > 0 (log-convexity of Gamma, Bohr-Mollerup)",
+      "not_confused_with": "psi^(1) (trigamma function itself, different normalization)",
+      "papers": [
+        1,
+        2
+      ],
+      "latex_def": "\\psi_1(\\sigma) := \\tfrac{1}{8}\\psi^{(1)}(\\sigma/2)",
+      "defined_in": "Paper 1, §2, eq. (3)"
+    },
+    "eta_general": {
+      "latex": "\\eta[c]",
+      "description": "General energy-asymmetry functional.",
+      "formula": "eta[c] := 1 - c^T G^un c / E_str(c)",
+      "specializations": {
+        "Paper3": "eta_orig with c_p^eta = sqrt(V_p(1/2))",
+        "Paper4": "eta_ren with c_p^ren = sqrt(f_p)"
+      },
+      "latex_def": "\\eta[c] := 1 - \\frac{c^T G^{\\mathrm{un}} c}{E_{\\mathrm{str}}(c)}",
+      "papers": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "defined_in": "Paper 3, §4 (general functional); specialized in Papers 3 (eta_orig) and 4 (eta_ren)"
+    },
+    "eta_ren": {
+      "latex": "\\eta_{\\mathrm{ren}}",
+      "tex_form_canonical": "\\eta_{\\mathrm{ren}}",
+      "description": "Weil-renormalised energy-asymmetry (Paper 4). eta_ren := eta[c^ren] = 1 - c^T G^un c / E_str with c_p = c_p^ren = sqrt(f_p) from Paper 2. Distinct from eta_orig (Paper 3) which uses c_p^eta = sqrt(V_p(1/2)).",
+      "anchor": 0.66926873,
+      "range": "[0.669, 0.820]",
+      "E_str": 5.538,
+      "papers": [
+        4,
+        5
+      ],
+      "relation_to_eta_orig": "Same functional form, different weight vector. eta_orig(1/2)=0.6908 [Paper 3, sqrt(V_p)]; eta_ren(1/2)=0.6693 [Paper 4, sqrt(f_p)].",
+      "note_paper5": "Paper 5 uses same c_p^ren = sqrt(f_p) convention. Range [0.669, 0.820] on tested grid {23,53,101,199,503,1009}. (Corrected in K7e CR4, Mai 2026.)",
+      "latex_def": "\\eta_{\\mathrm{ren}} := 1 - \\frac{(c^{\\mathrm{ren}})^T G^{\\mathrm{un}} c^{\\mathrm{ren}}}{E_{\\mathrm{str}}(c^{\\mathrm{ren}})}",
+      "defined_in": "Paper 4, §4"
+    },
+    "E_spec": {
+      "latex": "E_{\\mathrm{spec}}",
+      "tex_form_canonical": "E_{\\mathrm{spec}}",
+      "description": "Spectral energy. E_spec = ||Σ_p c_p a_p||² = c^T G^un c.",
+      "formula": "E_spec(c) = (Phi c)^T (Phi c)",
+      "relation": "eta[c] = 1 - E_spec/E_str",
+      "papers": [
+        3,
+        4,
+        5
+      ],
+      "latex_def": "E_{\\mathrm{spec}} := \\|\\Phi c\\|^2 = c^T G^{\\mathrm{un}} c",
+      "defined_in": "Paper 3, §4, Definition 4.1; Paper 4, §4"
+    },
+    "H_ren": {
+      "latex": "H_{\\mathrm{ren}}",
+      "description": "H_ren := H_local(½,κ) - 2(log κ)² = O(log κ). Papers 2-3-4.",
+      "papers": [
+        2,
+        3,
+        4
+      ],
+      "latex_def": "H_{\\mathrm{ren}}(\\tfrac12,\\kappa) := H_{\\mathrm{local}}(\\tfrac12,\\kappa) - 2(\\log\\kappa)^2",
+      "tex_form_canonical": "H_{\\mathrm{ren}}",
+      "tex_form_paper2_alias": "H_{\\mathrm{local}}^{\\mathrm{ren}}",
+      "convention": "Paper 2 macro produces H_{local}^{ren}; Papers 3+ use H_{ren}. Same object, different LaTeX.",
+      "defined_in": "Paper 2, §5 (H_ren := H_local - 2(log kappa)^2); Paper 3, §3"
+    },
+    "E_str": {
+      "latex": "E_{\\mathrm{str}}",
+      "latex_def": "E_{\\mathrm{str}} := \\sum_p c_p^2 \\|a_p\\|^2 = c^\\top D^{\\mathrm{can}} c",
+      "tex_form_canonical": "E_{\\mathrm{str}}",
+      "description": "Structural energy. Weighted sum of squared norms of resonance vectors. Depends on choice of weight vector c_p. Always >= E_spec.",
+      "defined_in": "Paper 3, §4",
+      "papers": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "not_confused_with": "E_spec (spectral energy, always <= E_str); D approx 9.470 (scalar from Paper 2, different object)"
+    },
+    "Delta_energy_gap": {
+      "latex": "\\Delta",
+      "latex_def": "\\Delta := E_{\\mathrm{str}} - E_{\\mathrm{spec}}",
+      "tex_form_canonical": "\\Delta",
+      "description": "Energy gap. Delta = E_str - E_spec. Always >= 0 numerically for canonical weights. Algebraically proved as variance identity.",
+      "defined_in": "Paper 3, §4; Paper 4, §5",
+      "papers": [
+        3,
+        4
+      ],
+      "not_confused_with": "Delta_Burst (six-prime-pair burst energy, kappa-invariant)"
+    }
+  },
+  "constants": {
+    "C_eta": {
+      "latex": "C_\\eta",
+      "value": 0.39,
+      "context": "lambda_max_ren ~ C_eta * pi(kappa)",
+      "not_confused_with": "C_T",
+      "papers": [
+        3,
+        4
+      ],
+      "latex_def": "C_\\eta \\approx 0.39 \\quad (\\lambda_{\\max}(T_{\\mathrm{ren}}) \\approx C_\\eta \\cdot \\pi(\\kappa))",
+      "description": "Empirical growth rate of largest renormalised eigenvalue. lambda_max(T_ren) approx C_eta * pi(kappa). Finite-grid value, no limit theorem. NOT to be confused with C_T (OLS slope for mu_j).",
+      "defined_in": "Paper 3, §5; Paper 4, Definition 3.1"
+    },
+    "C_T": {
+      "latex": "C_T",
+      "context": "mu_j ~ C_T / gamma_{k(j)}, OLS slope",
+      "not_confused_with": "C_eta",
+      "papers": [
+        4,
+        5
+      ],
+      "OLS_definition": "C_T(κ) := argmin_{C} Σ_{j∈J(κ)} (μ_j - C/γ_{k_dom(j)})². No intercept. J(κ)={1,...,r(κ)}, r(κ)=numerical rank of T̃. k_dom(j) = argmax_k |(v_j)_k|.",
+      "latex_def": "C_T := \\arg\\min_{C \\in \\mathbb{R}} \\sum_j (\\mu_j - C/\\gamma_{k_{\\mathrm{dom}}(j)})^2",
+      "description": "OLS calibration constant for eigenvalue fit mu_j ~ C_T / gamma_{k_dom(j)}. Finite-grid regression. NOT to be confused with C_eta (eigenvalue growth rate).",
+      "defined_in": "Paper 4, §3.3, Definition 3.2"
+    },
+    "log_gamma_1": {
+      "description": "Natural logarithm of the first Riemann zero imaginary part",
+      "latex": "\\log\\gamma_1",
+      "value": 2.6486345457307903,
+      "value_rounded": 2.6486,
+      "anchor_status": "Anchor-Fingerprint (SSOT §52, Rev 38) — 15th invariant value, established by Sprint Stat-II.",
+      "appears_in": "Theorem Stat-II constant: C = 2 C_0 / (log gamma_1)^A.",
+      "papers": [
+        7
+      ],
+      "latex_def": "\\log\\gamma_1 = \\log(14.134725\\ldots) \\approx 2.6486",
+      "defined_in": "Paper 7, §5 (used in A** bound); Papers 1–7 anchor constant"
+    },
+    "Delta_Burst": {
+      "latex": "\\Delta_{\\mathrm{Burst}}",
+      "value": 3.1053,
+      "formula": "Sum over 6 prime pairs (p,q) with p<q≤7: c_p^ren * c_q^ren * (R(pq) - R(p/q))",
+      "kappa_invariant": true,
+      "interval": "[3.09, 3.12]",
+      "note": "κ-invariant (pairs 2,3,5,7 always present for κ≥7). Used in E_rem theorem.",
+      "papers": [
+        4
+      ],
+      "latex_def": "\\Delta_{\\mathrm{Burst}} := \\sum_{p < q \\le 7,\\, p,q\\text{ prime}} c_p^{\\mathrm{ren}} c_q^{\\mathrm{ren}} (S(pq) - S(p/q))",
+      "description": "Burst sum over six prime pairs (2,3),(2,5),(2,7),(3,5),(3,7),(5,7). kappa-invariant for kappa > 7. Value 3.105 with c_p^ren = sqrt(f_p) (Paper 4 convention); value 4.81 with c_p^eta = sqrt(V_p(1/2)) (Sprint 2B). ALWAYS specify convention when citing.",
+      "defined_in": "Paper 4, §5, Lemma 5.1 (burst positivity)"
+    },
+    "Delta_Cross": {
+      "latex": "\\Delta_{\\mathrm{Cross}}",
+      "latex_def": "\\Delta_{\\mathrm{Cross}} := \\sum_{p\\le7<q\\le\\kappa} c_p c_q [S(pq)-S(p/q)]",
+      "tex_form_canonical": "\\Delta_{\\mathrm{Cross}}",
+      "description": "Cross-energy component in Delta-decomposition. Primes p<=7 paired with q>7. kappa-dependent.",
+      "defined_in": "Paper 4, §5.2",
+      "papers": [
+        4
+      ]
+    },
+    "Delta_Stream": {
+      "latex": "\\Delta_{\\mathrm{Stream}}",
+      "latex_def": "\\Delta_{\\mathrm{Stream}} := \\sum_{7<p<q\\le\\kappa} c_p c_q [S(pq)-S(p/q)]",
+      "tex_form_canonical": "\\Delta_{\\mathrm{Stream}}",
+      "description": "Stream-energy component in Delta-decomposition. Pairs of primes both >7.",
+      "defined_in": "Paper 4, §5.2",
+      "papers": [
+        4
+      ]
+    }
+  },
+  "guinand_weil": {
+    "Main_p": {
+      "latex": "\\mathrm{Main}_p(\\varepsilon)",
+      "latex_def": "\\mathrm{Main}_p(\\varepsilon) = -\\frac{\\log p}{2\\sqrt{\\pi}\\,\\varepsilon\\,\\sqrt{p}}",
+      "sign": "negative for all p, all eps > 0",
+      "status": "PROVED",
+      "papers": [
+        5,
+        6,
+        7
+      ],
+      "description": "Leading (negative) term of the Guinand-Weil formula for Z_tilde_p. Main_p(eps) = -log p / (2 sqrt(pi) eps sqrt(p)). Negative for all p, all eps > 0.",
+      "defined_in": "Paper 6, §3, Theorem 3.1 (main-term negativity)"
+    },
+    "cosh_not_cos": {
+      "latex": "h(i/2)+h(-i/2) = 2e^{\\varepsilon^2/4}\\cosh(\\log p/2)",
+      "CRITICAL": "cosh, NOT cos. This is a known error trap.",
+      "papers": [
+        5,
+        6
+      ],
+      "structural_note": "Convention reminder: pole term uses cosh(log p/2), NOT cos(log p/2). Error trap documented in Papers 5–7.",
+      "description": "Convention reminder: h^even_{p,eps}(i/2) + h^even_{p,eps}(-i/2) = 2 e^{eps^2/4} cosh(log p/2). CRITICAL: cosh, not cos. Error trap from Paper 5/6 consolidation.",
+      "defined_in": "Paper 5, §6; Paper 6, §3; Paper 7, §3 (Lemma 3.1 — pole term)"
+    },
+    "convention": {
+      "_comment": "GW convention block, established by Sprint OF-CONST-1, May 2026",
+      "fourier_transform": {
+        "latex": "\\hat g(u) := \\frac{1}{2\\pi}\\int_{-\\infty}^{\\infty} h(t)\\, e^{-iut}\\, dt",
+        "description": "Iwaniec-Kowalski convention: inverse Fourier with 1/(2pi) prefactor.",
+        "explicit_form_for_h_even": "\\hat g(u) = \\frac{1}{4\\sqrt{\\pi}\\,\\varepsilon}\\Big[e^{-(u-\\log p)^2/(4\\varepsilon^2)} + e^{-(u+\\log p)^2/(4\\varepsilon^2)}\\Big]",
+        "reference": "Iwaniec-Kowalski, Analytic Number Theory, Chapter 5",
+        "established_by": "Sprint OF-CONST-1, May 2026"
+      },
+      "Z_p_summation": {
+        "rule": "Z_p sums only over positive gamma_k (k=1..N).",
+        "relation_to_GW_LHS": "Sum_rho h^even((rho-1/2)/i) = 2 * Z_p^num for N->infinity (h even).",
+        "consequence": "All factors of 1/2 in the verified identity stem from this convention."
+      },
+      "Gamma_p_halving": {
+        "rule": "Gamma_p^Sprint = (1/2pi) integral_0^inf h(t) Re psi(1/4+it/2) dt is the halved GW Gamma-integral.",
+        "full_GW_Gamma": "Full GW Gamma-term is (1/pi) integral_0^inf h Re psi dt = 2 * Gamma_p^Sprint.",
+        "matches": "halved Z_p^num convention"
+      },
+      "Main_p_semantics": {
+        "rule": "Main_p = -log(p)/(2 sqrt(pi) eps sqrt(p)) is the n=p main term of the GW decomposition of the FULL LHS (= 2 Z_p^num).",
+        "in_Z_p_num_decomposition": "The corresponding main term in the Z_p^num decomposition is Main_p / 2.",
+        "do_not_confuse": "Main_p IS NOT the leading-1/eps term of Z_p^num itself; it is twice that."
+      },
+      "structural_note": "GW convention block. Fourier normalisation and explicit-formula conventions. Not a standalone symbol.",
+      "description": "Guinand-Weil formula conventions: Iwaniec-Kowalski Fourier transform hat_g(u) = (1/2pi) int h(t) e^{-iut} dt. Consistent with Lagarias [Lag99]. Established Sprint OF-CONST-1.",
+      "papers": [
+        5,
+        6,
+        7
+      ],
+      "defined_in": "Paper 5, §6 (GW framework); Paper 6, §2"
+    },
+    "POL": {
+      "latex": "\\mathrm{POL}(\\varepsilon)",
+      "latex_def": "\\mathrm{POL}(\\varepsilon) := h(i/2)+h(-i/2) = 2 e^{\\varepsilon^2/4}\\cosh(\\log p/2)",
+      "description": "Pole contribution at s=0,1 of xi.",
+      "scaling": "epsilon-independent in leading order; grows as sqrt(p) for large p.",
+      "papers": [
+        5,
+        6,
+        7
+      ],
+      "defined_in": "Paper 7, §3.3 (Lemma 3.1 — pole term evaluation)"
+    },
+    "PRIMS": {
+      "latex": "\\mathrm{PRIMS}(\\varepsilon)",
+      "latex_def": "\\mathrm{PRIMS}(\\varepsilon) := \\sum_{n\\geq 2}\\frac{\\Lambda(n)}{\\sqrt n}\\,\\hat g(\\log n)",
+      "description": "Prime sum in GW formula; dominated by n=p, with subleading n=q for nearby primes q.",
+      "papers": [
+        5,
+        6,
+        7
+      ],
+      "defined_in": "Paper 7, §3.3 (Lemma 3.2 — prime-power sums)"
+    },
+    "CST": {
+      "latex": "\\mathrm{CST}(\\varepsilon)",
+      "latex_def": "\\mathrm{CST}(\\varepsilon) := -2\\,\\hat g(0)\\log\\pi",
+      "description": "Constant contribution. Exponentially small for eps << log(p).",
+      "papers": [
+        5,
+        6,
+        7
+      ],
+      "defined_in": "Paper 7, §3.3 (constant-term contribution from GW formula)"
+    },
+    "Gamma_p": {
+      "latex": "\\Gamma_p(\\varepsilon)",
+      "latex_def": "\\Gamma_p(\\varepsilon) := \\frac{1}{2\\pi}\\int_0^{\\infty} h(t)\\,\\mathrm{Re}\\,\\psi(\\tfrac14+it/2)\\, dt",
+      "description": "Halved GW Gamma-integral, matches Z_p^num convention.",
+      "subleading": "|Gamma_p|/|Main_p| ~ epsilon (Sprint Gamma, NUMERICAL).",
+      "papers": [
+        5,
+        6,
+        7
+      ],
+      "established_by": "Sprint Gamma (April 2026), convention clarified Sprint OF-CONST-1 (May 2026)",
+      "defined_in": "Paper 6, §2 (Gamma contribution from GW formula)"
+    },
+    "GW_identity": {
+      "latex": "Z_p^{\\mathrm{num}} = \\tfrac12\\,\\mathrm{POL} + \\Gamma_p - \\mathrm{PRIMS} + \\tfrac12\\,\\mathrm{CST} + R_{p,N}",
+      "description": "Verified decomposition of ordinate proxy Z_p^num (NOT Z_tilde_p^GW). RHS components (POL, PRIMS, CST) are prime-side, independent of zero locations. NUMERICALLY PROVED at 144 test points. Analytic derivation via GW formula applied to ordinate proxy convention.",
+      "verification": "max diff 3.09e-7 over 144 test points (16 primes p<=53, 9 epsilons in [0.005,0.12])",
+      "status": "PROVED (analytic identity; numerical verification with max diff 3e-7 over 144 test points)",
+      "established_by": "Sprint OF-CONST-1, May 2026",
+      "structural_note": "Verified GW decomposition of ordinate proxy Z_p^num. Structural (not a standalone symbol). Papers 6–7.",
+      "papers": [
+        6,
+        7
+      ],
+      "defined_in": "Paper 6, §5; Paper 7, §3.3 (eq. gw-decomp)"
+    },
+    "Const_p": {
+      "latex": "\\mathrm{Const}_p(\\varepsilon)",
+      "latex_def": "\\mathrm{Const}_p(\\varepsilon) := Z_p^{\\mathrm{num}} - \\mathrm{Main}_p - \\Gamma_p",
+      "description": "Sprint Const definition; complement to Main_p + Gamma_p in the Z_p^num decomposition.",
+      "papers": [
+        5,
+        6,
+        7
+      ],
+      "defined_in": "Paper 6, §2 (constant term residual in GW decomposition)"
+    },
+    "Const_p_asymptotic": {
+      "latex": "\\mathrm{Const}_p(\\varepsilon) = \\cosh(\\log p/2)\\,e^{\\varepsilon^2/4} + \\frac{\\log p}{4\\sqrt\\pi\\,\\varepsilon\\sqrt p} + S(p,\\varepsilon)",
+      "A_p": "A(p) := \\cosh(\\log p/2)",
+      "B_p": "B(p) := \\log p / (4\\sqrt\\pi\\sqrt p)",
+      "S_p_eps": "S(p,\\varepsilon) = O(\\exp(-c/\\varepsilon^2)), c depends on min |log p - log q| for nearby primes q",
+      "verification": "max |Const_num - (A + B/eps)| < 3.1e-7 at eps=0.005, all p <= 53",
+      "status": "PROVED (analytic + numerical, Sprint OF-CONST-1)",
+      "established_by": "Sprint OF-CONST-1, May 2026",
+      "papers": [
+        6,
+        7
+      ],
+      "proof_sketch": "Lemma A (POL exact, algebraic), Lemma B (n=p main term exact, algebraic), Lemma C (subleading bound): |S(p,eps)| <= C(p)/eps * exp(-c_p/eps^2) with c_p = min(d_p^2, (log p)^2)/4, where d_p = min |log(n/p)| over prime powers n != p. Numerical verification: bound satisfied at 64 test points with margin factor 10-30.",
+      "c_p_explicit": "c_p = min(d_p^2, (log p)^2)/4, where d_p = min{|log(n/p)| : n = q^k prime power, n != p}.",
+      "structural_note": "Asymptotic expansion of Const_p(eps) as eps->0. Not a standalone symbol. Paper 6 §4; Paper 7 §3.",
+      "description": "Asymptotic form: Const_p(eps) = cosh(log p/2) e^{eps^2/4} + (log p)/(4 sqrt(pi) eps sqrt(p)) + S(p,eps). Paper 6 §4.",
+      "defined_in": "Paper 6, §4 (Remark rem:rpinf); Paper 7, §3 (Lemma 3.1)"
+    },
+    "r_p_infinity": {
+      "latex": "r_p^{\\infty}",
+      "latex_def": "r_p^{\\infty} := \\lim_{\\varepsilon\\to 0^+}\\frac{|\\mathrm{Const}_p(\\varepsilon)|}{|\\mathrm{Main}_p(\\varepsilon)|}",
+      "value": "1/2",
+      "value_at_ref": "0.5009 +/- 0.0020 (mean +/- std over 16 primes, max deviation 0.008)",
+      "description": "Universal limit; p-INDEPENDENT. Stronger than the originally targeted r_p^inf < 1.",
+      "do_not_confuse": "Sprint Const reported r_p ~ 0.75-0.80 at eps=0.05; that is a finite-eps value, not the limit.",
+      "status": "PROVED (analytic + numerical, Sprint OF-CONST-1)",
+      "established_by": "Sprint OF-CONST-1, May 2026",
+      "papers": [
+        6,
+        7
+      ],
+      "proof": "From Const_p(eps) = A(p) + B(p)/eps + S(p,eps) with |S| = O(eps^{-1} exp(-c_p/eps^2)), |Const_p|/|Main_p| = (A(p) eps + B(p) + eps S) * 2 sqrt(pi) sqrt(p) / log(p). As eps -> 0+: A*eps -> 0, eps*S -> 0 (exp-small), leaving B(p) * 2 sqrt(pi) sqrt(p) / log(p) = [log p / (4 sqrt(pi) sqrt p)] * [2 sqrt(pi) sqrt(p) / log p] = 1/2.",
+      "convention_limit_statement": "r_p^inf = 1/2 is a LIMIT statement (eps -> 0+ at fixed kappa). Sprint OF-CONST-1 May 2026: PROVED analytically and numerically. Sprint Selection-Direct May 2026 confirmed: this limit-statement remains correct, but the consequence B < 0 is NOT uniform for finite (kappa, eps). Sign-failures of B (and thus of O''(1/2) > 0) occur at large kappa and intermediate eps, AWAY from the asymptotic regime.",
+      "paper6_note": "Paper 6 v1.24 uses r_p^infty <= 1/2 as numerical observation (rem:rpinf). Analytic proof forthcoming Paper 7.",
+      "defined_in": "Paper 6, §4 (Remark rem:rpinf); Paper 7, Theorem 4.1 (r_p^infty = 1/2 proved)"
+    },
+    "epsilon_0_bound": {
+      "latex": "\\varepsilon_0",
+      "description": "Largest eps such that r_p(eps) < 1 for all p <= 53 (Sprint OF-CONST-1, stretch goal iii.b)",
+      "value": "epsilon_0 >= 0.019",
+      "explicit_form": "epsilon_0 >= min_{p<=53} eps_p^*, where eps_p^* = log(p) / (4 sqrt(pi) sqrt(p) cosh(log p / 2)) - exp-small correction. Numerical: min at p=47 with eps_47^* approx 0.0192.",
+      "consistency": "Compatible with Sprint Bias numerical bound eps_c(53) in (0.020, 0.025).",
+      "status": "PROVED (analytic + numerical, Sprint OF-CONST-1)",
+      "established_by": "Sprint OF-CONST-1, May 2026",
+      "papers": [
+        6,
+        7
+      ],
+      "latex_def": "\\varepsilon_0(p) > 0 \\text{ s.t. } Z_{p,\\infty}^+(\\varepsilon) < 0 \\text{ for all } 0 < \\varepsilon < \\varepsilon_0(p)",
+      "defined_in": "Paper 5, §5, Theorem 5.1 (sign theorem for small eps)"
+    },
+    "Z_plus_inf": {
+      "latex": "Z_+^{\\infty}(g)",
+      "tex_form_canonical": "Z_+^{\\infty}(g)",
+      "tex_form_forbidden": [
+        "Z_{\\mathrm{ord}}(g)"
+      ],
+      "description": "Infinite positive-ordinate quadratic form (Paper 2 Problem 7.3).",
+      "definition": "Z_+^inf(g) = sum_{gamma_k > 0} |hat g(gamma_k)|^2 (infinite sum over all positive ordinates)",
+      "convention": "Distinct from Z_ord(g;N) which is the finite N-term numerical proxy used in §6. Z_+^inf is the asymptotic object in Problem 7.3.",
+      "not_confused_with": "Z_ord(g;N) (finite proxy), Z_W(g) (unconditional Lagarias-Weil zero-side)",
+      "papers": [
+        2
+      ],
+      "latex_def": "Z_+^{\\infty}(g) := \\sum_{\\gamma_k > 0} |\\hat g(\\gamma_k)|^2",
+      "defined_in": "Paper 2, §5, Problem 7.3"
+    },
+    "Const_p_infty": {
+      "latex": "\\mathrm{Const}_p^\\infty(\\varepsilon)",
+      "latex_def": "\\mathrm{Const}_p^\\infty(\\varepsilon) := Z_{p,\\infty}^+(\\varepsilon) - \\mathrm{Main}_p(\\varepsilon) - \\Gamma_p(\\varepsilon)",
+      "description": "GW constant-term residual for Theorem 3.1 (infinite ordinate). NOT the same as Const_p = Z_{p,N}^+ - Main_p - Gamma_p (finite N). With finite N, ratio -> 1; with infinite, ratio -> 1/2.",
+      "papers": [
+        7
+      ],
+      "established_by": "Paper 7 Cycle 2 CR (A1 fix)",
+      "defined_in": "Paper 7, §3.2 (infinite-N constant term)"
+    },
+    "h_even_peak_evaluation": {
+      "latex": "\\hat h_{p,\\varepsilon}\\!\\left(\\frac{\\log p}{2\\pi}\\right)",
+      "value": "\\frac{\\sqrt\\pi}{2\\varepsilon}\\bigl(1+e^{-(\\log p)^2/\\varepsilon^2}\\bigr)",
+      "description": "Canonical evaluation of IK-convention Fourier transform of h^even_{p,eps} at peak x=log(p)/(2pi).",
+      "tex_form_forbidden": [
+        "\\frac{\\sqrt\\pi}{\\varepsilon}\\,e^{-(\\log p)^2/(4\\varepsilon^2)}"
+      ],
+      "status": "PROVED (algebraic, Paper 7 H2 fix)",
+      "papers": [
+        7
+      ],
+      "established_by": "Paper 7 Cycle 1 CR (H2 fix)",
+      "structural_note": "Evaluation of the even test function Fourier transform at the Iwaniec-Kowalski peak. Lemma result in Paper 7, not a standalone symbol.",
+      "defined_in": "Paper 7, §3 (Lemma 3.2 — main term)"
+    },
+    "Err_other": {
+      "latex": "\\mathrm{Err}_{\\mathrm{other}}",
+      "latex_def": "\\mathrm{Err}_{\\mathrm{other}} := -\\sum_{q\\ne p} \\frac{\\log q}{\\sqrt{q}} \\hat{h}^{\\mathrm{even}}_{p,\\varepsilon}(\\log q)",
+      "tex_form_canonical": "\\mathrm{Err}_{\\mathrm{other}}",
+      "description": "Contribution of all primes q != p in the GW decomposition. PROVED <= 0 (Paper 6, Thm 2.2).",
+      "status": "PROVED (sign: non-positive)",
+      "defined_in": "Paper 6, §2",
+      "papers": [
+        6
+      ]
+    },
+    "Err_pk": {
+      "latex": "\\mathrm{Err}_{p^k}",
+      "latex_def": "\\mathrm{Err}_{p^k} := -\\sum_{m\\ge2} \\frac{\\log p}{\\sqrt{p^m}} \\hat{h}^{\\mathrm{even}}_{p,\\varepsilon}(m\\log p)",
+      "tex_form_canonical": "\\mathrm{Err}_{p^k}",
+      "description": "Prime power contributions (m>=2) in GW decomposition of Z_tilde_p.",
+      "defined_in": "Paper 6, §2",
+      "papers": [
+        6
+      ]
+    },
+    "epsilon_int": {
+      "latex": "\\varepsilon_{\\mathrm{int}}(\\kappa)",
+      "latex_def": "\\varepsilon_{\\mathrm{int}}(\\kappa) := \\sup\\{\\varepsilon > 0 : B_{\\mathrm{int}}^\\infty(\\kappa,\\varepsilon) < 0\\}",
+      "tex_form_canonical": "\\varepsilon_{\\mathrm{int}}(\\kappa)",
+      "description": "Bias window. Largest eps such that B_int^inf(kappa,eps)<0. Numerical: epsilon_int(53) > 0.200.",
+      "value_at_53": "> 0.200",
+      "defined_in": "Paper 7, §5",
+      "papers": [
+        7
+      ]
+    },
+    "h2_curvature": {
+      "latex": "h^{(2)}_{p,\\varepsilon}",
+      "latex_def": "h^{(2)}_{p,\\varepsilon}(u) = u^2 e^{-\\varepsilon^2 u^2}\\cos(u\\log p)",
+      "status": "PROVED",
+      "papers": [
+        8
+      ],
+      "description": "Unweighted second-moment (curvature) test function in the Guinand-Weil framework. Does NOT carry the (log p)^2 prefactor.",
+      "not_confused_with": [
+        "h^{(2,w)}_{p,varepsilon} (the weighted variant, with (log p)^2)",
+        "h^{even}_{p,varepsilon} (zeroth-moment test function)"
+      ],
+      "defined_in": "Paper 8, Section 3, Theorem 3.2"
+    },
+    "h2w_weighted": {
+      "latex": "h^{(2,w)}_{p,\\varepsilon}",
+      "latex_def": "h^{(2,w)}_{p,\\varepsilon}(u) := (\\log p)^2\\, h^{(2)}_{p,\\varepsilon}(u)",
+      "status": "PROVED",
+      "papers": [
+        8
+      ],
+      "description": "Weighted second-moment test function, (log p)^2 times h^(2). Used in the scope remark of Paper 8.",
+      "not_confused_with": [
+        "h^{(2)}_{p,varepsilon} (the unweighted version, no (log p)^2)"
+      ],
+      "defined_in": "Paper 8, scope remark"
+    }
+  },
+  "forbidden_patterns": [
+    {
+      "pattern": "\\\\zeta\\s*(?:\\\\,\\s*)?e\\^\\{i",
+      "reason": "Unimodular constant must be \\omega_0, never \\zeta (clash with zeta(s)); kanon_lemma v1.1+.",
+      "severity": "HIGH"
+    },
+    {
+      "pattern": "\\b(INVARIANT|KANON|RENORM|SMOOTH-A|G2)\\b|UNI-\\u039b",
+      "reason": "Internal sprint/program names never appear in papers (Terminologie-Mapping, Paper9_Konzeptnotiz).",
+      "severity": "HIGH"
+    },
+    {
+      "pattern": "(?<![A-Za-z_])B(?!_)\\s*[:=]\\s*\\sum[^$]{0,100}\\(\\\\log p\\)\\^2[^$]{0,50}(?:\\\\Re|\\\\mathrm\\{Re\\}).*?Z_p(?!\\^\\{\\(2\\))",
+      "reason": "B = sum (log p)^2 Re(Z_p) is WRONG. Must be Re(Z_p^{(2)}). (Pattern sharpened in Sprint OF-CONST-1 to avoid false positives on B_int.)",
+      "severity": "CRITICAL"
+    },
+    {
+      "pattern": "\\\\epsilon",
+      "reason": "Use \\varepsilon, never \\epsilon.",
+      "severity": "HIGH"
+    },
+    {
+      "pattern": "AnalysisLab|Sprint K|Sprint L|K18|K19|K20|L1--L6|SSOT|MPI",
+      "reason": "Internal project labels must not appear in papers.",
+      "severity": "HIGH"
+    },
+    {
+      "pattern": "\\bSAA\\b",
+      "reason": "SAA (Subleading Archimedean Assumption) is an internal project abbreviation. Use 'Assumption~\\ref{ass:subleading}' or 'a subleading archimedean condition' in published papers.",
+      "severity": "HIGH",
+      "category": "internal-abbreviation",
+      "established_by": "Paper 7 Cycle 4, May 2026"
+    },
+    {
+      "pattern": "\\bPT\\b",
+      "reason": "PT (Proxy Transfer) is an internal project abbreviation. Use 'Assumption~\\ref{ass:proxy}' or 'a proxy-transfer condition' in published papers.",
+      "severity": "HIGH",
+      "category": "internal-abbreviation",
+      "established_by": "Paper 7 Cycle 4, May 2026"
+    },
+    {
+      "pattern": "self-contained",
+      "reason": "Use 'non-circular and proof-complete' instead.",
+      "severity": "MEDIUM"
+    },
+    {
+      "pattern": "= O\\(\\varepsilon\\)",
+      "reason": "Big-O in NUMERICAL theorems is overclaim. Use 'consistent with linear scaling'.",
+      "severity": "HIGH"
+    },
+    {
+      "pattern": "converges to a finite limit",
+      "reason": "In NUMERICAL context, use 'appears to converge (numerical extrapolation)'.",
+      "severity": "HIGH"
+    },
+    {
+      "pattern": "r_p\\^?\\{?\\?infty\\}?\\s*[~=≈]\\s*0\\.[5-9]",
+      "reason": "r_p^infty = 1/2 universally (Sprint OF-CONST-1). Values 0.5, 0.6, 0.75, 0.8 etc. are finite-eps artifacts. Use exactly 1/2 in analytic statements.",
+      "severity": "HIGH"
+    },
+    {
+      "pattern": "h\\(\\s*[+-]?i/2\\s*\\)\\s*\\+\\s*h\\(\\s*[-+]?i/2\\s*\\)\\s*=\\s*[^c]*\\\\cos",
+      "reason": "Pole contribution h(i/2)+h(-i/2) = 2 e^{eps^2/4} cosh(log p/2). Use cosh, never cos.",
+      "severity": "CRITICAL"
+    },
+    {
+      "pattern": "\\\\hat\\s*g\\(u\\)\\s*=\\s*\\\\int.*?e\\^\\{-iut\\}.*?dt(?!.*1/\\(2\\\\pi\\))",
+      "reason": "GW convention requires hat g(u) = (1/(2pi)) int h(t) e^{-iut} dt (Iwaniec-Kowalski form, established Sprint OF-CONST-1).",
+      "severity": "HIGH"
+    },
+    {
+      "pattern": "O'\\(\\s*(?:1/2|½)\\s*\\)\\s*=\\s*-\\s*2\\.475",
+      "reason": "Sign convention error: O'(1/2) = +2.4751 at reference parameters (kappa=53, eps=0.05, N=100). The historical value -2.475 was a sign artifact (Sprint Stat May 2026 correction). Magnitudes identical, sign positive with O(sigma) = (1/2) sum exp(-eps^2 gamma_k^2) cos(2 sigma gamma_k log p).",
+      "severity": "MEDIUM"
+    },
+    {
+      "pattern": "\\b(L1|L2|L3|L4|L5|L6)\\b(?!\\s*(?:cache|norm|^2|_|distance))",
+      "reason": "Internal lemma labels L1..L6 must not appear as standalone tokens in published papers. Use neutral mathematical labels (e.g., 'Lemma A', 'Theorem 4.1').",
+      "severity": "HIGH",
+      "established_by": "Sprint AUDIT, May 2026 (S4 ChatGPT_Instruction extension)"
+    },
+    {
+      "pattern": "OF-(?:EXPLICIT|HP|CONST|BIAS)-\\d",
+      "reason": "Internal open-finding labels (OF-EXPLICIT-1, OF-CONST-1, etc.) are sprint-internal. Use neutral references in papers.",
+      "severity": "HIGH",
+      "established_by": "Sprint AUDIT, May 2026"
+    },
+    {
+      "pattern": "\\\\mathrm\\{rank\\}\\([^)]+\\)\\s*=\\s*[^=]+=\\s*\\\\pi\\(\\\\kappa\\)(?![^.]*?(?:independence|linear|Lemma|at[\\s-]+most|conjectur|numerical|machine\\s+precision|open\\s+problem|\\\\label\\{op:|openproblem))",
+      "reason": "rank(T_tilde) = ... = pi(kappa) chains an unproven equality (rank(Phi) = pi(kappa) requires linear independence of {a_p}). Either weaken to 'at most pi(kappa)' or cite an independence lemma. (HIGH 5 catch.)",
+      "severity": "HIGH",
+      "established_by": "Sprint AUDIT, May 2026 (HIGH 5)"
+    },
+    {
+      "pattern": "\\\\mathrm\\{rank\\}\\([^)]+\\)\\s*=\\s*\\\\pi\\(\\\\kappa\\)(?![^.]*?(?:independence|linear|Lemma|at[\\s-]+most|conjectur|numerical|machine\\s+precision|open\\s+problem|\\\\label\\{op:|openproblem))",
+      "reason": "rank(...) = pi(kappa) without an independence lemma is HIGH 5. Use 'at most pi(kappa)' or cite independence.",
+      "severity": "HIGH",
+      "established_by": "Sprint AUDIT, May 2026 (HIGH 5, single-step form)"
+    },
+    {
+      "pattern": "c_p\\s*(?::?=)\\s*\\sqrt\\{\\s*V_p\\s*\\(",
+      "reason": "Bare c_p is ambiguous and is forbidden here. In the eta framework use c_p^eta := sqrt(V_p(1/2)) (Paper 3); in the Weil-renormalised framework use c_p^ren := sqrt(f_p) (Paper 4, Paper 9). The two weights are distinct and must never be identified. V_p(1/2) = f_p + 4(log p)^2/p.",
+      "severity": "HIGH",
+      "established_by": "Sprint AUDIT, May 2026 (HIGH 4)",
+      "corrected": "K9 Zyklus 11, Aug 2026 (Reviewer B-N3): this reason text stated the reverse relationship (c_p^eta = sqrt(f_p)) from inception \u2014 it preserved the ORIGINAL, later-refuted May-2026 Sprint-AUDIT HIGH-4 finding. The K7c correction (May 2026) fixed only the canonical c_p_eta entry (see its HIGH_4_correction field) and never propagated here. The regex pattern itself was never wrong; only this text was. No other live occurrence of the reversed relationship was found in this file (verified by full-document scan)."
+    },
+    {
+      "pattern": "A\\^?\\*\\*[^.]{0,100}equivalent to RH",
+      "reason": "A** asks only for a logarithmic saving in the ordinate aspect relative to the trivial P(kappa) bound; that compares demanded cancellation strength (log-saving vs sqrt-saving), it is NOT a logical implication. A** is neither equivalent to RH nor known to follow from RH (Paper 7 v0.17, Non-Circularity). Equivalence claim is FALSE. Sprint Stat-II (May 2026).",
+      "severity": "HIGH"
+    },
+    {
+      "pattern": "C_0\\s*\\\\pi\\(\\\\kappa\\)\\s*/\\s*\\(?\\\\log\\s*\\\\gamma\\)?\\^[A1]",
+      "reason": "A** must use P(kappa) (Chebyshev theta), NOT pi(kappa). Sprint Stat-II (May 2026) corrected this from the original startprompt: |M_k|/pi grows with kappa, |M_k|/P stays bounded.",
+      "severity": "HIGH"
+    },
+    {
+      "pattern": "Theorem Stat-II[^.]{0,50}UNCONDITIONAL",
+      "reason": "Theorem Stat-II is CONDITIONAL under A**, never UNCONDITIONAL. Sprint Stat (FAIL) tried UNCONDITIONAL via Pole-vs-Zero error; Sprint Stat-II strictly CONDITIONAL.",
+      "severity": "CRITICAL"
+    },
+    {
+      "pattern": "O''\\(1/2\\)\\s*>\\s*0[^.]{0,80}universal",
+      "reason": "O''(1/2) > 0 is an ASYMPTOTIC consequence (eps -> 0 at fixed kappa) of B < 0 (OF-CONST-1, internal). NOT uniform for finite (kappa, eps). Sprint Selection-Direct (May 2026) documented 7 sign-failures. Universal claim is FALSE.",
+      "severity": "HIGH"
+    },
+    {
+      "pattern": "O''\\(½\\)\\s*>\\s*0[^.]{0,80}universell",
+      "reason": "O''(½) > 0 ist eine ASYMPTOTISCHE Konsequenz (ε → 0 bei festem κ) aus B < 0 (OF-CONST-1, intern). NICHT uniform für endliche (κ, ε). Sprint Selection-Direct (Mai 2026) dokumentiert 7 Sign-Failures. Universal-Aussage ist FALSCH.",
+      "severity": "HIGH"
+    },
+    {
+      "pattern": "B\\s*<\\s*0[^.]{0,80}(universal|all\\s+\\(kappa|all\\s+\\(\\\\kappa)",
+      "reason": "B < 0 is an ASYMPTOTIC statement (eps -> 0 at fixed kappa, OF-CONST-1 internal). NOT uniform for finite (kappa, eps). Sprint Selection-Direct (May 2026) found B > 0 at (kappa in {2003, 5003}, eps >= 0.075). Universal claim is FALSE.",
+      "severity": "HIGH"
+    },
+    {
+      "pattern": "intrinsic\\s+adele\\s+factorisation|Adelen[\\s-]+im[\\s-]+Operator",
+      "reason": "Sprint LIOUV-π-II Phase 1A (May 2026, internal): Limes A_∞ probably Type I_∞. The 'intrinsic adele factorisation' / 'Adelen-im-Operator' conjecture (Lesart A: full adele class space structure) is NOT SUPPORTED. Internal terminology should not leak into published papers. Use 'modular structure on B(H)' or similar instead.",
+      "severity": "MEDIUM"
+    },
+    {
+      "pattern": "PZRM",
+      "reason": "Internal project document name. Must not appear in published papers.",
+      "severity": "HIGH",
+      "category": "schicht-3-leakage",
+      "established_by": "Pre-Sprint Setup, May 2026"
+    },
+    {
+      "pattern": "feldst[äa]rke|field\\s+strength\\s+(?:parameter\\s+)?sigma|field\\s+strength\\s+\\sigma",
+      "reason": "Heuristic K19 language. Use 'spectral parameter sigma' in formal sections.",
+      "severity": "MEDIUM",
+      "category": "physical-heuristic",
+      "established_by": "Pre-Sprint Setup, May 2026"
+    },
+    {
+      "pattern": "resonance\\s+(?:verfestigt|solidif|stabiliz|establishes)",
+      "reason": "Heuristic resonance language. Use precise spectral statements instead.",
+      "severity": "MEDIUM",
+      "category": "physical-heuristic",
+      "established_by": "Pre-Sprint Setup, May 2026"
+    },
+    {
+      "pattern": "self[-\\s]stabili[sz]",
+      "reason": "Heuristic K19 language. Not a formal mathematical statement.",
+      "severity": "MEDIUM",
+      "category": "physical-heuristic",
+      "established_by": "Pre-Sprint Setup, May 2026"
+    },
+    {
+      "pattern": "intrinsic\\s+time(?!.*Tomita)",
+      "reason": "Heuristic K19 language. Use 'modular time (Tomita-Takesaki)' in Layer B, omit in formal sections.",
+      "severity": "MEDIUM",
+      "category": "physical-heuristic",
+      "established_by": "Pre-Sprint Setup, May 2026"
+    },
+    {
+      "pattern": "progressive\\s+resonance",
+      "reason": "Heuristic K19 language. Not a formal mathematical statement.",
+      "severity": "MEDIUM",
+      "category": "physical-heuristic",
+      "established_by": "Pre-Sprint Setup, May 2026"
+    },
+    {
+      "pattern": "burst\\s+(?:struct|behav|pattern|effect)",
+      "reason": "Heuristic language for Delta_Burst. Use the algebraic expression directly in papers.",
+      "severity": "MEDIUM",
+      "category": "physical-heuristic",
+      "established_by": "Pre-Sprint Setup, May 2026"
+    },
+    {
+      "pattern": "Changelog\\s*\\(internal",
+      "reason": "Version history must not appear in publication source. Use Minimal-Header (series_template v2.3).",
+      "severity": "HIGH"
+    },
+    {
+      "pattern": "review.*Cycle [0-9]|Cycle [0-9].*review",
+      "reason": "Review cycle markers are process metadata. Not allowed in publication source comments.",
+      "severity": "NORMAL"
+    },
+    {
+      "pattern": "Papers?\\s+[0-9]--[0-9].*series|Papers?\\s+1--[3-9]",
+      "reason": "Forward reference to later papers in the series. Paper N must not mention Papers M > N.",
+      "severity": "HIGH"
+    },
+    {
+      "pattern": "\\\\zeta_\\{?A\\}?\\b",
+      "reason": "zeta_A is retired for the smooth control world: Paper 9 Def. 5.1 reserves A for the discrete quadrature world. Use \\zeta_{\\mathrm{sm}} (trace_formula.zeta_sm). Cycle-10 reviewer finding B-N4.",
+      "severity": "HIGH",
+      "papers_affected": [
+        9
+      ],
+      "added": "K9 Zyklus 10, Aug 2026"
+    },
+    {
+      "pattern": "B_j\\b",
+      "reason": "B_j was undefined in Paper 4 and conflicts with series-wide curvature B (Papers 5-6). Use q_j instead (Paper 4 §5.1, K7d CR9 rename). See paper4_local.q_j.",
+      "severity": "HIGH",
+      "papers_affected": [
+        4
+      ],
+      "added": "K7d, Mai 2026"
+    }
+  ],
+  "weights": {
+    "_comment": "c_p^eta = sqrt(V_p(1/2)) for Paper 3 only. Paper 4 uses c_p^ren = sqrt(f_p). These differ.",
+    "V_p": {
+      "latex": "V_p(\\sigma)",
+      "latex_def": "V_p(\\sigma) := \\frac{4(\\log p)^2 \\, p^{-2\\sigma}}{(1 - p^{-2\\sigma})^2}",
+      "tex_form_canonical": [
+        "V_p(\\sigma) := \\frac{4(\\log p)^2 p^{-2\\sigma}}{(1 - p^{-2\\sigma})^2}",
+        "V_p(\\sigma)"
+      ],
+      "tex_form_forbidden": [],
+      "defined_in": "Paper 1, eq. (3)",
+      "description": "Local prime curvature. V_p(1/2) = 4(log p)^2 * p / (p-1)^2.",
+      "value_check": "V_p(1/2) for p=2 equals 4*(log 2)^2 * 2 / 1 = 3.844... NOT 2.883.",
+      "not_confused_with": "f_p (= V_p - leading term)",
+      "papers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "schema_v2_pilot": true
+    },
+    "f_p": {
+      "latex": "f_p",
+      "latex_def": "f_p := V_p(\\tfrac12) - \\frac{4(\\log p)^2}{p} = \\frac{4(\\log p)^2(2p-1)}{p(p-1)^2}",
+      "tex_form_canonical": [
+        "f_p := \\frac{4(\\log p)^2(2p-1)}{p(p-1)^2}",
+        "f_p"
+      ],
+      "tex_form_forbidden": [],
+      "defined_in": "Paper 2, §3 (renormalized weight squared)",
+      "description": "Renormalized weight squared. f_p = V_p(1/2) - 4(log p)^2/p. Paper 2: c_p^ren := sqrt(f_p) (Weil weight). CAUTION: Paper 3 canonical weight c_p^eta = sqrt(V_p(1/2)) != sqrt(f_p). V_p(1/2) = f_p + 4(log p)^2/p.",
+      "value_check": "f_p for p=2: 4*(log 2)^2 * 3 / 2 = 2.883. Matches verify_paper2 snapshot.",
+      "key_identity": "f_p = V_p(1/2) - leading term (4(log p)^2/p).",
+      "not_confused_with": "f_p as Tate test function in Paper 1 §2 — same symbol, completely different object. c_p^eta = sqrt(V_p(1/2)) != sqrt(f_p) = c_p^ren.",
+      "papers": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "schema_v2_pilot": true
+    },
+    "c_p_eta": {
+      "latex": "c_p^{\\eta}",
+      "latex_def": "c_p^{\\eta} := \\sqrt{V_p(\\tfrac12)} = \\sqrt{\\frac{4(\\log p)^2 p}{(p-1)^2}}",
+      "tex_form_canonical": [
+        "c_p^{\\eta} := \\sqrt{V_p(\\tfrac12)}",
+        "c_p^{\\eta}",
+        "c_p^\\eta"
+      ],
+      "tex_form_forbidden": [
+        "c_p^{\\eta} := \\sqrt{f_p}",
+        "c_p^\\eta := \\sqrt{f_p}"
+      ],
+      "defined_in": "Paper 3, §4 (eta-framework canonical weight); Paper 4, §3.2",
+      "description": "Canonical weight in the eta-framework (Papers 3-4). c_p^eta = sqrt(V_p(1/2)) = sqrt(4(log p)^2 p / (p-1)^2). Distinct from c_p^ren = sqrt(f_p) (Weil-context, Papers 5-6). These are DIFFERENT: V_p(1/2) = f_p + 4(log p)^2/p.",
+      "value_check": "(c_p^eta)^2 = V_p(1/2) = 4(log p)^2 p/(p-1)^2. For p=2: V_2(1/2) = 4*(log 2)^2*2/(1)^2 = 8*(log 2)^2 ≈ 3.842. NOT f_p (f_2 ≈ 2.883). Corrected in K7c, May 2026.",
+      "HIGH_4_correction": "K7c correction (May 2026): c_p^eta = sqrt(V_p(1/2)), NOT sqrt(f_p). Sprint AUDIT HIGH 4 originally said both were equal — that was incorrect. V_p(1/2) != f_p.",
+      "not_confused_with": "c_p^ren = sqrt(f_p) (Weil-context, Papers 5-6, enters D = sum f_p). V_p(1/2) = f_p + 4(log p)^2/p — these differ by the leading m=1 term.",
+      "papers": [
+        3
+      ],
+      "established_by": "Sprint AUDIT, May 2026 (HIGH 4 disambiguation)",
+      "schema_v2_pilot": true,
+      "convention": "PAPER-SPECIFIC: Paper 3: c_p^eta = sqrt(V_p(1/2)) [η-context, K7c]. Paper 4: uses sqrt(f_p) for its η_orig formula, labeled c_p^ren (NOT c_p^eta) to avoid confusion. NEVER write c_p^eta = sqrt(f_p) for Papers 3+."
+    },
+    "c_p_ren": {
+      "latex": "c_p^{\\mathrm{ren}}",
+      "latex_def": "c_p^{\\mathrm{ren}} := \\sqrt{f_p} = f_p^{1/2}",
+      "tex_form_canonical": [
+        "c_p^{\\mathrm{ren}} := f_p^{1/2}",
+        "c_p^{\\mathrm{ren}} := \\sqrt{f_p}",
+        "c_p^{\\mathrm{ren}}"
+      ],
+      "tex_form_forbidden": [],
+      "defined_in": "Paper 2, Lemma 4.1",
+      "description": "Renormalized weight in the Weil functional context (Papers 5-6, Paper 2). c_p^ren = sqrt(f_p). Distinct from c_p^eta = sqrt(V_p(1/2)) used in the Paper 3 eta-framework. V_p(1/2) = f_p + 4(log p)^2/p — these are DIFFERENT objects.",
+      "value_check": "(c_p^ren)^2 = f_p; D = sum_p f_p ~ 9.470 (Paper 2 Obs 4.3). NOT equal to (c_p^eta)^2 = V_p(1/2).",
+      "key_identity": "c_p^ren = sqrt(f_p), while c_p^eta = sqrt(V_p(1/2)); V_p(1/2) = f_p + 4(log p)^2/p.",
+      "not_confused_with": "c_p^eta = sqrt(V_p(1/2)) (Papers 3-4 eta-framework). These have DIFFERENT formulas: V_p(1/2) = f_p + 4(log p)^2/p != f_p.",
+      "papers": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "established_by": "Paper 2 (March 2026); explicit disambiguation Sprint AUDIT, May 2026",
+      "schema_v2_pilot": true,
+      "convention": "Paper 2 (Weil-context) and Paper 4 (η_orig formula). c_p^ren = sqrt(f_p). Paper 4's η_orig range [0.598,0.704] uses this weight. Paper 3 uses c_p^eta=sqrt(V_p(1/2))."
+    }
+  },
+  "formal_assumptions": {
+    "A_doublestar": {
+      "external_name": "Cancellation Hypothesis (VK-class)",
+      "tex_form_canonical": "(A^{**})",
+      "tex_form_forbidden": [
+        "A**-Hypothesis",
+        "Hypothesis A**"
+      ],
+      "description": "Logarithmic cancellation of the prime-phasor sum, P-normalisation: there exist absolute constants C_0 > 0, A >= 1 such that for all gamma in {gamma_k : k >= 1} and all kappa >= 2, |sum_{p<=kappa} log(p) sin(gamma log p)| <= C_0 P(kappa)/(log gamma)^A.",
+      "latex": "\\bigl|\\sum_{p\\le\\kappa}\\log p\\,\\sin(\\gamma\\log p)\\bigr|\\le C_0\\,P(\\kappa)/(\\log\\gamma)^{A}",
+      "status": "HYPOTHESIS",
+      "convention": "P-Form (Chebyshev theta function P(kappa) := sum_{p<=kappa} log p), NOT pi(kappa). The pi-Form is incompatible with Sprint Stat (FAIL) numerics: |M_k|/pi grows like log(kappa)/gamma_k, |M_k|/P stays bounded around +/- 1/sqrt(1+gamma_k^2).",
+      "strength": "Formally weaker in content than RH. A** asks only for logarithmic saving in the ordinate aspect relative to the trivial P(kappa) bound. It should not be read as a square-root-cancellation statement in kappa. Plausible at Vinogradov-Korobov hardness level (Bellotti 2023, 2024).",
+      "established_by": "Sprint Stat-II (May 2026, formulated as HYPOTHESIS, not proved).",
+      "used_in_theorems": [
+        "Proposition 7.1 (CONDITIONAL under A**): |O'(1/2; kappa, eps, N)| <= C * W^gamma_{eps,N} * P(kappa) with C = C_0 / (log gamma_1)^A. No factor 2."
+      ],
+      "papers": [
+        7
+      ],
+      "non_implications": [
+        "A** is NOT equivalent to RH.",
+        "A** is NOT known to follow from RH (Paper 7 v0.17, Non-Circularity: neither the subleading assumption nor A** is known to follow from RH, GUE or a Hilbert-Polya postulate). 'Formally weaker in content' compares the demanded cancellation strength, it is NOT a logical implication; the phrase 'implied by RH and formally weaker in content' belongs to the Paper-7 proxy assumption, not to A**.",
+        "A** is NOT implied by zeta(1+i*gamma) != 0 alone (Pole-vs-Zero lesson from Sprint Stat FAIL).",
+        "A** does NOT use Hilbert-Polya postulates."
+      ],
+      "literature_anchors": [
+        "Vinogradov 1958 (classical zero-free region)",
+        "Korobov 1958",
+        "Bellotti 2023 (arXiv:2306.10680)",
+        "Bellotti 2024 (arXiv:2405.12545, log-free zero-density)"
+      ],
+      "latex_def": "|S_k(\\kappa)| \\le C_0 \\cdot P(\\kappa) \\cdot (\\log\\gamma_k)^{-A} \\text{ for all } \\kappa, k",
+      "defined_in": "Paper 7, §5 (Assumption (A**), Cancellation Hypothesis)"
+    },
+    "E_Delta": {
+      "latex": "(E_{\\Delta})",
+      "tex_form_canonical": "(E_{\\mathrm{\\Delta}})",
+      "description": "Energy lower bound assumption (Paper 4, §5.3).",
+      "definition": "Δ(κ) = Δ_Burst + Δ_Cross(κ) + Δ_Stream(κ) ≥ δ > 0 for all κ≥2.",
+      "relation_to_E_pair": "(E_pair) might imply (E_Delta) but implication not established. (E_Delta) is the direct assumption used in Theorem 5.3.",
+      "status": "DEPRECATED in Paper 4 v9. Replaced by E_rem (remainder control). E_Delta was nearly tautological.",
+      "papers": [
+        4
+      ],
+      "note": "Deliberately weaker than (E_pair) to avoid tautology chain.",
+      "latex_def": "\\Delta(\\kappa) = \\Delta_{\\mathrm{Burst}} + \\Delta_{\\mathrm{Cross}}(\\kappa) + \\Delta_{\\mathrm{Stream}}(\\kappa) \\ge \\delta > 0",
+      "defined_in": "Paper 4, §5.1 (deprecated; superseded by E_rem)"
+    },
+    "E_pair": {
+      "latex": "(E_{\\mathrm{pair}})",
+      "tex_form_canonical": "(E_{\\mathrm{pair}})",
+      "description": "Centred pair-cancellation hypothesis (Paper 4 motivation).",
+      "definition": "|Σ_{p≤κ} c_p² sin(γ_{k1} log p) sin(γ_{k2} log p)| = o(E_str(κ))",
+      "status": "OPEN — whether (E_pair) implies (E_rem) is not established. Historically related to deprecated (E_Delta), but Paper 4 v16 uses (E_rem) as theorem input. An aggregation lemma would be required before (E_pair) could imply (E_rem).",
+      "papers": [
+        4
+      ],
+      "relation_to_E_rem": "(E_pair) is weaker/pairwise; an aggregation lemma would be required before it could imply (E_rem).",
+      "latex_def": "|\\Sigma_{p \\le \\kappa} c_p^2 \\sin(\\gamma_{k_1} \\log p) \\sin(\\gamma_{k_2} \\log p)| = o(E_{\\mathrm{str}}(\\kappa))",
+      "defined_in": "Paper 4, §5.2 (pair-cancellation motivation)"
+    },
+    "E_rem": {
+      "latex": "(E_{\\mathrm{rem}})",
+      "description": "Remainder control assumption (Paper 4, Theorem 5.3, v9+).",
+      "definition": "∃ρ<1, ∃κ₀, ∀κ≥κ₀: |Δ_Cross(κ)+Δ_Stream(κ)| ≤ ρ·Δ_Burst.",
+      "normative_rho_max": 0.583,
+      "rho_values_tested": {
+        "23": 0.354,
+        "53": 0.194,
+        "101": 0.429,
+        "199": 0.479,
+        "503": 0.501,
+        "1009": 0.583
+      },
+      "Burst_value": 3.1053,
+      "status": "OPEN — not proved analytically. Numerically verified on tested grid with rho_max=0.583<1.",
+      "replaces": "E_Delta (was nearly tautological)",
+      "not_tautological": "(E_rem) assumes remainder is bounded by Burst — one level below the conclusion η_orig>0.",
+      "papers": [
+        4
+      ],
+      "note": "rho_max = 0.583 on full tested grid {23,53,101,199,503,1009}. All rho < 1. verify_paper4.py CHECK 6b bound updated to < 0.65.",
+      "latex_def": "\\exists \\rho < 1, \\kappa_0 : \\forall \\kappa \\ge \\kappa_0,\\ |\\Delta_{\\mathrm{Cross}}+\\Delta_{\\mathrm{Stream}}| \\le \\rho \\cdot \\Delta_{\\mathrm{Burst}}",
+      "defined_in": "Paper 4, §5.3, Assumption (E_rem)"
+    },
+    "Da_pos": {
+      "latex": "(\\mathrm{Ass}_{D_a})",
+      "description": "||a_p||² > 0 for all active primes p≤κ. D_a positive diagonal.",
+      "note": "Required for D_a^{-1/2} to be well-defined. Verified numerically.",
+      "papers": [
+        4
+      ],
+      "latex_def": "\\|a_p\\|_{H_{\\mathrm{null}}} > 0 \\text{ for all active primes } p \\le \\kappa",
+      "defined_in": "Paper 4, §3.2, Assumption ass:Da-pos"
+    },
+    "E_osc": {
+      "latex": "(E_{\\mathrm{osc}})",
+      "description": "Auxiliary oscillatory cancellation estimate — proposed route toward E_rem in Paper 4.",
+      "definition": "For some C>0, A>=1: |sum_{p<=kappa} c_p^2 sin(gamma_{k1} log p) sin(gamma_{k2} log p)| <= C * Delta_Burst / pi(kappa)^A.",
+      "status": "OPEN auxiliary route; not theorem input in Paper 4.",
+      "not_implication": "E_osc alone does NOT prove E_rem. An aggregation lemma controlling the passage from pairwise oscillatory sums to |Delta_Cross+Delta_Stream| is missing.",
+      "papers": [
+        4
+      ],
+      "latex_def": "\\left|\\sum_{p \\le \\kappa} c_p^2 \\sin(\\gamma_{k_1}\\log p)\\sin(\\gamma_{k_2}\\log p)\\right| \\le C \\cdot \\Delta_{\\mathrm{Burst}} \\cdot (\\kappa/\\log\\kappa)^{-1/2}",
+      "defined_in": "Paper 4, §5.4 (auxiliary oscillatory estimate — route toward E_rem)"
+    },
+    "SAA": {
+      "external_name": "Subleading Archimedean Assumption",
+      "description": "For every prime p>=2: |Gamma_p(eps)| + (1/2)|CST(eps)| = o(|Main_p(eps)|) as eps->0+.",
+      "status": "HYPOTHESIS (numerically verified: log-log slope 1.001 ± 0.003, Sprint Gamma)",
+      "numerical_support": "|Gamma_p|/|Main_p| ~ eps^1.001 across 16 primes, 5 epsilon values",
+      "used_in_theorems": [
+        "Theorem 3.1 (Paper 7): conditional on SAA"
+      ],
+      "papers": [
+        7
+      ],
+      "established_by": "Paper 7 Cycle 2 CR (A2 fix)",
+      "latex_def": "|\\Gamma_p(\\varepsilon)| + \\tfrac12|\\mathrm{CST}(\\varepsilon)| = o(|\\mathrm{Main}_p(\\varepsilon)|) \\text{ as } \\varepsilon \\to 0^+",
+      "defined_in": "Paper 7, §4, Assumption ass:subleading (Subleading Archimedean Assumption)"
+    },
+    "proxy_transfer": {
+      "external_name": "Proxy-Transfer Hypothesis",
+      "internal_name": "PT (internal only — not in paper text)",
+      "tex_form_canonical": "\\text{Assumption}~3.3",
+      "description": "E_p^off(varepsilon) = o(|Main_p(varepsilon)|) as varepsilon->0+. Transfer from full GW object to positive-ordinate half-sum via off-critical error control.",
+      "latex": "E_p^{\\mathrm{off}}(\\varepsilon) = o(|\\mathrm{Main}_p(\\varepsilon)|)",
+      "papers": [
+        7
+      ],
+      "implied_by": "RH (sufficient condition, no converse)",
+      "not_confused_with": "SAA (Assumption 3.2, different — controls archimedean terms)",
+      "latex_def": "E_p^{\\mathrm{off}}(\\varepsilon) = o(|\\mathrm{Main}_p(\\varepsilon)|) \\text{ as } \\varepsilon \\to 0^+",
+      "defined_in": "Paper 7, §4, Assumption ass:proxy (Proxy-Transfer Hypothesis)"
+    }
+  },
+  "language_watchlist": {
+    "_comment": "Phrases NOT forbidden but requiring reviewer attention. Acceptable in Layer B (motivation §1) with explicit framing. Forbidden in Layer A (formal §§2-N). See ChatGPT_Instruction.md v2.4 §10.",
+    "entries": [
+      {
+        "phrase": "prime field",
+        "context": "Heuristic label for prime-zero coupling picture. Acceptable in §1 with framing. Translate to 'trace formula pairing' in formal use.",
+        "action": "Flag for manual review in formal sections (§§2-N)."
+      },
+      {
+        "phrase": "field strength",
+        "context": "Heuristic label for sigma as coupling parameter. Use 'spectral parameter sigma' in formal sections.",
+        "action": "Flag for manual review in formal sections."
+      },
+      {
+        "phrase": "coupling",
+        "context": "Heuristic label for prime-zero interaction. Acceptable in §1 and existing paper titles. In theorems/definitions use 'pairing' or 'trace formula interaction'.",
+        "action": "Flag for manual review in theorems and definitions."
+      }
+    ]
+  },
+  "paper4_local": {
+    "q_j": {
+      "latex": "q_j",
+      "description": "Mode contribution in Paper 4 §5.1. q_j := λ_j |⟨u_j, c̃⟩|². Sum = ⟨T_ren c̃, c̃⟩.",
+      "replaces": "B_j (was undefined and conflicted with series-wide B in Papers 5-6)",
+      "papers": [
+        4
+      ],
+      "latex_def": "q_j := \\lambda_j |\\langle u_j, \\tilde{c}\\rangle|^2",
+      "defined_in": "Paper 4, §5.2"
+    }
+  },
+  "paper9_local": {
+    "_comment": "Symbols local to Paper 9 imports (canonicity lemma kanon_lemma.tex v1.2; Lambda-completion remark R9.2). Entered v2.8.50.",
+    "g_lemma": {
+      "latex": "g",
+      "description": "Unimodular Bohr almost periodic candidate in the canonicity lemma (subsection-local).",
+      "not_confused_with": "G (damped kernel) — K9 drafting note sets the disambiguating sentence"
+    },
+    "F_spectrum": {
+      "latex": "\\mathcal{F}",
+      "description": "Bohr spectrum of g (lemma-local frequency set). History: raw draft used \\Lambda (clash: von Mangoldt), interim \\mathcal{S} (clash: S_ad, Paper 7); v1.2 uses mathcal F (series-free).",
+      "not_confused_with": "Lambda(n) von Mangoldt; mathcal S_ad (admissible test functions, Paper 7)"
+    },
+    "omega_0": {
+      "latex": "\\omega_0",
+      "description": "Unimodular constant phase in the canonicity lemma, |omega_0| = 1. Replaces zeta of the raw draft (clash with zeta(s)).",
+      "not_confused_with": "zeta(s)"
+    },
+    "W_weight_labels": {
+      "latex": "W0/W1/W2 (SSOT-only)",
+      "description": "SSOT §79 labels for prime-power weight conventions: W0 = (log n)^2, W1 = Lambda(n) log n, W2 = Lambda(n)^2. PAPER RULE: labels never appear in papers — formulas only.",
+      "not_confused_with": "W_0 = normative world (log p, gamma_k) — serious clash, hence the label ban"
+    },
+    "N_Lambda_modes": {
+      "latex": "\\mathcal{N}_\\Lambda (sprint-only)",
+      "description": "24-mode set of the UNI-Lambda sprint report; the paper says: the 24 prime-power modes p^m <= 53.",
+      "not_confused_with": "N (number of zeros)"
+    }
+  },
+  "weil_bridge": {
+    "W_proxy": {
+      "latex": "\\mathsf{W}^{\\mathrm{proxy}}_{\\kappa,\\varepsilon}",
+      "description": "Zero-side proxy Gram matrix. NOT the full Weil matrix. Sprint Paper7-Arch.",
+      "not_confused_with": "W^Weil (full). Z_{p,N}^+ (cos-based).",
+      "papers": [
+        8
+      ],
+      "defined_in": "Sprint Paper7-Arch (Jun 2026)"
+    },
+    "W_p_N_sin2": {
+      "latex": "W_{p,N}^{\\mathrm{sin}^2}(\\varepsilon)",
+      "description": "sin^2-sum proxy. H1-identity applies to Z_{p,N}^+ (cos), NOT to this.",
+      "not_confused_with": "Z_{p,N}^+ (cos-based).",
+      "papers": [
+        8
+      ],
+      "defined_in": "Sprint Paper7-Arch (Jun 2026)"
+    },
+    "psi_p_eps": {
+      "latex": "\\psi_{p,\\varepsilon}",
+      "latex_def": "\\psi_{p,\\varepsilon}(x) := \\varphi_\\varepsilon(x-\\log p)-\\varphi_\\varepsilon(x+\\log p)",
+      "description": "Antisymmetric Gaussian atom. BEWIESEN admissible (Paper 2 Lemma 2.1).",
+      "papers": [
+        7,
+        8
+      ],
+      "defined_in": "Paper 7 op:weil"
+    },
+    "Z_p_N_2": {
+      "latex": "Z_{p,N}^{(2)}(\\varepsilon)",
+      "latex_def": "Z_{p,N}^{(2)} := \\sum_{k=1}^N e^{-\\varepsilon^2\\gamma_k^2}\\gamma_k^2\\cos(\\gamma_k\\log p)",
+      "description": "Second-moment zero-sum. B = Sigma_p (log p)^2 Z_{p,N}^{(2)}. H1^{(2)} NUMERISCH (p<=31, <0.5%).",
+      "not_confused_with": "Z_{p,N}^+ (zeroth moment, no gamma_k^2).",
+      "papers": [
+        8
+      ],
+      "status": "NUMERISCH"
+    },
+    "h_2_p": {
+      "latex": "h^{(2)}_p",
+      "latex_def": "h^{(2)}_p(t) := t^2 e^{-\\varepsilon^2 t^2}\\cos(t\\log p)",
+      "description": "Second-moment GW test function. h^{(2)}_p = -partial/partial(eps^2) h^{(0)}_p -> H1^{(2)} by differentiation.",
+      "papers": [
+        8
+      ],
+      "status": "BEWIESEN admissible"
+    },
+    "PRIMS_2_p": {
+      "latex": "\\mathrm{PRIMS}^{(2)}_p",
+      "description": "Second-moment prime-side. SUM OVER ALL prime powers q^m for ALL primes q. CRITICAL: no early loop break. PRIMS^{(2)}_37 = -39.332 (negative, normative). PRIMS^{(2)}_5 = +393.924.",
+      "not_confused_with": "PRIMS_p (zeroth moment).",
+      "normative_values": {
+        "p37": -39.332,
+        "p5": 393.924
+      },
+      "papers": [
+        8
+      ]
+    },
+    "Gamma_2_p": {
+      "latex": "\\Gamma^{(2)}_p",
+      "description": "Second-moment archimedean. Kernel: DIGAMMA psi(1/4+it/2), NOT trigamma. Best computed as residual B - B_pol - B_prim (algebraically exact).",
+      "kernel_note": "DIGAMMA correct. Trigamma WRONG.",
+      "papers": [
+        8
+      ]
+    },
+    "B_decomposition": {
+      "description": "CORRECTED exact GW decomposition of B (Sprint B2-NEG, Jun 2026). Supersedes v2.8.31 values (POL factor-2 + PRIMS q-truncation artifacts).",
+      "B_pol": {
+        "value": -101.446,
+        "formula": "-1/8 * sum_p (logp)^2 * POL^0_p",
+        "type": "analytical"
+      },
+      "B_prim": {
+        "value": -19246.143,
+        "formula": "-sum_p (logp)^2 * PRIMS^{(2)}_p (FULL q-sum, no truncation)",
+        "type": "numerical",
+        "share_of_B": "99.5%"
+      },
+      "B_gamma": {
+        "value": 5.042,
+        "note": "True archimedean share: 0.026% of |B|. Earlier +4472.17 was POL-factor-2 artifact (+101) plus PRIMS q<=53 truncation (~+4366).",
+        "type": "exact residual"
+      },
+      "verification": "B_pol + B_prim + B_gamma = -19342.5476 EXACT",
+      "structural_conclusion": "B < 0 is almost purely a prime-side phenomenon (archimedean 0.026%).",
+      "supersedes": "v2.8.31 B_decomposition (B_pol=-202.89, B_prim=-23611.82, B_gamma=+4472.17)",
+      "papers": [
+        8
+      ]
+    },
+    "W_bridge_conclusion": {
+      "description": "W-Bridge program conclusion (Sprint W-Bridge Phase 3)",
+      "W_proxy_F2": 16480.32,
+      "ratio_W_to_negB": 0.852,
+      "F_B_negative_fraction": "87/100 zeros (87%)",
+      "conclusion": "FALSIFIED_CANONICAL: no structural F with W^Lagarias(F) = -B. B is GW-linear (Sigma_k F_B(gamma_k)); W is Weil-quadratic (Sigma_k |fhat|^2). Homogeneity mismatch confirmed. W-Bridge program exhausted for canonical function class.",
+      "next_route": "Kein aktiver RH-Hebel — RH-Ziel entfällt (Rev 67, Framework-Fokus). Bridge-I∞ + Connes-Moscovici als RH-Hebel ERSCHÖPFT (Sprint_Reservoir: Falsifiziert/Erschöpft): Weil-Positivität von Connes-Consani/CCM besetzt, Homogenitäts-Mismatch bestätigt (WEIL-TRANSFER von W-Bridge subsumiert). Mathematik nicht falsifiziert, aber ohne Rolle im RH-freien Programm.",
+      "papers": [
+        8
+      ]
+    },
+    "E2_QuadLS": {
+      "latex": "E_2(\\kappa,\\varepsilon)",
+      "latex_def": "E_2(\\kappa,\\varepsilon) := \\sum_k e^{-\\varepsilon^2\\gamma_k^2}|M_k(\\kappa)|^2",
+      "description": "QuadLS energy. M_k = Sigma_{p<=kappa} log p * sin(gamma_k log p). CS-bound: |O_prime(1/2)|^2 <= W^{(2)}_{eps,N} * E_2. Numerical: E_2(53,0.05)=25.26, W2=663.14, CS-bound=129.4 (tightness 1.9%). Sprint QuadLS candidate.",
+      "not_confused_with": "W^proxy(F^{(2)}) = Sigma_k gamma_k^2 * exp * |M_k|^2 = 16480.32 (gamma_k^2-weighted E_2).",
+      "papers": [
+        8
+      ],
+      "status": "NUMERISCH",
+      "defined_in": "Sprint QuadLS (Reservoir), Jun 2026"
+    },
+    "POL_2_p": {
+      "latex": "\\mathrm{POL}^{(2)}_p(\\varepsilon)",
+      "latex_def": "\\text{Pol-Term in } H1^{(2)}: -\\tfrac{1}{4}e^{\\varepsilon^2/4}\\cosh(\\tfrac{1}{2}\\log p) = -\\tfrac{1}{8}\\mathrm{POL}^{(0)}_p",
+      "description": "CORRECTED (Sprint B2-NEG): pole term in H1^{(2)} is -1/4 e^{eps^2/4} cosh(log p/2) = -(1/8) POL^0_p. Derivation: -d/ds[e^{s/4}cosh] = -(1/4)e^{s/4}cosh. The earlier convention -(1/4)POL^0 (Phase 2, notation v2.8.30-31) had a FACTOR-2 ERROR. H1^{(2)} closure with corrected term: 1e-13.",
+      "supersedes": "v2.8.30-31 entry (factor-2 error)",
+      "not_confused_with": "POL_p = POL^0_p (zeroth moment pole, = 2e^{eps^2/4}cosh).",
+      "papers": [
+        8
+      ],
+      "defined_in": "Sprint B2-NEG (Jun 2026), b2neg_lemmas.tex Lemma 1.2",
+      "status": "BEWIESEN (algebraic + 1e-13 numerical closure)"
+    },
+    "B2NEG_theorem": {
+      "description": "SATZ (Sprint B2-NEG, BEWIESEN): B^inf(53,eps) < 0 for all 0 < eps <= eps_0(53) = 0.004. Asymptotics: B^inf = -S_3(kappa)/(8 sqrt(pi) eps^3)(1+o(1)). All 5 lemmas proven. Grid-certified to eps <= 0.042. Corollary: O-double-prime(1/2) = -2B^inf > 0 unconditional -> L6B closed at finite kappa.",
+      "S_3_kappa53": {
+        "value": 87.4247,
+        "latex_def": "S_3(\\kappa) := \\sum_{p\\le\\kappa} (\\log p)^3/\\sqrt{p}",
+        "not_confused_with": "S_k (mode sums in earlier papers)"
+      },
+      "eps_0_kappa53": {
+        "value_proven": 0.05,
+        "value_closed_monotone": 0.047,
+        "value_certified": 0.0819,
+        "supersedes": "v2.8.33 value 0.004 (Sprint GAMMA-SHARP)",
+        "method": "per-pair interval certificates, signed bounds on h(x)=(1-2x)e^{-x}; two-interval mpmath proof (0,0.047]+[0.047,0.05]",
+        "type": "BEWIESEN <= 0.05; ZERTIFIZIERT <= 0.0819"
+      },
+      "delta_min_53": {
+        "value": 0.031749,
+        "pair": "31 <-> 2^5=32"
+      },
+      "non_circularity": "GW explicit formula (unconditional), Riemann-von Mangoldt, Chebyshev psi(x)<=1.04x, elementary digamma bounds. NO RH/GUE/A**/HP.",
+      "reference": "b2neg_lemmas.tex (Paper-8 starting material)",
+      "papers": [
+        8
+      ],
+      "status": "BEWIESEN",
+      "delta_min_corrections": {
+        "delta_min_101": {
+          "value": 0.019608,
+          "pair": "101 <-> 103"
+        },
+        "delta_min_809": {
+          "value": 0.002469,
+          "pair": "809 <-> 811"
+        },
+        "rule": "Prime powers q^m are NOT restricted to q^m <= kappa — the prime side runs over ALL prime powers. Earlier table (q <= kappa scan) was wrong for 101, 809.",
+        "source": "Sprint GAMMA-SHARP (U-DELTA), independently verified by Main-Chat"
+      }
+    },
+    "I_4": {
+      "latex": "I_4(\\varepsilon)",
+      "latex_def": "I_4(eps) := int_0^inf |g''''(t)| dt,  g = t^2 e^{-eps^2 t^2} psi_R(t)",
+      "description": "Fourth-order archimedean L1 bound (Sprint GAMMA-SHARP). I_4(eps) <= 3561.1 holds at the endpoint eps=1/4 (Arb-certified, value 2408.17) AND uniformly on 0 < eps <= 0.05 (via the supremum bound, certified value 2097.44) — NOT via monotonicity in eps, which is not used (the paper certifies the endpoint and the uniform (0,0.05] bound separately; Cycle-12 correction). Gives |Gamma^{(2)}_p| <= I_4/(2 pi (log p)^4) <= 567/(log p)^4. Four-fold integration by parts is boundary-free: g(0)=g-prime(0)=g-triple-prime(0)=0 (psi_R is EVEN, so odd derivatives vanish at 0). Main terms exact: T3=9pi psi-prime(1/4), T4=6pi psi-prime(1/4), T5=(15pi/4) psi-prime(1/4).",
+      "not_confused_with": "Generic I_k integrals.",
+      "papers": [
+        8
+      ],
+      "defined_in": "Sprint GAMMA-SHARP (Jun 2026), gammasharp_lemmas.tex Lemma 2",
+      "status": "BEWIESEN"
+    },
+    "eps_0_kappa_uniform": {
+      "latex": "\\varepsilon_0(\\kappa)",
+      "latex_def": "eps_0(kappa) := 1/(4e kappa sqrt(log kappa))",
+      "description": "Uniform negativity threshold (Sprint GAMMA-SHARP, THEOREM): B^inf(kappa,eps) < 0 for all 0 < eps <= eps_0(kappa), all kappa >= 202. FIRST UNIFORM THEOREM of the series. Ingredients: delta_min(kappa) >= 1/(e kappa) (elementary, MWS), growth bounds via Rosser-Schoenfeld (theta(x) > 0.84x for x >= 101 -> kappa_0 = 202), four error classes each < S_3/4, all monotone in eps.",
+      "not_confused_with": "eps_0(53) fixed-kappa thresholds (see B2NEG_theorem).",
+      "papers": [
+        8
+      ],
+      "defined_in": "Sprint GAMMA-SHARP (Jun 2026), gammasharp_lemmas.tex Theorem 2",
+      "status": "BEWIESEN (kappa >= 202)"
+    },
+    "psi_prime_quarter": {
+      "latex": "\\psi'(1/4)",
+      "latex_def": "psi-prime(1/4) = pi^2 + 8G ~ 17.1973 (G = Catalan)",
+      "description": "Trigamma at 1/4 — recurring constant in archimedean bounds. Exact integrals: int_0^inf S_1(t/2)dt = int_0^inf t^2 S(t/2)dt = (pi/2) psi-prime(1/4) ~ 27.013. CAUTION: gammasharp_lemmas.tex Lemma 1(i) has a typo: pi/2(pi/2+8G) must read pi/2(pi^2+8G); numerical value 27.013 is correct.",
+      "papers": [
+        8
+      ],
+      "defined_in": "Sprint GAMMA-SHARP (Jun 2026)",
+      "status": "exact identity"
+    },
+    "D_kappa": {
+      "latex": "\\mathcal{D}_\\kappa(t)",
+      "latex_def": "D_kappa(t) := Sum_{p<=kappa} log p * p^{it}",
+      "description": "Dirichlet polynomial over active primes (Sprint QuadLS). M(t) = Im D_kappa(t), C(t) = Re D_kappa(t). Calligraphic with subscript to avoid collision with D = Sum f_p (Paper 2, energy section). Main-Chat decision per Symbol-Vergabe-Protokoll.",
+      "not_confused_with": "D = Sum_p f_p ~ 9.470 (Paper 2 energy); D_SEL (selection functional).",
+      "papers": [
+        8
+      ],
+      "defined_in": "Sprint QuadLS (Jun 2026)",
+      "status": "registered",
+      "argument_convention": {
+        "real_form": "D_kappa(t) = Sum log p * p^{it} (QuadLS, real argument; M=Im, C=Re)",
+        "complex_form": "D_kappa(s) = Sum log p * p^{-s} (INTERGAP, complex s)",
+        "relation": "D_kappa^INTERGAP(s) = D_kappa^QuadLS(i*s) — same sum, rotated s=it",
+        "decision": "Main-Chat (Rev59): overload single symbol with explicit argument convention, no new symbol."
+      }
+    },
+    "QuadLS_theorem": {
+      "description": "THEOREM (Sprint QuadLS, BEWIESEN, unconditional): E_2(53,eps) <= C_0(h,T*)[(1/h)I_M + 2 sqrt(I_M I_Mprime) + 2 eps^2 sqrt(I_M J2M)] + tail. E_2(53,0.05) <= 118063, L(0.05) = 833.7. COROLLARY: |O-prime(1/2)| <= 8849 unconditional at normative point (eps=0.1: <= 1790). FIRST UNCONDITIONAL L6A BOUND of the series. Inputs: Trudgian 2014 S(t) bound (counts off-line zeros too), Gallagher-Sobolev (no separation), CS, exact Gaussian sums. M-route (factor 2 better than D-route).",
+      "exact_gaussian_means_eps005": {
+        "I_M": 1980.9479,
+        "I_Mprime": 24052.887,
+        "J2M": 134677.5,
+        "I_D": 3961.8957,
+        "identity": "I_D = I_C + I_M; I_D carries only difference frequencies, prefactor sqrt(pi)/(2 eps)"
+      },
+      "loss_audit": {
+        "gallagher_local": 24.4,
+        "extension": 16.4,
+        "density": 7.76,
+        "CS": 1.5,
+        "total": 4675,
+        "bottleneck": "derivative term 2 int|gg-prime| = 87% of bracket"
+      },
+      "Astar_quantification": "Factor 24.4 (E_2 -> local Gallagher majorant) = quantitative content A** must supply: zeros sit where g^2 is anomalously small. First measurable formulation of A**. Input for Sprint A**-WEAK.",
+      "C_0_density": {
+        "value_h15_T140": 7.763347,
+        "source": "Trudgian 2014: |S(t)| <= 0.112 log t + 0.278 loglog t + 2.510"
+      },
+      "papers": [
+        8
+      ],
+      "defined_in": "Sprint QuadLS (Jun 2026), quadls_lemmas.tex",
+      "status": "BEWIESEN"
+    },
+    "Delta_star": {
+      "latex": "\\Delta^*(\\varepsilon)",
+      "latex_def": "Delta*(eps) := O-prime(1/2;eps) / O-doubleprime(1/2;eps)",
+      "description": "Relative stationarity quotient = shift of the critical point of O(sigma) relative to curvature (Sprint REL-STAT). True values: 6.40e-5 (eps=0.05), 4.75e-6 (eps=0.01).",
+      "not_confused_with": "delta_j (Hellmann-Feynman mode derivatives); delta in A(1/2+delta).",
+      "papers": [
+        9
+      ],
+      "defined_in": "Sprint REL-STAT (Jun 2026)",
+      "status": "defined; bounded by RELSTAT_theorem"
+    },
+    "RELSTAT_theorem": {
+      "description": "SELEKTIONSSATZ (Sprint REL-STAT, BEWIESEN, unconditional): |Delta*(eps)| <= C eps log(1/eps) for all 0 < eps <= eps_1, with C = 1.7052, eps_1 = 0.030905. First selection theorem of the series. Chain: W2 <= C_W eps^-3 L (C_W = 0.060470, RvM+Trudgian), E2 <= C_E eps^-1 L (C_E = 1827.75, QuadLS envelope), CS numerator 10.513 eps^-2 L, denominator O-doubleprime >= S_3/(8 sqrt(pi) eps^3) (c_4 = 1/2, sup-kernel + bisection). Real c_4 = 1/2 threshold at eps ~ 0.0385 (analytic eps_1 ~25% conservative).",
+      "variante_a_falsifiziert": "Unconditional Taylor localization of the minimum FAILS STRUCTURALLY: third moment W3 <= C_3 eps^-4 L (C_3 = 0.072656) gives window r_a = 0.022436 eps/L; needed r >= 2C eps L. Gap = 152.0 L^2 (~1837 at eps_1), grows as eps -> 0. eps^-4 vs eps^-3 — not a constants problem.",
+      "profil_infeasibility": "NUMERISCH: exact O-doubleprime(sigma) profile (N=650) has half-window {O2 >= O2(1/2)/2} of width only 0.0066 (eps=0.05) / 0.0036 (eps_1); hypothesis (W) would need 0.51/0.37 — violated by ~10^2. The conditional corollary hypothesis is numerically false for the actual O (oscillation scale ~0.4 eps). Selection content lives in the quotient THEOREM. Strengthens A** motivation structurally.",
+      "truth_gap": {
+        "eps005": 3992,
+        "eps0025": 5616,
+        "eps001": 16518,
+        "meaning": "A** content in Delta* language — second quantification after QuadLS factor 24.4"
+      },
+      "papers": [
+        9
+      ],
+      "defined_in": "Sprint REL-STAT (Jun 2026), relstat_lemmas.tex",
+      "status": "SATZ BEWIESEN; Korollar CONDITIONAL (Hypothese W); Variante (a) FALSIFIZIERT",
+      "canonical_verification": {
+        "status": "Sprint cross-checked reconstruction against canonical source files post-hoc; Main-Chat re-verified.",
+        "sup_kernel_vs_exact": "A2 proof uses sup-kernel s(x0)=sup(2x-1)e^{-x} instead of exact cross-kernel b_eps(delta); verified valid conservative majorant (Near_sup >= -Cross_exact at all points).",
+        "eps_1_sharpening": "With exact kernel eps_1 = 0.036814 (+19%); C=1.7052 unchanged (independent of eps_1). Published conservative eps_1=0.030905 is defensible.",
+        "zeros_650_bit_identical": true
+      }
+    },
+    "eps_1_selection": {
+      "latex": "\\varepsilon_1",
+      "latex_def": "eps_1 = 0.030905 = sup{eps : Psi(eps) <= S_3/2}",
+      "description": "Validity threshold of the selection theorem (Sprint REL-STAT). Psi(eps) = Near(eps) + F(eps) + 8 sqrt(pi) 2693 eps^3, monotone; bisection with closed sums. At eps_1: Near = 42.585, Gamma term = 1.127, F < 1e-53.",
+      "not_confused_with": "eps_0(53) thresholds (B-negativity, B2NEG_theorem) and eps_0(kappa) (uniform).",
+      "papers": [
+        9
+      ],
+      "defined_in": "Sprint REL-STAT (Jun 2026)",
+      "status": "BEWIESEN"
+    },
+    "E_p_off": {
+      "latex": "E_p^{\\mathrm{off}}(\\varepsilon)",
+      "latex_def": "E_p^off(eps) := Z_p^{(2),inf} - Z_p^{(2),line} = sum over off-line quadrupels {rho, rhobar, 1-rho, 1-rhobar}, beta != 1/2",
+      "description": "Off-line contribution to the second-moment zero sum (Sprint OFF-CRIT). Each quadrupel contributes 2 Re h^{(2)}(z_1) (REAL), z_1 = gamma - i(beta-1/2). |contrib_Q| <= 2(gamma^2+1/4) e^{eps^2/4} sqrt(p) e^{-eps^2 gamma^2} (beta-uniform). Split: E_low(H0=3e12) = 0 by Platt-Trudgian, E_tail Gauss-annihilated.",
+      "papers": [
+        8
+      ],
+      "defined_in": "Sprint OFF-CRIT (Jun 2026), offcrit_lemmas.tex",
+      "status": "BEWIESEN (magnitude bound)"
+    },
+    "OFFCRIT_theorem": {
+      "description": "SATZ off-line-fest (Sprint OFF-CRIT, BEWIESEN, unconditional): the theorems of §60-63 (B^inf<0, O2>0, E2 bound, selection theorem) do NOT assume all zeros on the critical line. |E_p^off| <= E_low + E_tail with E_low=0 (Platt-Trudgian H0=3e12, verified finite fact, NOT RH) and E_tail Gauss-annihilated. eps_off ~ 3e-12 for all four theorems (10 orders below eps_norm=0.05). BRIDGE 3 closed for the B^inf object. Robustness V5: even H0=1e8 keeps E_tail negligible.",
+      "three_layers": "Layer 1 quadrupel (contrib_Q real, closed form 2E(PU-QV)); Layer 2 magnitude (one factor e^{eps^2/4}, beta-uniform); Layer 3 split (Platt-Trudgian + RvM tail).",
+      "limit": "MAGNITUDE bound only, NOT a sign argument. Insufficient for Weil transfer (needs separate sign control).",
+      "platt_trudgian": "Platt & Trudgian (2021), Bull. LMS 53(3):792-797, arXiv:2004.09765. Unconditional interval arithmetic + Turing method. NOT an RH assumption.",
+      "C_kappa53": 782.89,
+      "papers": [
+        8
+      ],
+      "defined_in": "Sprint OFF-CRIT (Jun 2026), offcrit_lemmas.tex",
+      "status": "BEWIESEN"
+    },
+    "INTERGAP_findings": {
+      "description": "EXPLORATORY (Sprint INTERGAP, model-side, NOT bridge 4, no status upgrade). Effective complex dimensions = ZEROS of D_kappa(s) = Sum_{p<=kappa} log p p^{-s}. Counts (winding-certified): 15/18/21/28 for kappa=17/31/53/101.",
+      "object_forks": "FORK A (Mellin of e^{-eps^2 t^2}M(t)^2) TRIVIAL (only Gamma(s/2) poles). FORK B (poles of D_kappa) EMPTY (entire). FORK C/D (zeros of D_kappa) carrying object.",
+      "lattice_verdict": "NON-LATTICE (decided): kappa-finiteness induces NO effective lattice. Coherence R~0.41-0.58 (Poisson level; perfect lattice=1.0), 6-9 distinct Re-clusters, Im-spacing CV 0.33-0.45 (lattice would be ~0). Quasiperiodic cloud, consistent with rigorous non-lattice classification. No Cantor self-similarity.",
+      "O_prime_instability": "IV.1: NO correspondence to complex dimensions. O-prime(1/2) swings erratically ~150 with sign changes (+2.48 kappa=53 -> -137.6 kappa=101) while #dims stays in band [21,28]. Trace-at-zeros effect (M at low ordinates flips sign+grows: M(g1) -3.35->+4.34, M(g3) -2.02->+6.95), NOT a structural change of complex dimensions.",
+      "Astar_trace": "IV.2: PARTIAL-POSITIVE with caveat. Off-diagonal DIFF part of I_M grows with kappa (36.6%->55.4%, near prime-pairs); sum-frequency Gauss-killed. But factor 24.4 (§62) is defined via gamma_k/g, \"mass between zeros\" is the x16.4 extension (not 24.4), QuadLS \"zeros\" are gamma_k not s_j. Suggestive, not proven.",
+      "scientific_value": "High-value negative result: fractal direction (Ali intuition) honestly closed on model side. Lapidus own RH program yields no theorem; this independently confirms \"fractal structure visible\" does not reach RH.",
+      "papers": [],
+      "defined_in": "Sprint INTERGAP (Jun 2026), intergap_lemmas.tex",
+      "status": "EXPLORATORY model-side; NON-LATTICE decided"
+    }
+  },
+  "operator_modes": {
+    "delta_j": {
+      "latex": "\\delta_j",
+      "latex_def": "\\delta_j := \\frac{d\\lambda_j}{d\\sigma}\\Big|_{\\sigma=1/2} = \\langle u_j, \\frac{d\\tilde{T}}{d\\sigma}\\Big|_{1/2} u_j\\rangle",
+      "description": "Hellmann-Feynman eigenvalue derivative of T-tilde(sigma) at sigma=1/2. Identity: O_prime(1/2) = -Sigma_j delta_j (BEWIESEN, elementary). Kernel modes contribute exactly 0 (Kern-Moden-Theorem): u_j in ker(T-tilde) => Phi^T u_j = 0 => delta_j = 0. Hence O_prime(1/2) is a sum over exactly rank(T-tilde) <= pi(kappa) mode derivatives.",
+      "not_confused_with": "delta as generic increment in A(1/2+delta) (Paper 7 antisymmetry) — different object. Here delta_j is indexed by mode j and is an eigenvalue derivative.",
+      "normative_values": {
+        "kappa53_eps005": {
+          "delta_1": -20.296,
+          "delta_2": 10.575,
+          "delta_4": 9.604,
+          "delta_6": -7.651,
+          "note": "Signs FD-verified (Main-Chat Zero-Trust). Sum over all = -O_prime(1/2) = -2.4751."
+        }
+      },
+      "papers": [
+        8
+      ],
+      "defined_in": "Sprint T-MODE (Jun 2026)",
+      "status": "BEWIESEN (HF identity + Kern-Moden-Theorem); mode values NUMERISCH"
+    },
+    "kern_moden_theorem": {
+      "description": "Kernel-mode theorem (Sprint T-MODE, BEWIESEN): For u_j in ker(T-tilde(1/2)): lambda_j = 0 iff Phi^T u_j = 0, hence delta_j = 2<Phi^T u_j, (dPhi/dsigma)^T u_j> = 0 exactly. Corollary: O_prime(1/2) is a sum over exactly rank(T-tilde) <= pi(kappa) eigenvalue derivatives — one degree of freedom per prime. Numerically k* = pi(kappa) exactly for kappa in {23, 53, 101}.",
+      "structural_consequence": "A**-type cancellation is a property of the prime degrees of freedom (pi(kappa)-dimensional space), not of zero statistics (N-dimensional). PZRM §10 mode-projection picture confirmed.",
+      "papers": [
+        8
+      ],
+      "defined_in": "Sprint T-MODE (Jun 2026)",
+      "status": "BEWIESEN"
+    }
+  }
+}

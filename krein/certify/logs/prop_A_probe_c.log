@@ -1,0 +1,9 @@
+  FAIL  (c5) C_B Hbar_e C_B = diag_b(kappa_b C_b), kappa_b = tr(C_b (H_e)_bb C_b)/(B-1), vs all 36 permutations, e = 1..5 [probe: kappa with B]
+  FAIL  (c5) d_2,e (Proposition 3.2) = 1/2 delta^T Hhat_e delta, Hhat_e = C_B H_e C_B - diag_b(kappa_b C_b), exact [probe: kappa with B]
+  => 2 FAIL   [0s]
+  FAIL  (c1) Omega_n - Omega_{n-1} = diag(q) - 2 D_u P_{n-1} D_u - q q^T, both families, n = 1..5 [probe: factor 1]  max|diff| = 8262435554046400/38274232713726009
+  => 1 FAIL   [0s]
+  FAIL  (toda) d/dtau L^m_e, L^l_e along eta' = lambda - (w.lambda/sum w) 1: equals g_e . lambda (string route), e = 1..5 [probe: factor 2 dropped]
+  FAIL  (toda) d/dtau L^m_e, L^l_e along eta' = lambda: equals g_e . lambda (string route), e = 1..5 [probe: factor 2 dropped]
+  FAIL  (toda) sum_j (g_e)_j = 0 for both telescopes (leverage sum rules), e = 1..5
+  => 3 FAIL   [0s]

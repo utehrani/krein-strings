@@ -1,0 +1,1843 @@
+% ============================================================
+% What a Krein String Sees in Its Weights: An Application of the
+% Exact Derivative Calculus, with the Riemann Zeros as a Case Study
+% Author:   Ulrich Tehrani
+% Date:     September 2026
+% Version:  1.0
+% Zenodo:   https://doi.org/10.5281/zenodo.23038257
+% License:  CC BY 4.0
+% ============================================================
+
+\documentclass[11pt]{article}
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+
+\emergencystretch=1em
+
+\hypersetup{colorlinks=true,
+  linkcolor=blue!50!black,
+  urlcolor=blue!50!black,
+  citecolor=blue!50!black}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\onehalfspacing
+
+% --------------------------------------------------------
+% Theorem environments (numbered within section)
+% --------------------------------------------------------
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem*{remark}{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+% --------------------------------------------------------
+% Macros (decollision enforced at macro level)
+% --------------------------------------------------------
+\newcommand{\nuhat}{\hat{\nu}}
+\newcommand{\nuprim}{\nu_{\mathrm{prim}}}
+\newcommand{\gradF}{\nabla F}
+\newcommand{\Lmass}[1]{\mathcal{L}^{m}_{#1}}
+\newcommand{\Llen}[1]{\mathcal{L}^{\ell}_{#1}}
+\newcommand{\HF}{H_F}
+\newcommand{\Hank}[1]{\Delta_{#1}}
+\newcommand{\Hankp}[1]{{\Delta'}_{#1}}
+\newcommand{\levz}[2]{\ell^{\,0}_{#1,#2}}
+\newcommand{\levo}[2]{\ell^{\,1}_{#1,#2}}
+\newcommand{\Rplus}{\mathbb{R}^N_{>0}}
+\newcommand{\Eperm}{\mathbb{E}_{\pi}}
+\newcommand{\bc}{\operatorname{bc}}
+\newcommand{\corr}{\operatorname{corr}}
+\newcommand{\Var}{\operatorname{Var}}
+% Figures are drawn from the repository; set \figuresfalse to suppress
+% them in the typeset paper (the text does not depend on them).
+\newif\iffigures
+\figurestrue
+
+\title{\vspace{-1.5em}\bfseries What a Krein String Sees in Its Weights:
+An Application of the Exact Derivative Calculus, with the Riemann Zeros
+as a Case Study}
+\author{Ulrich Tehrani}
+\date{Research Note \textperiodcentered\ September 2026
+      \textperiodcentered\ v1.0}
+
+% ============================================================
+\begin{document}
+\maketitle
+% ============================================================
+
+\begin{abstract}
+A published calculus gives the gradient and the Hessian of the
+logarithmic coordinates of a discrete Krein string with respect to the
+atomic weights of its spectral measure. This paper applies it to the
+question what the string sees when its weights are rearranged. The drift
+of the string against block-permuted weights is a Taylor series in the
+block-centred fluctuation of the weight field whose coefficients, for
+fixed nodes and block means, are fixed linear, quadratic and cubic forms,
+computable from leverages and kernels.
+
+\textbf{What is proved.}
+A closed third derivative of $\log\det$ in logarithmic weight coordinates
+(\S\,2); the drift expansion to third order with exact block-moment
+permutation means; the Hessians of the logarithmic Hankel determinants as
+Laplacians of orthogonal projections, with the supremum of the first
+coefficient at given block moments and an operator-norm bound for the
+second, sharp at fixed total second moment (\S\,3); for equal weights, the
+second spectrum of a window as the zero set of the derivative of its node
+polynomial (\S\,4); the Toda velocities of both telescopes in
+continued-fraction coefficients (\S\,6). All of this is certified in
+rational arithmetic.
+
+\textbf{What is numerical.}
+On three weight fields from the zeros the expansion reproduces measured
+drift profiles at correlations $0.975$ to $0.989$, and its third-order
+polynomial for the sampled permutations closes to $5\cdot10^{-4}$, about
+one percent, at small amplitude (\S\,3). Preregistered tests, calibrated on
+consumed windows and fixed before the validation window was opened, place
+the drift inside a class of variance-matched random-matrix control
+worlds---an empirical comparison that the expansion motivates but does not
+imply---and confirm a frozen prime-sum prediction of the shape and
+saturation of a local log-spacing field that uses no value of $\zeta'$, a
+blind prediction of the drift and a bounded interlacing observable (\S\,4).
+
+\textbf{What is falsified.}
+The additional linear contribution of a fixed prime-sum field to the
+weights, beyond the local field, decreases over four windows and on the
+validation window falls below that of random frequencies; the
+preregistered rank criterion fails there, and ``instrument confirmed'' is
+not achieved (\S\,5).
+
+\textbf{What remains open.}
+Optimal bounds at individually fixed block moments and for the third
+coefficient, the prime string as atoms are added, and the
+archimedean string (\S\S\,6--7).
+
+\textbf{Structure.}
+The formal core in \S\S\,2--3 is proof-complete and uses no input beyond
+a finite positive measure on $(0,\infty)$ and a block structure on its
+atoms. \S\,4 declares one class of measures as an input class only; no
+property of the zeros beyond their numerical values enters any
+definition, and no statement about the location of any zero is made or
+implied anywhere in this paper.
+\end{abstract}
+
+% --------------------------------------------------------
+% Notation and Conventions
+% --------------------------------------------------------
+\section*{Notation and Conventions}
+\label{sec:notation}
+
+\emph{Measure and string.}
+Throughout, $\nu = \sum_{j=1}^{N} w_j\,\delta_{\lambda_j}$ denotes a finite
+discrete measure with distinct nodes $0 < \lambda_1 < \cdots < \lambda_N$
+and weights $w_j > 0$; its support lies in $(0,\infty)$, so that $\nu$ is a
+Stieltjes measure, and $(l,m)$ denotes an associated Krein--Stieltjes
+string in the convention of \cite{SatzI} (\S\,2). In the case study the
+nodes are $\lambda_j = (\gamma_j/\gamma_{\max})^2$ for $N$ consecutive
+ordinates $\gamma_j$ of the Riemann zeta function, $\gamma_{\max}$ the
+last ordinate of the window.
+
+\emph{Global parameters.}
+All statements are finite: $N = 500$ atoms per window, block size
+$B = 25$ ($20$ blocks of consecutive atoms), neighbourhood depth
+$K = 25$ for the local field, and a cut at $e < 425 = 0.85\,N$ for
+profile statistics. Four windows of $500$ consecutive ordinates are
+named once and for all: window~I, ordinates $\#26$--$\#525$; window~II,
+$\#501$--$\#1000$; window~III, $\#1001$--$\#1500$
+($1420.42 \le \gamma \le 1980.91$); window~IV, $\#1531$--$\#2030$
+($2015.19 \le \gamma \le 2546.76$). The calculus is tested on windows
+III and IV, the preregistered case study lives on window IV, window II
+carries one blind prediction, and windows I and II enter the height trend
+of the direct-channel test. Exact statements are verified in rational
+arithmetic; strings use $80$ and leverage tables $120$ decimal digits
+(\S\,\ref{sec:methods}).
+
+\emph{Main objects.}
+$\eta_j = \log w_j$ are the logarithmic weight coordinates; $\bar\eta$
+is the block-mean field and $\delta = \eta - \bar\eta$ the block-centred
+fluctuation; $\pi$ ranges over the group $\Pi_B$ of block permutations
+and $\Eperm$ is the uniform mean over it; $\Lmass{e} = \log(m_e/m_0)$
+and $\Llen{e} = \log(l_e/l_0)$ are the mass and length telescopes;
+$D_e$ is the drift of \S\,3; $\levz{n}{j}$, $\levo{n}{j}$ are the
+leverages and $K^{(0)}_n$, $K^{(1)}_n$ the reproducing kernels of the
+two Hankel families, $\Gamma_n$, $\Gamma'_n$ their Gram matrices,
+$\mathcal{P}^{(0)}_n$, $\mathcal{P}^{(1)}_n$ the associated orthogonal
+projections and $\Omega^{(0)}_n$, $\Omega^{(1)}_n$ the Hessians of
+$\log\Hank{n}$, $\log\Hankp{n}$ in $\eta$; $H_e$ is the Hessian of the
+mass telescope; $\bc$ denotes centring within blocks of $B$
+consecutive indices; $\nuhat$ is the local log-spacing field and
+$\nuprim$ the prime-sum field of \S\,4; $\theta_j$ are the interlacing
+positions of the second spectrum.
+
+\emph{Analytical foundations.}
+The proofs use the gradient and Hessian formulas of \cite{SatzI}, the
+Jacobi formula for the derivative of a determinant, and the elementary
+combinatorics of uniform permutations within a block, the Schur product
+theorem and the monotonicity of a Stieltjes transform between its poles. The case study
+uses the Hadamard product of the completed zeta function only as a
+motivation and imports no theorem about the zeros.
+
+\emph{Numerical computations.}
+Zeros, moduli $|\zeta'(\rho_j)|$ and control worlds are specified with their
+precisions and hashes in \S\,\ref{sec:methods}; proof components are
+certified in exact rational arithmetic (difference $= 0$). Verification
+code: \url{https://github.com/utehrani/krein-strings}.
+
+\emph{Not to be confused with.}
+$\Hankp{n}$ is the shifted Hankel determinant of $\lambda\,d\nu$, not a
+derivative of $\Hank{n}$; $\pi$ denotes a block permutation, except inside $\log(\,\cdot\,/2\pi)$,
+the only place where the circle constant appears;
+the Gram matrix $\Gamma_n$ is unrelated to the ordinates $\gamma_j$;
+the projection $\mathcal{P}_n$ is unrelated to the finite product $P_N$
+of \S\,\ref{sec:blind}; $\nuhat$ and $\nuprim$ are
+constructions defined in \S\,4, not spectral parameters; $\mathcal{L}$
+carries a superscript $m$ or $\ell$ throughout; $\theta_j \in (0,1)$ is an
+interlacing position, not an angle; $t$ is the amplitude in
+\S\,\ref{sec:drift} and a height on the critical line in \S\,\ref{sec:case},
+with $t_j = \gamma_{\max}\sqrt{\mu_j}$ (Lemma~\ref{lem:second}), $\bar t_j$
+the smooth heights of \S\,\ref{sec:bls} and $t^{\Xi}_j$ the stationary
+points of $\Xi$; $\tau$ is the time of the Toda flow and $\tau^*$ the
+truncation time of \S\,\ref{sec:bls}; the weights
+$w_j \propto 1/|\zeta'(\rho_j)|^2$ are referred to as reciprocal
+squared-derivative weights.
+
+\vspace{1em}
+
+% ============================================================
+\section{Introduction}
+
+% --------------------------------------------------------
+\subsection{Background and Motivation}
+\label{sec:background}
+% --------------------------------------------------------
+
+A finite positive measure on $(0,\infty)$ determines, up to one scale
+freedom, a discrete Krein--Stieltjes string: a chain of point masses
+$m_r$ joined by intervals of length $l_r$ whose free-end Weyl function is
+the Stieltjes transform of the measure \cite{KacKrein,Woracek}. The
+author's previous paper \cite{SatzI} computed the derivative structure
+of that correspondence: with the nodes held fixed, the logarithmic string
+coordinates are log-linear combinations of Hankel determinants, and their
+gradient and Hessian in the logarithmic weights are closed combinations
+of Christoffel--Darboux leverages and kernel squares, gauge-invariant up
+to one explicit gauge term. That paper proved and certified the formulas,
+but did not apply them.
+
+Before the calculus existed, the author had measured how far the string
+of the actual weights of the zeros drifts from the strings of
+block-permuted weights: the standardized drift was large, exceeding all
+sampled permutations, and, against variance-matched random-matrix control
+worlds, unremarkable. The present paper describes the structure of this
+drift (Proposition~\ref{prop:A}): for fixed nodes and block means, a fixed
+linear form of the fluctuation---only its permutation mean
+vanishes---plus a fixed quadratic form of its pair products and a cubic
+form; the string condenses its weights into computable forms. Whether a
+class of control worlds drifts alike is an empirical question, not a
+consequence (\S\,\ref{sec:class}).
+
+
+The zeros then serve as a case study in three roles: as the weight fields
+on which the expansion is tested (\S\,3); as a field built from local
+spacings alone, without any value of $\zeta'$, whose shape and saturation
+were predicted before data contact from the prime-sum formula of Bohigas,
+Leboeuf and S\'anchez \cite{BLS} and met on a window the prediction had
+not seen (\S\,4); and as the source of the one falsification of the
+programme, a direct prime-channel test whose incremental linear
+contribution decreases across the four investigated windows and whose
+preregistered rank criterion fails on the validation window (\S\,5).
+What the case study finds in the zeros is known physics---the
+prime-driven stiffness of the spacings \cite{Berry1988,Odlyzko,BLS}---read
+through a new instrument; the instrument, not the phenomena, is the
+contribution.
+
+\emph{Positioning.}
+The closest precedent for a Krein string of the zero measure is Suzuki's
+``zeta string'' \cite[\S\,9]{Suzuki2023}: under the Riemann Hypothesis
+the function $\sum_{\gamma>0} 2/(\gamma^2 - z)$ belongs to the Stieltjes
+class, and Krein's theorem then supplies a string whose spectral measure
+sits on the squares $\gamma^2$ with uniform weights. The object of the
+present paper differs in three respects. It is finite and unconditional:
+a window of $N$ ordinates is a finite positive measure whatever the
+truth of the Riemann Hypothesis, and every statement is about that finite
+object. Its weights are free: the calculus of \cite{SatzI} treats
+arbitrary positive weights, and the case study uses two specific fields,
+the reciprocal squared-derivative weights $1/|\zeta'(\rho_j)|^2$ and a
+local log-spacing field. And it carries a calculus: the string is not
+only constructed but differentiated, and the derivative is what makes
+the drift computable. No claim to a first connection between the zeros
+and Krein strings is made. For the inverse problem of finite discrete
+strings in its own right, and for the boundary-control approach to it,
+we refer to the review of Mikhaylov and Mikhaylov \cite{MikhaylovMikhaylov}.
+
+Proposition~\ref{prop:A} assembles known ingredients---the leverage and
+Laplacian derivatives of $\log\det$ (Lee and Sidford
+\cite{LeeSidford,FLPS}; the leverages themselves in
+\cite[Lemma~2.10]{BPSS}), the cyclic third-order kernel of determinantal
+cumulants (Soshnikov \cite[\S\,4]{Soshnikov}), and exact
+block-permutation moments (Zhou et al.\ \cite{Zhou2013,ZhouBlock})---into
+a closed expansion of the string drift; the assembly and its exact block
+averaging are, to our knowledge, not stated elsewhere. The proposition is
+proved and certified, but no novelty is claimed for its ingredients.
+
+The physics that the case study meets is equally established: the
+saturation of the number variance beyond the Heisenberg scale is Berry's
+\cite{Berry1988}; the primes' oscillations in the spacings were seen
+numerically by Odlyzko \cite{Odlyzko}; the spacing autocovariance with
+its random-matrix, periodic-orbit and prime-sum parts is the formula of
+Bohigas, Leboeuf and S\'anchez \cite{BLS}, framed semiclassically by
+Berry and Keating \cite{BK1999} and, for the $n$-point functions, by
+Bogomolny and Keating \cite{BK1995,BK1996,BKprl}; the exact random-matrix
+autocovariance is available from Riser, Tian and Kanzieper \cite{RTK}
+(see also \cite{RiserKanzieper} for the circular ensemble); and Berry's
+conjecture has been established under suitable hypotheses by Lugar,
+Milinovich and Quesada-Herrera \cite{LMQ}. The paper claims none of
+these. Recent work on Krein strings and moment problems attached to
+zeta \cite{Suzuki2025,Suzuki2026,CCM} is discussed in
+\S\,\ref{sec:outlook}.
+
+% --------------------------------------------------------
+\subsection{Main Results}
+\label{sec:main}
+% --------------------------------------------------------
+
+Lemma~\ref{lem:third} gives the third derivative of $\log\det\Gamma_n$ in
+logarithmic weight coordinates, with a cyclic three-kernel term.
+Proposition~\ref{prop:A} expands the drift of the mass telescope to third
+order in the block-centred fluctuation, with permutation means given by
+the block moments $1/B$, $-1/(B(B-1))$ and $2/(B(B-1)(B-2))$;
+Corollary~\ref{cor:seed} treats a finite sample of permutations, and
+Corollary~\ref{cor:lev} identifies the Hessians of the logarithmic Hankel
+determinants as Laplacians of orthogonal projections and bounds the first
+two drift coefficients. \S\,\ref{sec:case} reads the preregistered case
+study through the expansion and proves Lemma~\ref{lem:second} on the
+second spectrum; \S\,\ref{sec:limits} states the limits, including the one
+falsification; \S\,\ref{sec:outlook} records, as
+Proposition~\ref{prop:toda}, the Toda velocities of both telescopes in the
+coefficients of the Stieltjes continued fraction.
+
+% --------------------------------------------------------
+\subsection{Reader Contract}
+\label{sec:contract}
+% --------------------------------------------------------
+
+This paper \emph{proves} Lemma~\ref{lem:third}, Proposition~\ref{prop:A},
+Corollaries~\ref{cor:seed} and~\ref{cor:lev} with the remark after it,
+Lemma~\ref{lem:second} and Proposition~\ref{prop:toda},
+unconditional statements about finite positive measures on $(0,\infty)$
+(with a block structure on their atoms where the drift is concerned),
+labelled PROVED and certified in rational arithmetic
+(\S\,\ref{sec:methods}). It \emph{establishes numerically} the closure
+and accuracy of the expansion on the zeros, the bound ratios, the
+correlations of the case study, the variance ratio and the interlacing
+observable, labelled VERIFIED-NUM. It \emph{reports as preregistered},
+with their outcomes, the class tests, the blind prediction and the shape
+and saturation tests, whose designs were calibrated on consumed windows
+and fixed and hashed before the validation window was opened
+(\S\,\ref{sec:methods}). It \emph{records as falsified} the direct prime
+channel (\S\,\ref{sec:direct}). It \emph{leaves open} optimal constants
+for the stability bounds, the prime string as atoms are added, the
+archimedean string, and the multiplicity convention of one preregistered
+clause (\S\S\,\ref{sec:holm}, \ref{sec:open}).
+
+% ============================================================
+\section{The calculus recalled}
+\label{sec:calculus}
+
+\subsection{Measures, strings, gauge}
+\label{sec:setting}
+
+Fix $N\ge2$ and let $\mathcal{S}_N$ denote the measures
+$\nu = \sum_{j=1}^{N} w_j\delta_{\lambda_j}$ with distinct nodes
+$0<\lambda_1<\cdots<\lambda_N$ and weights $w\in\Rplus$; the nodes are
+held fixed and $w$ is the variable. The moments are
+$s_k = \sum_j w_j\lambda_j^{\,k}$ and the two Hankel families are
+$\Hank{n} = \det(s_{i+j})_{i,j=0}^{n}$ and
+$\Hankp{n} = \det(s_{i+j+1})_{i,j=0}^{n}$, with
+$\Hank{-1} = \Hankp{-1} = 1$; both are positive for $n\le N-1$
+\cite[\S\,2]{SatzI}. String data $(l_r)_{r=0}^{N-1}$,
+$(m_r)_{r=0}^{N-1}$ are positive numbers with
+\begin{equation}
+\label{eq:D}
+\alpha_0 = \frac{1}{l_0m_0},\qquad
+\beta_r = \frac{1}{l_{r-1}^{2}m_{r-1}m_r},\qquad
+\alpha_rm_r = \frac{1}{l_{r-1}}+\frac{1}{l_r}\qquad(r=1,\dots,N-1),
+\end{equation}
+where $(\alpha_r,\beta_r)$ are the Jacobi data of $\nu$
+($\beta_0 = s_0$). These equations determine $(l,m)$ up to the
+one-parameter family $(l,m)\mapsto(l/c,\,cm)$; a choice of $c$ is a gauge,
+and in the canonical gauge $m_0 = 1/s_0$ the measure $\nu$ is exactly the
+principal spectral measure of the string \cite[\S\,2]{SatzI}. The
+ratios $m_r/m_0$ and $l_r/l_0$ are gauge-invariant Hankel quotients,
+\begin{equation}
+\label{eq:Mr}
+\frac{m_r}{m_0} = \frac{\Hank{0}\,\Hankp{r-1}^{2}}{\Hank{r-1}\,\Hank{r}},
+\qquad
+\frac{l_r}{l_0} = \frac{\Hank{r}^{2}\,\Hankp{0}}
+                       {\Hank{0}^{2}\,\Hankp{r-1}\,\Hankp{r}}
+\qquad(r=1,\dots,N-1),
+\end{equation}
+\cite[\S\,3]{SatzI}. Everything in this paper is built on the
+telescopes
+\begin{equation}
+\label{eq:tele}
+\Lmass{e} = \log\frac{m_e}{m_0}
+ = \log\Hank{0}-\log\Hank{e-1}-\log\Hank{e}+2\log\Hankp{e-1},
+\qquad
+\Llen{e} = \log\frac{l_e}{l_0},
+\end{equation}
+which are gauge-invariant by construction: no gauge term appears anywhere
+below, and the drift of \S\,3 is defined without choosing a gauge.
+
+\subsection{Leverages, gradient, Hessian}
+\label{sec:lev}
+
+In the logarithmic coordinates $\eta_j = \log w_j$ one has
+$\partial_{\eta_j} = w_j\partial_{w_j}$. Write
+$v_j^{(n)} = (1,\lambda_j,\dots,\lambda_j^{\,n})^{\!\top}$ and
+$\Gamma_n = \sum_j w_jv_j^{(n)}v_j^{(n)\top}$, the Gram matrix of the
+monomials in $L^2(\nu)$, so that $\Hank{n} = \det\Gamma_n$, and let
+$K^{(0)}_n(\lambda_j,\lambda_k) = v_j^{(n)\top}\Gamma_n^{-1}v_k^{(n)}$
+be the reproducing kernel of the polynomials of degree at most $n$ in
+$L^2(\nu)$; $K^{(1)}_n$ is the same object for $\lambda\,d\nu$, whose
+Gram determinant is $\Hankp{n}$. The leverages are
+$\levz{n}{j} = w_jK^{(0)}_n(\lambda_j,\lambda_j)$ and
+$\levo{n}{j} = w_j\lambda_jK^{(1)}_n(\lambda_j,\lambda_j)$. The first
+two derivatives of $\log\Hank{n}$ are \cite[\S\,4]{SatzI}
+\begin{equation}
+\label{eq:lev12}
+\partial_{\eta_j}\log\Hank{n} = \levz{n}{j},
+\qquad
+\partial_{\eta_k}\partial_{\eta_j}\log\Hank{n}
+= \delta_{jk}\levz{n}{j} - w_jw_k\big(K^{(0)}_n(\lambda_j,\lambda_k)\big)^2,
+\end{equation}
+and the same with $\levo{n}{\cdot}$, $K^{(1)}_n$ and $w_j\lambda_j$ for
+$\Hankp{n}$. Writing $g_e = \nabla_\eta\Lmass{e}$ and
+$H[\Lmass{e}]$ for the gradient and Hessian of the mass telescope, the
+four-term combination \eqref{eq:tele} gives
+\begin{equation}
+\label{eq:ge}
+(g_e)_j = \levz{0}{j}-\levz{e-1}{j}-\levz{e}{j}+2\,\levo{e-1}{j},
+\qquad
+H[\Lmass{e}] = \Omega^{(0)}_0 - \Omega^{(0)}_{e-1} - \Omega^{(0)}_e + 2\,\Omega^{(1)}_{e-1},
+\end{equation}
+where $\Omega^{(0)}_n$ and $\Omega^{(1)}_n$ denote the Hessian matrices
+\eqref{eq:lev12} of $\log\Hank{n}$ and $\log\Hankp{n}$ in $\eta$; this is the telescope part of
+the gradient and Hessian theorems of \cite[\S\,4]{SatzI}, whose gauge
+terms do not enter the telescope. The length telescope is the five-term combination
+$-2\log\Hank{0}+2\log\Hank{e}+\log\Hankp{0}-\log\Hankp{e-1}-\log\Hankp{e}$.
+
+\subsection{The third derivative of $\log\det$}
+\label{sec:third}
+
+The expansion of \S\,3 needs one more derivative. It is a one-line
+consequence of the trace calculus, and we state it in the form in which
+it is certified.
+
+\begin{lemma}[Third derivative of $\log\det$; PROVED]
+\label{lem:third}
+Let $\Gamma(\eta) = \sum_{j=1}^{N} e^{\eta_j}v_jv_j^{\!\top}$ be invertible
+for the given $\eta$, let $w_j = e^{\eta_j}$,
+$K_{jk} = v_j^{\!\top}\Gamma^{-1}v_k$ and $\ell_j = w_jK_{jj}$. Then
+\begin{equation}
+\label{eq:third}
+\partial_{\eta_k}\partial_{\eta_j}\partial_{\eta_i}\log\det\Gamma
+= \delta_{ijk}\,\ell_i
+ - \delta_{jk}\,w_iw_jK_{ij}^2 - \delta_{ij}\,w_jw_kK_{jk}^2
+ - \delta_{ik}\,w_jw_kK_{jk}^2
+ + 2\,w_iw_jw_kK_{ij}K_{jk}K_{ki},
+\end{equation}
+where $\delta_{ijk} = 1$ if $i=j=k$ and $0$ otherwise. Consequently the
+cubic form of $\log\det\Gamma$ in a direction $\delta\in\mathbb{R}^N$ is
+\begin{equation}
+\label{eq:cubic}
+C(\delta) = \sum_{i}\ell_i\delta_i^3
+ - 3\,(w\delta^2)^{\!\top}(K\circ K)(w\delta)
+ + 2\operatorname{tr}\big((\operatorname{diag}(w\delta)\,K)^3\big),
+\end{equation}
+with $(w\delta)_j = w_j\delta_j$, $(w\delta^2)_j = w_j\delta_j^2$ and
+$K\circ K$ the entrywise square.
+\end{lemma}
+
+\begin{proof}
+Since $\eta_i$ enters $\Gamma$ only through the summand $w_iv_iv_i^{\!\top}$,
+$\partial_i\Gamma = w_iv_iv_i^{\!\top}$ and
+$\partial_j\partial_i\Gamma = \delta_{ij}\,\partial_i\Gamma$. Jacobi's formula
+$\partial\log\det\Gamma = \operatorname{tr}(\Gamma^{-1}\partial\Gamma)$ together with
+$\partial \Gamma^{-1} = -\Gamma^{-1}(\partial\Gamma)\Gamma^{-1}$ gives
+$\partial_i\log\det\Gamma = \operatorname{tr}(\Gamma^{-1}\partial_i\Gamma) = \ell_i$
+and
+$\partial_j\partial_i\log\det\Gamma
+ = \operatorname{tr}(\Gamma^{-1}\partial_j\partial_i\Gamma)
+ - \operatorname{tr}(\Gamma^{-1}\partial_j\Gamma\,\Gamma^{-1}\partial_i\Gamma)
+ = \delta_{ij}\ell_i - w_iw_jK_{ij}^2$,
+which is \eqref{eq:lev12}. Differentiating once more, the first term
+yields $\delta_{ij}(\delta_{ik}\ell_i - w_iw_kK_{ik}^2)$; the second term
+yields $-\delta_{jk}w_iw_jK_{ij}^2 - \delta_{ik}w_iw_jK_{ij}^2$ from the
+derivatives of the two factors $\partial_j\Gamma$, $\partial_i\Gamma$, and
+$+2\,w_iw_jw_kK_{ij}K_{jk}K_{ki}$ from the two inverses, using
+$\partial_kK_{ij} = -w_kK_{ik}K_{kj}$ and the symmetry of $K$, which makes
+the two cyclic traces equal. Collecting terms gives \eqref{eq:third};
+contracting with $\delta_i\delta_j\delta_k$ and summing gives
+\eqref{eq:cubic}, the three Kronecker terms contributing
+$-3\sum_{i,k}w_iw_kK_{ik}^2\delta_i^2\delta_k$ by symmetry.
+\end{proof}
+
+\begin{remark}
+For a path $\Gamma(t) = \Gamma + t\,\dot\Gamma$ that is linear in $t$ the third
+directional derivative of $\log\det$ is
+$2\operatorname{tr}\big((\Gamma^{-1}\dot\Gamma)^3\big)$; the Kronecker terms in
+\eqref{eq:third} are the curvature of the exponential parametrization
+$w_j = e^{\eta_j}$ and vanish for that path. The cyclic structure is the
+one that appears in the third cumulant of a determinantal point process
+\cite[\S\,4]{Soshnikov}; the second-order kernel-square term is the
+``Laplacian'' $\operatorname{diag}(\ell) - \mathcal{P}\circ\mathcal{P}$ of Lee and Sidford
+\cite{LeeSidford,FLPS}.
+\end{remark}
+
+% ============================================================
+\section{The drift and its expansion}
+\label{sec:drift}
+
+\subsection{Block permutations and the drift}
+\label{sec:blockperm}
+
+Let $N = n_BB$ and partition the index set into $n_B$ blocks of $B$
+consecutive indices. Let $\Pi_B$ be the group of permutations of
+$\{1,\dots,N\}$ that map each block to itself, a product of $n_B$ copies
+of the symmetric group $S_B$, and for $\pi\in\Pi_B$ let
+$(\eta\circ\pi)_j = \eta_{\pi(j)}$: the weights are rearranged within
+their blocks while the nodes stay in place. $\Eperm$ denotes the uniform
+mean over $\Pi_B$. Every field decomposes uniquely as
+$\eta = \bar\eta+\delta$, where $\bar\eta$ is constant on blocks (the
+block means) and $\delta$ is block-centred, $\sum_{j\in b}\delta_j = 0$
+for every block $b$; $\bar\eta\circ\pi = \bar\eta$ for all $\pi\in\Pi_B$.
+
+\begin{definition}[Drift]
+\label{def:drift}
+For $\nu\in\mathcal{S}_N$ with block structure and $e = 1,\dots,N-1$,
+the drift of the mass telescope is
+\[
+D_e(\eta) = \Lmass{e}(\eta) - \Eperm\,\Lmass{e}(\eta\circ\pi),
+\]
+where $\Lmass{e}(\eta)$ is the telescope \eqref{eq:tele} of the measure
+with weights $e^{\eta}$ at the fixed nodes. For a finite sample
+$S\subset\Pi_B$ the sampled drift $D^{(S)}_e$ replaces $\Eperm$ by the
+mean over $S$.
+\end{definition}
+
+The drift asks how far the string of the actual pairing of nodes and
+weights lies from the strings of the same weights dealt out at random
+within the blocks. It is gauge-invariant, and it is what the
+measurements on the zeros record (\S\,4): a profile $e\mapsto D^{(S)}_e$
+over $e<425$, with $S$ a fixed sample of $32$ permutations.
+
+\subsection{The expansion}
+\label{sec:expansion}
+
+For $\pi\in\Pi_B$ and a block-centred $\delta$ write
+$\delta_\pi = \delta\circ\pi$, $Q_b = \sum_{j\in b}\delta_j^2$ and
+$M_b = \sum_{j\in b}\delta_j^3$ for the block second and third moments,
+and for a symmetric matrix $A$ and a symmetric three-tensor $T$ let
+\begin{align}
+\label{eq:E2}
+\mathcal{E}_2[A] &= \sum_{b}Q_b\Big(\frac1B\sum_{j\in b}A_{jj}
+ - \frac{1}{B(B-1)}\sum_{\substack{j,k\in b\\ j\ne k}}A_{jk}\Big),\\
+\label{eq:E3}
+\mathcal{E}_3[T] &= \sum_{b}M_b\Big(\frac1B\sum_{j\in b}T_{jjj}
+ - \frac{1}{B(B-1)}\sum_{\substack{(j,k,l)\in b^3\\ \text{exactly two equal}}}T_{jkl}\nonumber\\
+ &\qquad\qquad\qquad + \frac{2}{B(B-1)(B-2)}\sum_{\substack{(j,k,l)\in b^3\\ \text{all distinct}}}T_{jkl}\Big).
+\end{align}
+
+\begin{proposition}[Drift expansion; PROVED]
+\label{prop:A}
+Let $\nu\in\mathcal{S}_N$ carry a block structure with $B\ge3$, let
+$\bar\eta$ be constant on blocks and $\delta$ block-centred, and let
+$g_e$, $H_e = H[\Lmass{e}]$ and $C_e$ be the gradient, the Hessian and
+the cubic form \eqref{eq:cubic} of $\Lmass{e}$ at $\bar\eta$, assembled
+from \eqref{eq:ge} and Lemma~\ref{lem:third} by the four-term combination
+\eqref{eq:tele}. Then, as $t\to0$,
+\begin{equation}
+\label{eq:propA}
+D_e(\bar\eta+t\delta)
+ = t\,g_e\!\cdot\!\delta
+ + \frac{t^2}{2}\Big(\delta^{\!\top}H_e\delta - \mathcal{E}_2[H_e]\Big)
+ + \frac{t^3}{6}\Big(C_e(\delta) - \mathcal{E}_3[T_e]\Big)
+ + O(t^4),
+\end{equation}
+where $T_e$ is the third-derivative tensor of $\Lmass{e}$, and
+$\mathcal{E}_2[H_e] = \Eperm\,\delta_\pi^{\!\top}H_e\delta_\pi$,
+$\mathcal{E}_3[T_e] = \Eperm\,C_e(\delta_\pi)$ are the exact
+permutation means of the quadratic and cubic forms. In particular the
+permuted first-order term vanishes, and only within-block index tuples
+contribute to the permutation means.
+\end{proposition}
+
+\begin{proof}
+$\Lmass{e}$ is a smooth function of $\eta$ on $\mathbb{R}^N$: by
+\eqref{eq:tele} it is a combination of logarithms of Hankel determinants,
+each a positive polynomial in $w = e^{\eta}$. Its Taylor expansion along
+$\bar\eta+t\delta$ has coefficients $g_e\cdot\delta$,
+$\tfrac12\delta^{\!\top}H_e\delta$ and $\tfrac16C_e(\delta)$ by the chain
+rule, where the gradient and Hessian are \eqref{eq:ge} and the cubic form
+is the four-term combination of \eqref{eq:cubic} for the four determinants
+in \eqref{eq:tele}, by Lemma~\ref{lem:third} applied to each of them with
+the atom weights $w_j$ resp.\ $w_j\lambda_j$.
+
+Since $\bar\eta$ is constant on blocks, $(\bar\eta+t\delta)\circ\pi
+= \bar\eta + t\,\delta_\pi$ for every $\pi\in\Pi_B$: the permuted field has
+the same base point, and its Taylor coefficients are the same forms
+evaluated at $\delta_\pi$. Averaging the finitely many expansions over
+$\Pi_B$ commutes with taking coefficients, so the coefficients of $D_e$
+are the differences stated in \eqref{eq:propA}, once the three
+permutation means are computed.
+
+Under the uniform distribution on $\Pi_B$ the restrictions of $\pi$ to
+different blocks are independent, and within a block $b$ the values
+$(\delta_{\pi(j)})_{j\in b}$ are a uniformly random rearrangement of
+$(\delta_j)_{j\in b}$. Hence $\Eperm\,\delta_{\pi(j)} = B^{-1}\sum_{i\in b}
+\delta_i = 0$, which kills the permuted first-order term and every
+mixed moment involving two or three distinct blocks. Within a block,
+$\Eperm\,\delta_{\pi(j)}^2 = Q_b/B$ and, for $j\ne k$,
+\[
+\Eperm\,\delta_{\pi(j)}\delta_{\pi(k)}
+ = \frac{1}{B(B-1)}\sum_{i\ne i'}\delta_i\delta_{i'}
+ = \frac{(\sum_i\delta_i)^2 - \sum_i\delta_i^2}{B(B-1)}
+ = -\frac{Q_b}{B(B-1)},
+\]
+which is \eqref{eq:E2}. For triples, $\Eperm\,\delta_{\pi(j)}^3 = M_b/B$;
+for exactly two equal indices,
+\[
+\Eperm\,\delta_{\pi(j)}^2\delta_{\pi(k)}
+ = \frac{(\sum_i\delta_i^2)(\sum_i\delta_i) - \sum_i\delta_i^3}{B(B-1)}
+ = -\frac{M_b}{B(B-1)};
+\]
+and for three distinct indices
+$\sum_{i,i',i''\text{ distinct}}\delta_i\delta_{i'}\delta_{i''}
+ = (\sum\delta)^3 - 3(\sum\delta^2)(\sum\delta) + 2\sum\delta^3 = 2M_b$,
+so that the mean is $2M_b/(B(B-1)(B-2))$. Contracting these moments with
+the symmetric tensor $T_e$ gives \eqref{eq:E3}.
+\end{proof}
+
+\begin{remark}
+The right-hand side of \eqref{eq:propA} is computable from the nodes,
+the block means $\bar\eta$ and the fluctuation $\delta$ alone: the
+leverages and kernels are those of the block-mean measure, and the
+permutation means are block moments. The coefficients are
+$d_{1,e}(\delta) = g_e\cdot\delta$, which need not vanish (only its
+permutation mean does),
+\[
+d_{2,e}(\delta) = \tfrac12\big(\delta^{\!\top}H_e\delta - \mathcal{E}_2[H_e]\big)
+ = \tfrac12\sum_{j,k}(H_e)_{jk}\big(\delta_j\delta_k - \Eperm\,\delta_{\pi(j)}\delta_{\pi(k)}\big),
+\]
+and $d_{3,e}(\delta) = \big(C_e(\delta)-\mathcal{E}_3[T_e]\big)/6$. For fixed
+nodes and block means, the drift through second order consists of a
+linear response and a quadratic contrast between the actual field and its
+block permutations. The quadratic coefficient depends only on the
+corresponding indexed pair products. The class tests below assess the
+empirical behaviour of the full standardized drift; their outcomes do not
+follow from the proposition. Through third order the drift is a fixed
+polynomial in the fluctuation; in this sense the string condenses its
+weight field.
+\end{remark}
+
+\begin{corollary}[Finite permutation samples; PROVED]
+\label{cor:seed}
+For a finite sample $S\subset\Pi_B$ let
+$\bar\delta_S = |S|^{-1}\sum_{\pi\in S}\delta_\pi$. Then the sampled
+drift satisfies
+\[
+D^{(S)}_e(\bar\eta+t\delta)
+ = t\,g_e\!\cdot\!(\delta-\bar\delta_S)
+ + \frac{t^2}{2}\Big(\delta^{\!\top}H_e\delta
+   - |S|^{-1}\!\sum_{\pi\in S}\delta_\pi^{\!\top}H_e\delta_\pi\Big)
+ + \frac{t^3}{6}\Big(C_e(\delta) - |S|^{-1}\!\sum_{\pi\in S}C_e(\delta_\pi)\Big)
+ + O(t^4).
+\]
+The first-order difference from the full permutation mean is the
+computable sample error $-g_e\cdot\bar\delta_S$, which depends on the
+field, the base point and the chosen permutations.
+\end{corollary}
+
+\begin{proof}
+The same argument as in Proposition~\ref{prop:A}, with the sample mean
+in place of $\Eperm$; the permuted first-order coefficient
+$g_e\cdot\bar\delta_S$ no longer vanishes because the sample mean of a
+finite set of rearrangements of $\delta$ is not the block mean.
+\end{proof}
+
+\begin{corollary}[Leverage and operator-norm bounds; PROVED]
+\label{cor:lev}
+(i) For a Hankel family with atom weights $v\in\mathbb{R}^N_{>0}$
+($v_j = w_j$ for $\Hank{n}$, $v_j = w_j\lambda_j$ for $\Hankp{n}$), kernel
+matrix $K_n$ and leverages $\ell_n$, let
+$\mathcal{P}_n = \operatorname{diag}(\sqrt v)\,K_n\operatorname{diag}(\sqrt v)$.
+Then $\mathcal{P}_n$ is an orthogonal projection of rank $n+1$ with
+$\sum_k(\mathcal{P}_n)_{jk}^2 = \ell_{n,j}$, and the Hessian $\Omega_n$ of
+the logarithmic Hankel determinant in $\eta$ satisfies
+\begin{equation}
+\label{eq:lap}
+\Omega_n = \operatorname{diag}(\ell_n) - \mathcal{P}_n\circ\mathcal{P}_n
+ = \operatorname{diag}(1-\ell_n) - (I-\mathcal{P}_n)\circ(I-\mathcal{P}_n),
+\qquad
+x^{\!\top}\Omega_nx = \tfrac12\sum_{j,k}(\mathcal{P}_n)_{jk}^2(x_j-x_k)^2,
+\end{equation}
+so that $0\preceq\Omega_n\preceq\operatorname{diag}(\ell_n)$ and
+$\Omega_n\preceq\operatorname{diag}(1-\ell_n)$. For a block-centred $\delta$
+with block second moments $Q_b$,
+$|d_{1,e}(\delta)|\le\sum_b\lVert\bc(g_e)|_b\rVert_2\,Q_b^{1/2}$, and this
+is the supremum over all block-centred fluctuations with the given $Q_b$.
+
+(ii) Let $C_B = \operatorname{diag}_b(C_b)$, $C_b = I_B-\mathbf{1}\mathbf{1}^{\!\top}/B$,
+be the orthogonal block centring, $U = \operatorname{ran}C_B$, $R_\pi$ the
+permutation matrix with $R_\pi\delta = \delta_\pi$,
+$\overline H_e = \Eperm R_\pi^{\!\top}H_eR_\pi$ and
+$\widehat H_e = C_B(H_e-\overline H_e)C_B$. Then
+\[
+C_B\overline H_eC_B = \operatorname{diag}_b(\kappa_{e,b}C_b),\qquad
+\kappa_{e,b} = \frac{\operatorname{tr}\big(C_b(H_e)_{bb}C_b\big)}{B-1},
+\]
+$d_{2,e}(\delta) = \tfrac12\delta^{\!\top}\widehat H_e\delta$ for every
+$\delta\in U$, and with $Q_{\mathrm{tot}} = \sum_bQ_b$
+\[
+|d_{2,e}(\delta)|\le\frac{Q_{\mathrm{tot}}}{2}\,\big\lVert\widehat H_e|_U\big\rVert_{\mathrm{op}},
+\]
+with equality for an eigenvector of $\widehat H_e|_U$ belonging to an
+eigenvalue of largest modulus. For a nonempty finite sample $S$, the
+quadratic-form identity and the sharp bound at fixed $Q_{\mathrm{tot}}$ hold
+with the second coefficient $d^{(S)}_{2,e}$ of Corollary~\ref{cor:seed} and
+$\widehat H^{(S)}_e = C_B\big(H_e-|S|^{-1}\sum_{\pi\in S}R_\pi^{\!\top}H_eR_\pi\big)C_B$.
+The block-trace simplification above concerns the full uniform group
+average.
+\end{corollary}
+
+\begin{proof}
+With $V$ the $N\times(n+1)$ Vandermonde matrix of the nodes and
+$\tilde V = \operatorname{diag}(\sqrt v)V$, one has
+$\Gamma_n = \tilde V^{\top}\tilde V$ and
+$\mathcal{P}_n = \tilde V\Gamma_n^{-1}\tilde V^{\top}$, symmetric and
+idempotent of rank $n+1$, with diagonal $\ell_n$; $(\mathcal{P}_n^2)_{jj} =
+(\mathcal{P}_n)_{jj}$ gives the row sums. By \eqref{eq:lev12} the Hessian
+has entries $\delta_{jk}\ell_{n,j} - v_jv_kK_{n,jk}^2$, the first expression
+in \eqref{eq:lap}; expanding $x^{\top}\Omega_nx$ with the row sums gives the
+quadratic form, hence $\Omega_n\succeq0$. The entrywise square of the
+projection $I-\mathcal{P}_n$ has diagonal $(1-\ell_{n,j})^2$ and
+off-diagonal entries $(\mathcal{P}_n)_{jk}^2$, which gives the second
+expression; both entrywise squares are positive semidefinite by the Schur
+product theorem, which gives the two upper bounds. Since $\delta$ is
+block-centred, $g_e\cdot\delta = \sum_b\bc(g_e)|_b\cdot\delta|_b$, and
+Cauchy--Schwarz in each block gives the first-order bound; equality holds
+for $\delta|_b = Q_b^{1/2}\,\bc(g_e)|_b/\lVert\bc(g_e)|_b\rVert_2$, and in a
+block with $\bc(g_e)|_b = 0$, which contributes nothing, for any
+block-centred direction of norm $Q_b^{1/2}$ (the zero vector if $Q_b = 0$).
+For (ii), $d_{2,e}(\delta) = \tfrac12\big(\delta^{\top}H_e\delta - \Eperm\,\delta_\pi^{\top}H_e\delta_\pi\big)
+= \tfrac12\delta^{\top}(H_e-\overline H_e)\delta$, and $\delta = C_B\delta$ on
+$U$. Permutations within blocks commute with $C_B$; the average
+$\Eperm R_\pi^{\top}MR_\pi$ has constant entries in each off-diagonal block,
+which $C_B$ annihilates, and the form $\alpha I+\beta\mathbf{1}\mathbf{1}^{\top}$
+in each diagonal block, on which the centring acts as $\alpha C_b$; the
+trace of the centred block is invariant under the average, which gives
+$\kappa_{e,b}$. The bound is the Rayleigh quotient on $U$ with
+$\lVert\delta\rVert_2^2 = Q_{\mathrm{tot}}$. For the sample version, the
+quadratic-form identity and the Rayleigh argument apply to the
+sample-averaged matrix.
+\end{proof}
+
+Since $\Hank{0} = \sum_jw_j$ is invariant under every permutation of the
+weights, its contribution to the drift vanishes identically, in every
+order; in $\widehat H_e$ one may replace $H_e$ by
+$H_e-\Omega^{(0)}_0 = 2\big(\Omega^{(1)}_{e-1}-\Omega^{(0)}_{e-1}\big)-\big(\Omega^{(0)}_e-\Omega^{(0)}_{e-1}\big)$.
+
+\begin{remark}[Hessian increments; PROVED]
+Within one Hankel family $\mathcal{P}_n = \mathcal{P}_{n-1}+uu^{\top}$ with
+$\lVert u\rVert_2 = 1$ and $\mathcal{P}_{n-1}u = 0$. With $q_n = u\circ u$, the
+leverage increments $\ell_n-\ell_{n-1}$, and $D_u = \operatorname{diag}(u)$,
+\[
+\Omega_n-\Omega_{n-1} = \operatorname{diag}(q_n)-2D_u\mathcal{P}_{n-1}D_u-q_nq_n^{\top},
+\qquad
+\big|x^{\top}(\Omega_n-\Omega_{n-1})x\big|\le\sum_jq_{n,j}x_j^2-\Big(\sum_jq_{n,j}x_j\Big)^2 ;
+\]
+the increment in general has rank larger than one. Indeed, with
+$\mu = q_n^{\top}x$ and $y = D_u(x-\mu\mathbf{1})$ the form equals
+$\lVert y\rVert_2^2-2\lVert\mathcal{P}_{n-1}y\rVert_2^2$, which lies between
+$-\lVert y\rVert_2^2$ and $\lVert y\rVert_2^2$, and $\lVert y\rVert_2^2$ is the
+variance on the right. This controls the cancellation between neighbouring
+degrees of one family; the difference between the shifted and the
+unshifted family is not controlled by it.
+\end{remark}
+
+\emph{Certification.} Lemma~\ref{lem:third}, Proposition~\ref{prop:A}
+and Corollaries~\ref{cor:seed} and~\ref{cor:lev} are certified in exact rational arithmetic
+at $N = 6$, $B = 3$, against a symbolic derivative and against a string
+route that never forms a Hankel determinant; every reported difference is
+exactly zero, and negative probes fail as they must. The details are
+in \S\,\ref{sec:methods}.
+
+\subsection{Closure at small amplitude}
+\label{sec:closure}
+
+The accuracy of the expansion at the amplitudes of the case study is a
+numerical question. We use the field of window III with local
+log-spacing weights (\S\,\ref{sec:case}), whose block means vanish so
+that the base point is the uniform string, the same $32$ permutations
+$S$ throughout, and the sampled drift at the cut, $D^{(S)}_{424}$, for
+the scaled fields $t\delta$. Corollary~\ref{cor:seed} gives the
+polynomial through third order for exactly these permutations, with
+sample means in all three orders; its first-order offset
+$-g_{424}\cdot\bar\delta_S$ is $+0.0213$, about ten percent of the
+measured drift, and its cubic coefficient is $-0.0214$ against $-0.0121$
+for the exact permutation mean (VERIFIED-NUM):
+
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$t$ & polynomial, orders 1--3 & measured & difference \\
+\midrule
+$0.3$ & $-0.040167$ & $-0.03970$ & $+0.000472$ \\
+$0.6$ & $-0.108298$ & $-0.10155$ & $+0.006743$ \\
+$1.0$ & $-0.248633$ & $-0.20730$ & $+0.041329$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At $t = 0.3$ the polynomial closes to $5\cdot10^{-4}$, about one percent of
+the drift. The Taylor coefficients through third order are exact. At the
+amplitudes studied here, the discrepancy from the corresponding Taylor
+polynomial is measured numerically: $0.0067$ at $t = 0.6$ and $0.041$ at
+$t = 1$, where the fluctuation has standard deviation $1.02$ and the
+polynomial through second order misses by only $0.020$; no convergence
+claim at $t = 1$ is made (Fig.~\ref{fig:closure}).
+
+\iffigures
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/fig1_closure.pdf}
+\caption{Closure of the expansion at the cut ($e = 424$) on window III
+with local log-spacing weights, for the scaled fields $t\delta$ and the
+same $32$ permutations throughout. Left: the sampled drift measured at
+$t = 0.3$, $0.6$, $1$ against the prediction of
+Corollary~\ref{cor:seed} (sample means in all orders) through orders
+one, two and three. Right: the
+residual, measured minus third-order prediction.}
+\label{fig:closure}
+\end{figure}
+\fi
+
+\subsection{Three weight fields}
+\label{sec:worlds}
+
+Proposition~\ref{prop:A} is applied to three weight fields from the
+zeros (\S\,\ref{sec:case}): window III with local log-spacing and with
+reciprocal squared-derivative weights, and window IV with local
+log-spacing weights. For the reciprocal squared-derivative weights the
+block means do not vanish and the expansion point is the block-mean
+string, whose leverages and kernels enter. The fluctuation has standard
+deviation $1.02$--$1.05$ in all three cases. Profile correlations over
+$e = 1,\dots,424$ between the measured sampled drift and the expansion,
+and the levels at the cut (VERIFIED-NUM):
+
+\begin{center}
+\footnotesize
+\begin{tabular}{lccccccc}
+\toprule
+ & & \multicolumn{3}{c}{profile correlation} & \multicolumn{3}{c}{level at the cut} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+field & $\sigma(\delta)$ & ord.\ 2 & ord.\ 3 & ord.\ 3, sample & measured & ord.\ 3, sample & offset \\
+\midrule
+III, local log-spacing & $1.024$ & $0.9753$ & $0.9811$ & $0.9852$ & $-0.2073$ & $-0.2486$ & $+0.0213$ \\
+III, recipr.\ sq.-derivative & $1.040$ & $0.9775$ & $0.9829$ & $0.9865$ & $-0.2149$ & $-0.2577$ & $+0.0233$ \\
+IV, local log-spacing & $1.050$ & $0.9772$ & $0.9861$ & $0.9889$ & $-0.2162$ & $-0.2393$ & $-0.0127$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+``Order 2'' and ``order 3'' use the exact permutation means of
+Proposition~\ref{prop:A}, ``order 3, sample'' the full polynomial of
+Corollary~\ref{cor:seed} for the $32$ sampled permutations; the offset is
+$-g_{424}\cdot\bar\delta_S$. The first order alone correlates at $0.85$
+and reaches half the level: the kernel-square term is essential. The
+second order reproduces the profile at $0.975$--$0.978$ on all three
+fields, the full third-order sample polynomial at $0.985$--$0.989$; the
+level at the cut is reproduced to $11$--$20$ percent, with a remainder
+whose size depends on the field; the profiles are plotted in the
+repository. The bounds of Corollary~\ref{cor:lev} hold on all three fields
+for every $e = 1,\dots,424$ (VERIFIED-NUM). The first-order bound exceeds
+$|d_{1,424}|$ by factors $8.0$, $8.0$ and $11.6$. The matrix evaluation
+$\tfrac12\delta^{\top}\widehat H_e\delta$ agrees with the exact-permutation
+evaluation of $d_{2,e}$ to a relative $\ell_\infty$ error of about
+$6\cdot10^{-13}$ over $e = 1,\dots,424$. The operator-norm bound exceeds
+$|d_{2,e}|$ by a factor of about $84$ in the
+median over $e$ (minimum about $19$; $45$, $45$ and $84$ at the cut);
+larger ratios occur only near sign changes of $d_{2,e}$. Bounding the four
+Hankel families of the telescope separately by the sandwich of (i) would
+exceed the same coefficients by three orders of magnitude: the operator
+norm of $\widehat H_e$ captures the cancellation in the telescope. Optimal
+constants are Open Problem~\ref{op:stab}.
+
+% ============================================================
+\section{Case study: the Riemann zeros}
+\label{sec:case}
+
+\subsection{The measure class as declared input}
+\label{sec:input}
+
+Let $\gamma_1<\gamma_2<\cdots$ be the ordinates of the non-trivial zeros
+$\rho_j = \tfrac12+i\gamma_j$ of the Riemann zeta function, computed and
+cached to $45$ digits. A window is a set of $N = 500$ consecutive
+ordinates $\gamma_{j_0+1},\dots,\gamma_{j_0+N}$, with $K = 25$ buffer
+ordinates on each side that enter only the local field below; the nodes
+are $\lambda_j = (\gamma_j/\gamma_{j_0+N})^2\in(0,1]$. Window IV was
+opened exactly once, after the designs of
+\S\S\,\ref{sec:class}--\ref{sec:blind} and \S\,\ref{sec:direct} had been
+fixed and hashed (\S\,\ref{sec:methods}). Two weight fields are studied.
+
+\emph{Reciprocal squared-derivative weights.} $w_j\propto1/|\zeta'(\rho_j)|^2$,
+normalized to $\sum_jw_j = 1$, with $\eta_j = \log w_j$ (block-centred,
+$\eta = \bc(\log w)$, wherever a correlation is taken). Negative moments
+of $\zeta'$ at the zeros are an active subject \cite{BGM,BFM,HPC}; nothing
+about them is assumed. The weights are an input list, consumed and not
+explained.
+
+\emph{Local log-spacing field.} For $j$ in the window,
+\begin{equation}
+\label{eq:nuhat}
+\nuhat_j = -2\,\bc\Big(\sum_{0<|d|\le K}\log|\gamma_j-\gamma_{j+d}|\Big),
+\qquad
+w_j\propto e^{\nuhat_j},
+\end{equation}
+with $\bc$ the centring within blocks of $B = 25$ consecutive indices.
+The field uses ordinates only; no value of $\zeta'$ enters it. It is
+motivated by the Hadamard product \cite[\S\,2.12]{Titchmarsh} and the hybrid
+Euler--Hadamard product \cite{GHK}, in which $\log|\zeta'(\rho_j)|$ is a sum
+of $\log|\gamma_j-\gamma_k|$ plus smooth terms; no approximation theorem is
+claimed. Measured: $\corr(\eta,\nuhat) = 0.996$ on window III and
+$0.99805$ on window IV, with regression slopes $1.012$ and $1.020$
+(VERIFIED-NUM; the value on window IV lies in the preregistered band
+$[0.977,1.000]$); the string of one field predicts the string of the other
+(\S\,\ref{sec:blind}).
+
+\emph{Drift score.} For a weight field and the fixed sample $S$ of $32$
+block permutations let $d = \operatorname{std}_{1\le e<425}D^{(S)}_e$ be
+the amplitude of the sampled drift profile and $d_s$ the same amplitude
+for the $s$-th permuted field against the remaining $31$ (leave-one-out
+null); the score is $z = (d-\operatorname{mean}_sd_s)/\operatorname{std}_sd_s$.
+Being a standard deviation over $e$, $d$ is insensitive to the additive
+constant by which the two gauges of \cite{SatzI} differ, so $z$ is
+gauge-invariant, as is the telescope level $D^{(S)}_{424}$ used above.
+On window III the reciprocal squared-derivative weights give $z = 14.62$
+with all $32$ permuted fields below the actual one, and the local field
+$z = 13.89$; on window IV the local field gives $z = 21.1454$ and the
+reciprocal squared-derivative weights $z = 20.81$ (VERIFIED-NUM). The
+standardized drift is large, exceeding all sampled permutations; the
+question is what it measures.
+
+\subsection{The class tests, read through Proposition~\ref{prop:A}}
+\label{sec:class}
+
+Proposition~\ref{prop:A} describes the drift of one measure against its
+own block permutations; it makes no statement about a different set of
+nodes. The permutation null asks whether the pairing of nodes and weights
+matters at all, and it does (\S\,\ref{sec:input}). Whether the zeros
+drift more than other spectra with comparable weight fields is a
+different, empirical question, which the preregistered class tests put to
+variance-matched random-matrix control worlds. The proposition motivates
+the comparison---through second order the drift is governed by fixed
+forms of the fluctuation---but does not imply its outcome: the kernels
+depend on the nodes, which differ between the zeros and the controls;
+matching the variance fixes neither the pair products nor the covariance
+of the fields; and the score $z$, a standardized amplitude of the whole
+profile, is not a fixed quadratic form.
+
+\emph{Design.} $32$ control worlds are drawn from the tridiagonal
+$\beta = 2$ model of Dumitriu and Edelman \cite{DE} of size $3000$; their
+central $550$ eigenvalues are unfolded and mapped by the inverse smooth
+counting function of the zeros to the height of the window. The field
+\eqref{eq:nuhat}, rescaled to the standard deviation of the zeros' field
+(variance matching), the block structure, the $32$ permutations, the
+string reconstruction and the score $z$ are identical on the zeros and
+on the controls. The excess is
+$A = (z_\zeta - \operatorname{mean}z_{\mathrm{GUE}})/\operatorname{std}z_{\mathrm{GUE}}$;
+the preregistered criterion for an excess beyond the class was $A\ge3$
+together with $z_\zeta$ above all $32$ controls on window III, and the
+two-sided version ($|A|\ge3$, $z_\zeta$ outside all $32$) on window IV,
+with the expectation ``inside, at the lower edge''.
+
+\emph{Outcome (PREREGISTERED, decided twice).} Window III:
+$z_\zeta = 13.89$ against $21.88\pm4.37$, $A = -1.83$; the zeros exceed
+$2$ of $32$ controls. Window IV: $z_\zeta = 21.1454$ against
+$22.0038\pm5.1785$, $A = -0.17$ with the analytic unfolding (primary) and
+$-0.22$ with a polynomial unfolding, rank between $15$ and $17$ of $32$.
+Both decisions are ``inside the class''; the expected lower edge on
+window IV was not met and is reported as descriptive. The comparison
+does not explain the outcome. It records that the controls, matched in
+variance but not in covariance, drift if anything more strongly, and that
+their fields differ from the zeros' field in short-range covariance: the
+within-block lag-one autocorrelation is $0.436$ for the zeros on window IV
+against $0.778\pm0.028$ for the controls (VERIFIED-NUM), the stiffness
+that \S\,\ref{sec:bls} measures directly. No monotone relation between
+covariance and drift is claimed.
+
+\subsection{The local field against the prime-sum prediction}
+\label{sec:bls}
+
+Up to a known linearization, $\nuhat$ is a fixed linear filter of the
+fluctuations of the unfolded spacings $s_i = \bar N(\gamma_{i+1})-\bar N(\gamma_i)$:
+\begin{equation}
+\label{eq:lin}
+\nuhat^{\mathrm{lin}}_j = 4K\,\bc\big(\log\bar\rho(\gamma_j)\big)
+ - 2\,\bc\Big(\sum_{m=1}^{K}h_m\big((s_{j-m}-1)+(s_{j+m-1}-1)\big)\Big),
+\qquad h_m = \sum_{d=m}^{K}\frac1d ,
+\end{equation}
+with $\bar N$, $\bar\rho$ the smooth counting function and density. On
+window III the linearization misses the within-block autocovariance
+$R(k) = \operatorname{mean}(\nuhat_j\nuhat_{j+k})$, $k = 1,\dots,10$, by
+$24$ percent, a known systematic error from the logarithm of small
+spacings. Given the spacing autocovariance $C(n)$, the autocovariance of
+$\nuhat^{\mathrm{lin}}$ follows exactly from \eqref{eq:lin}, so the
+shape of $\nuhat$ is predicted once $C(n)$ is.
+
+For $C(n)$ we use the formula of Bohigas, Leboeuf and S\'anchez
+\cite{BLS}: the spacing autocovariance is the second difference of the
+number variance, decomposed into a random-matrix part, taken here from
+the exact number variance of the ensemble, and prime parts read for the
+zeros through their dictionary (period $\to\log p$, stability
+$\to p^r$, Heisenberg time $\to\log(t/2\pi)$), a sum over prime powers
+$p^r\le t/2\pi$ at the heights of the window.\footnote{In the numbering
+of arXiv:nlin/0012049: the ``$1/6$'' relation (2.5) and the
+random-matrix part (2.6)--(2.7); the decomposition
+$C(n) = C_{\mathrm{rm}}(n)+C_{\mathrm{po}}(n)+C_*(n)$ of (2.28)--(2.29) with
+footnote~2, derived for generic periodic orbits with the truncation
+$r\tau_p<\tau^*$ and read for the zeros through their Table~I; (3.1) is
+the untruncated prime-sum form. We implement (2.28)--(2.29).} The
+truncation time is set to $\tau^* = 1$, the edge of the regime
+$\tau_{\min}\ll\tau^*\ll1$ in which the formula is derived; we treat this
+as a choice validated on consumed data, not as a formula in its regime:
+on window III the root-mean-square difference between the empirical
+spacing autocovariance ($549$ spacings, $n = 1,\dots,30$) and the
+prediction is $0.0051$, against $0.0189$ for the random-matrix part
+alone, with correlation $0.983$, and $\tau^* = 0.5$, $0.75$, $1$ give
+nearly identical curves (VERIFIED-NUM). The prime period is visible
+directly in the periodogram of the spacings, $8.08$ levels for $p = 2$ on
+window III against $8.076$ predicted, the oscillation observed by Odlyzko
+\cite{Odlyzko}.
+
+\emph{Prediction, frozen.} Before window IV was opened, the curves
+$R_{\mathrm{prim}}(k)$ and $R_{\mathrm{GUE}}(k)$, $k = 0,\dots,10$, were
+computed from \eqref{eq:lin} at the smooth heights
+$\bar t_j = \bar N^{-1}(j-\tfrac12)$, $j = 1531,\dots,2030$
+($2014.72\le\bar t_j\le2546.84$), with the primes $p^r\le t/2\pi$ and the
+exact number variance of the ensemble as the only inputs---no zero enters
+the prediction---and stored with their hash. They predict the normalized
+shapes $\rho(k) = R(k)/R(0)$, with $\rho_{\mathrm{prim}}(1) = 0.475$
+against $\rho_{\mathrm{GUE}}(1) = 0.810$, and the saturation
+$R(0) = \Var\nuhat$: $0.939$ for the prime sum against $4.092$ for the
+ensemble, a ratio of $4.36$ with no free parameter. This ratio is Berry's
+saturation \cite{Berry1988} in the present coordinates: the spacings of
+the zeros are anticorrelated beyond the prime scale, so a sum over $2K$
+neighbours has a much smaller variance than for the ensemble. The
+measured ratio of the controls' variance to the zeros' variance was
+$4.39$ on window III ($\Var\nuhat_\zeta = 1.0485$ against a control mean
+of $4.602$) and is $4.176$ on window IV (VERIFIED-NUM).
+
+\emph{Criteria, fixed.} With
+$d_{\mathrm{prim}} = \lVert\rho-\rho_{\mathrm{prim}}\rVert_2$ and
+$d_{\mathrm{GUE}} = \lVert\rho-\rho_{\mathrm{GUE}}\rVert_2$ over
+$k = 1,\dots,10$, the prediction ``hits'' if
+$d_{\mathrm{prim}}<d_{\mathrm{GUE}}$, $d_{\mathrm{prim}}$ lies below the
+minimum over the $32$ control worlds of window IV, and
+$d_{\mathrm{prim}}\le0.84$, twice the largest value on the consumed
+windows ($0.418$, $0.384$); the saturation is ``as predicted'' if
+$\Var\nuhat<1.96$, the geometric midpoint between $0.939$ and $4.092$.
+
+\emph{Outcome (PREREGISTERED, hits).} On window IV
+$d_{\mathrm{prim}} = 0.3653$, $d_{\mathrm{GUE}} = 1.4547$, and the
+minimum over the $32$ controls is $1.4961$: all three conditions hold,
+by factors of $4.0$, $4.1$ and $2.3$ respectively. $\Var\nuhat = 1.103$,
+below $1.96$ and $0.16$ above the prime-sum value on the logarithmic
+scale that spans $1.47$ to the ensemble. The prime period moved as
+predicted: the periodogram peak of window IV sits at $8.503$ levels
+against a predicted $8.502$. Against $200$ amplitude-adjusted Fourier
+surrogates of the spacing sequence \cite{SchreiberSchmitz} the actual
+$d_{\mathrm{prim}}$ lies at the $24$ percent point, a band reported, not
+used as a criterion. Fig.~\ref{fig:rho}
+shows the measured shape against the two frozen predictions.
+
+\iffigures
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.5\linewidth]{figures/fig3_rho.pdf}
+\caption{Normalized within-block autocorrelation $\rho(k)$,
+$k = 1,\dots,10$, of the local log-spacing field on window IV (red)
+against the prime-sum prediction (black, frozen before the window was
+opened) and the random-matrix prediction (grey).}
+\label{fig:rho}
+\end{figure}
+\fi
+
+\emph{Two honest notes.} First, the preregistration attached a Holm
+clause \cite{Holm} to the class tests but specified neither the level
+$\alpha$ nor the construction of the $p$-values, a design error. Under a
+Gaussian convention the shape test passes with $p\approx3\cdot10^{-29}$;
+under an exact rank convention with $32$ control worlds the smallest
+attainable $p$ is $1/33>0.025$, so the clause could never be met with
+this design. The decision ``hits'' stands by the preregistered
+three-condition rule; both conventions are reported, none was chosen
+after data contact. Second, the random-matrix part of \cite{BLS} is itself
+an approximation; the exact autocovariance of the spacings is given by
+Riser, Tian and Kanzieper \cite{RTK}; the ``$1/6$'' relation has been
+revisited recently, and a sum rule for the spacing autocovariances has
+been derived, by Tian, Riser and Kanzieper \cite{OneSixth}. As a
+robustness check, the $32$ empirical control worlds of the class test
+give $\Var s = 0.183\pm0.012$ and $C(1) = -0.058\pm0.008$ against the
+reference values $0.1775$ and $-0.0530$ used above, within the noise of
+unfolding $549$ spacings. This is an empirical plausibility check, not a
+control of the filtered reference, to which all lags contribute; the
+preregistered decision against the fixed bound $1.96$ stands as made.
+
+\subsection{Blind prediction and the interlacing observable}
+\label{sec:blind}
+
+\emph{Blind prediction (PREREGISTERED, confirmed).} Since the two weight
+fields agree at correlation $0.996$, the field
+$w^{\mathrm{pred}}_j\propto(\log(\gamma_j/2\pi))^{-2}e^{\nuhat_j}$---the
+local field times the smooth trend of the weights, with no fitted
+parameter and no value of $\zeta'$---predicts the drift profile of the
+reciprocal squared-derivative weights. Both fields pass through the same
+permutation pipeline; the gauge-invariant ratio
+$D^{\mathrm{pred}}_{424}/D^{\mathrm{meas}}_{424}$ was $1.001$ on window II
+with profile correlation $0.987$, and on window IV it is $0.971$ with
+profile correlation $0.9991$, inside the preregistered bands
+$[0.85,1.15]$ and $\ge0.970$.
+
+\emph{Interlacing observable (PREREGISTERED, confirmed).} The zeros
+$\mu_j$ of the Weyl function $W(z) = \sum_jw_j/(\lambda_j-z)$ are the
+eigenvalues of the Jacobi matrix with its first row and column removed;
+they interlace, $\lambda_j<\mu_j<\lambda_{j+1}$, and the positions
+$\theta_j = (\mu_j-\lambda_j)/(\lambda_{j+1}-\lambda_j)\in(0,1)$ are
+bounded and free of the heavy tails of the weights. For the reciprocal
+squared-derivative weights the correlation between
+$\bc(\operatorname{logit}\theta_j)$ and $\bc(\log(w_{j+1}/w_j))$ over the
+$499$ gaps of the window is $-0.77$ on window III and $-0.7667$ on window
+IV, inside the preregistered band $[-0.92,-0.62]$. With the actual
+weights the $\theta_j$ encode the local weight gradient in a bounded
+coordinate; boundedness and the equal-weight case are exact.
+
+\begin{lemma}[Finite second spectrum; PROVED]
+\label{lem:second}
+(i) For arbitrary positive weights, $W_N(z) = \sum_jw_j/(\lambda_j-z)$ has
+exactly one zero $\mu_j$ in each gap $(\lambda_j,\lambda_{j+1})$, so
+$\theta_j\in(0,1)$. (ii) For equal weights, normalized to
+$W_N(z) = \sum_j1/(\lambda_j-z)$, one has $W_N(z) = -p_N'(z)/p_N(z)$ with
+$p_N(z) = \prod_j(z-\lambda_j)$, so the $\mu_j$ are the zeros of $p_N'$.
+For the even ordinate polynomial $P_N(t) = \prod_j(1-t^2/\gamma_j^2)$,
+$\gamma_j = \gamma_{\max}\sqrt{\lambda_j}$, the corresponding positive
+stationary points are $t_j = \gamma_{\max}\sqrt{\mu_j}$; the stationary
+point $t = 0$ does not belong to the second spectrum.
+\end{lemma}
+
+\begin{proof}
+(i) Between adjacent poles $W_N'(x) = \sum_jw_j/(\lambda_j-x)^2>0$, and $W_N$
+tends to $-\infty$ to the right of $\lambda_j$ and to $+\infty$ to the left
+of $\lambda_{j+1}$; each gap therefore contains exactly one zero, and these
+$N-1$ zeros exhaust those of the numerator polynomial, of degree $N-1$.
+(ii) $p_N'/p_N = \sum_j1/(z-\lambda_j) = -W_N$. With
+$z = t^2/\gamma_{\max}^2$, $P_N(t) = (-1)^Np_N(z)/\prod_j\lambda_j$, so
+$P_N'(t) = (-1)^N(2t/\gamma_{\max}^2)\,p_N'(z)/\prod_j\lambda_j$, which
+vanishes for $t>0$ exactly when $z$ is a zero of $p_N'$.
+\end{proof}
+
+The lemma is finite and unconditional. $P_N$ is the truncation to the
+window of the Hadamard product of the completed zeta function $\xi$; write
+$\Xi(t) = \xi(\tfrac12+it)$. The stationary points $t^{\Xi}_j$ of $\Xi$ in
+the gaps of window III, located by bisection of
+$\Xi'/\Xi(t) = -\operatorname{Im}\,\xi'/\xi(\tfrac12+it)$ between the zeros
+$\#1200$ and $\#1220$ ($20$ gaps), are compared with
+$t_j = \gamma_{\max}\sqrt{\mu_j}$. The deviation
+$(t^{\Xi}_j-t_j)/(\gamma_{j+1}-\gamma_j)$, in units of the local gap, has
+mean $-0.064$ and standard deviation $0.016$ over the $20$ gaps: the
+stationary points lie below $t_j$ by about six percent of the gap, a
+coherent far-field effect of the truncation to one window (VERIFIED-NUM).
+No global identification with the logarithmic derivative of the completed
+zeta function is claimed.
+
+\emph{Prime-sum correlation (VERIFIED-NUM, confirmed).} The field
+\[
+(\nuprim)_j = -2\,\bc\Big(\sum_{p^k\le200}\frac{\cos(\gamma_j\log p^k)}{k\,p^{k/2}}\Big),
+\]
+minus twice the block-centred real part of the truncated Dirichlet
+series of $\log\zeta$ at $\tfrac12+i\gamma_j$, is our construction and
+not a theorem; the explicit formula in its Weil form \cite{IK} is the
+reason to expect it to track the weights, and no identity between
+$\nuprim$ and $\log|\zeta'|$ is claimed. Its correlation with $\eta$ is
+$0.917$ on window III and $0.92583$ on window IV, inside the preregistered
+band $[0.896,0.938]$. What the correlation does not show is the subject
+of the next section.
+
+% ============================================================
+\section{Limits}
+\label{sec:limits}
+
+\subsection{The direct channel is falsified}
+\label{sec:direct}
+
+Does the prime-sum field reach the weights through a channel of its own,
+beyond what the local field already carries? The test is a partial
+regression: the increase $\Delta R^2$ of the coefficient of determination
+when $\nuprim$ is added to a regression of $\eta$ on $\nuhat$, compared
+with $200$ fake fields in which the amplitudes $1/(k\,p^{k/2})$ are kept
+but the frequencies $\log p^k$ are replaced by frequencies drawn uniformly
+in $[\log2,\log200]$. On windows I--III the actual frequencies rank
+first among the $201$, and the preregistered criterion for window IV was
+that they do so again.
+
+\emph{Outcome (FALSIFIED on window IV).} The preregistered rank criterion
+for an additional linear prime contribution fails: the actual frequencies
+rank $120$ of $201$, and $119$ of the $200$ fake sets explain at least as
+much of the residual as the primes. Across the investigated windows, the
+measured incremental $R^2$ decreases strongly, in order of height
+$\Delta R^2 = 0.602$, $2.1\cdot10^{-3}$,
+$1.95\cdot10^{-4}$ and $1.3\cdot10^{-6}$, while the correlation between the
+weights and the local field rises from $0.49$ on window I to $0.998$ on
+window IV. The test measures the additional linear explanatory
+contribution of the fixed prime-sum field relative to the local field and
+to the fixed fake frequencies; on window IV that contribution is below
+what random frequencies achieve. The correlation part of the same preregistered item,
+$\corr(\eta,\nuprim) = 0.92583$ inside its band, was confirmed; the rank
+part was not. The criterion was not adjusted after the margin on window
+III had been noted as small before the opening; with the fake sets of
+this test that margin is a factor $2.19$ over the largest fake.
+
+The falsified statement concerns this additional contribution to the
+weights, not the primes in the zeros: the prime-sum prediction of
+\S\,\ref{sec:bls} was met on the same window. This finite-window result
+does not establish the absence of other prime-dependent contributions or
+an asymptotic vanishing law.
+
+\subsection{Instrument confirmed: not achieved}
+\label{sec:notachieved}
+
+The preregistration defined ``instrument confirmed'' as the confirmation
+of all four items of its first group: the local-field correlation, the
+prime-sum correlation with its rank criterion, the blind prediction, and
+the interlacing observable. Three of the four were confirmed on window
+IV; the rank criterion of the second failed. By the preregistered rule
+the instrument is not confirmed, and this paper does not describe it as
+confirmed. The failure is informative rather than accidental---the
+numerical trend is monotone across four windows---and it is the reason the
+class tests of \S\,\ref{sec:class} and the prime-sum test of
+\S\,\ref{sec:bls}, not the direct channel, are the results of the case
+study.
+
+\subsection{What the string cannot see}
+\label{sec:cannot}
+
+Proposition~\ref{prop:A} is also a limit. Through third order the drift
+is a fixed polynomial in the block-centred fluctuation, with coefficients
+built from kernels that depend only on the nodes and the block means: a
+linear form, a quadratic form of the pair products and a cubic form.
+Within this order it cannot distinguish two fluctuations on which the
+three forms agree, and it carries no information about the nodes beyond
+what the kernels encode.
+
+Two further limits are inherited. The symmetry barrier proved in the
+author's operator series \cite{Paper9} for even observables of that
+series is respected here as a rule and not extended: no observable of this
+paper is used to infer the location of a zero (\S\,\ref{sec:nocirc}).
+And the heights are modest: every window lies below ordinate $2550$, with
+$500$ zeros each; the saturation ratio, the prime period and the
+direct-channel residual all move with the height, and large heights would
+require windows at the scale of the published million-zero computations
+(for finite-size corrections there see \cite{Nishigaki2024,Nishigaki2026}).
+
+\subsection{An open specification}
+\label{sec:holm}
+
+The Holm clause of the preregistration (\S\,\ref{sec:bls}) remains an open
+item of the design, not a result: an exact rank $p$ with $n$ control worlds
+is bounded below by $1/(n+1)$, so a Holm step at $\alpha = 0.05$ over two
+tests needs at least $39$ controls when rejection includes equality at
+the Holm threshold ($40$ under the strict inequality), and a future design fixes the level
+and the $p$-value construction in advance.
+
+% ============================================================
+\section{Outlook}
+\label{sec:outlook}
+
+\emph{The prime string and the Toda flow.} For $X<\infty$ the measure
+\[
+\nu_{P,X} = \sum_{\substack{2\le n\le X\\ \Lambda(n)>0}}\frac{\Lambda(n)}{\sqrt n}\,\delta_{\log n}
+\]
+is, after normalization, a finite Stieltjes measure of the class of this
+paper, with the prime powers as atoms; without the cut,
+$\int d\nu/(1+\lambda) = \infty$. For the spectral Toda flow
+$w_j(\tau) = w_j(0)e^{\tau\lambda_j}/\sum_kw_k(0)e^{\tau\lambda_k}$ one has
+$\dot\eta_j = \lambda_j-\sum_kw_k(\tau)\lambda_k$, and since
+$\sum_j(g_e)_j = 0$ by the leverage sum rules,
+\[
+\frac{d}{d\tau}\Lmass{e} = \sum_j(g_e)_j\lambda_j = \sum_j(g_e)_j\log n_j
+\qquad\text{(PROVED)},
+\]
+and likewise for $\Llen{e}$ with its gradient. This is the chain rule, not
+a deeper statement; a Toda convention with a factor two is a rescaling of
+time. In the coefficients of the Stieltjes continued fraction the
+velocities are explicit; we record this assembly of classical facts.
+
+\begin{proposition}[Toda velocities in continued-fraction coefficients; PROVED]
+\label{prop:toda}
+Let $\nu\in\mathcal{S}_N$, let $c_1,\dots,c_{2N-1}>0$ be the coefficients of
+its Stieltjes continued fraction \cite{SatzI}, so that $\alpha_0 = c_1$,
+$\alpha_r = c_{2r}+c_{2r+1}$ and $\beta_r = c_{2r-1}c_{2r}$, set
+$c_0 = c_{2N} = 0$, and let $w_j(\tau)\propto w_j(0)e^{\tau\lambda_j}$. Then for
+$1\le e\le N-1$
+\[
+\frac{d}{d\tau}\Lmass{e} = \sum_j(g_e)_j\lambda_j = c_1+c_{2e}-c_{2e+1},
+\qquad
+\frac{d}{d\tau}\Llen{e} = \sum_j\big(\nabla_\eta\Llen{e}\big)_j\lambda_j = c_2-c_1+c_{2e+1}-c_{2e+2}.
+\]
+\end{proposition}
+
+\begin{proof}
+By the scale invariance of the telescopes the unnormalized flow
+$w_je^{\tau\lambda_j}$ may be used. Then
+$\partial_\tau\log\Hank{n} = \operatorname{tr}(\Gamma_n^{-1}\partial_\tau\Gamma_n)$ is
+the trace of multiplication by $\lambda$ compressed to the polynomials of
+degree at most $n$, that is $\sum_{r=0}^{n}\alpha_r$. Write the Jacobi matrix
+as $J = R_c^{\top}R_c$ with $R_c$ upper bidiagonal, $(R_c)_{rr} = \sqrt{c_{2r+1}}$ and
+$(R_c)_{r,r+1} = \sqrt{c_{2r+2}}$. The Jacobi matrix of $\lambda\,d\nu$ is
+$R_cR_c^{\top}$: if $v_j$ is a normalized eigenvector of $J$, then
+$R_cv_j/\sqrt{\lambda_j}$ is one of $R_cR_c^{\top}$ with first component
+$\sqrt{\lambda_j/c_1}\,(v_j)_0$, so the spectral weights become proportional
+to $\lambda_jw_j$. Its diagonal is $c_{2r+1}+c_{2r+2}$, hence
+$\partial_\tau\log\Hankp{n} = \sum_{r=0}^{n}(c_{2r+1}+c_{2r+2})$. Inserting both
+into the four-term mass telescope \eqref{eq:tele} and the five-term length
+telescope and cancelling gives the identities; the leverage expressions
+are the chain rule above. In this time normalization the flow on $J$ is
+\[
+\dot J = [(J_+-J_-)/2,\,J],
+\]
+with $J_\pm$ the strictly upper and lower triangular parts. In Jacobi
+variables,
+\[
+\begin{aligned}
+\dot\alpha_0 &= \beta_1,\\
+\dot\alpha_r &= \beta_{r+1}-\beta_r &&(1\le r\le N-2),\\
+\dot\alpha_{N-1} &= -\beta_{N-1},\\
+\dot\beta_r &= \beta_r(\alpha_r-\alpha_{r-1}) &&(1\le r\le N-1).
+\end{aligned}
+\]
+\end{proof}
+
+In string coordinates
+$c_{2r} = 1/(m_rl_{r-1})$ $(1\le r\le N-1)$ and
+$c_{2r+1} = 1/(m_rl_r)$ $(0\le r\le N-1)$, both gauge-invariant, so that
+\[
+\frac{d}{d\tau}\log\frac{m_e}{m_0} = \frac{1}{m_0l_0}+\frac{1}{m_e}\Big(\frac{1}{l_{e-1}}-\frac{1}{l_e}\Big):
+\]
+the Toda velocity of the mass telescope is the end stiffness plus the
+spring imbalance at the mass $e$.
+
+The moment problem of local factors of Connes, Consani and
+Moscovici \cite{CCM}, where the Jacobi coefficients deform as primes are
+added, is the nearest published work on prime-indexed Jacobi data. No
+measurement is proposed: the string of the primes is a candidate for
+identities, not for signals.
+
+\emph{The archimedean string.} The smooth density of the zeros, the
+derivative of their smooth counting function, defines a continuous Krein
+string of its own; Suzuki's construction of Weil's quadratic form through
+the screw function \cite{Suzuki2025,Suzuki2026} works with the analytic
+side of the same picture, and any relation to the atomic strings of this
+paper is a question for that framework. More than two thirds of the zeros
+of $\zeta$ have recently been shown, unconditionally, to be simple and on
+the critical line \cite{AF26,Lam26}, in \cite{AF26} through a rank--trace
+inequality applied to a finite compression of Weil's Hermitian form;
+Krein strings do not enter that argument, and whether the leverage
+calculus of \cite{SatzI} has a use for such compressions is not pursued
+here.
+
+\emph{Three maps.} The author's operator series \cite{Paper9} works
+with the same zeros at the other end of an explicit prime--zero pairing,
+in a frequency-locked structure of Gram type. The present paper imports
+one statement from it, the symmetry barrier of \S\,\ref{sec:cannot},
+and no operator; it builds no bridge between the pairing weights of that
+series and the string weights of this paper.
+
+% ============================================================
+\section{Open Problems}
+\label{sec:open}
+
+\begin{openproblem}[Sharp stability constants]
+\label{op:stab}
+Corollary~\ref{cor:lev} gives the supremum of the first drift coefficient
+at given block moments and a bound for the second that is sharp at fixed
+total second moment; the remark after it controls the Hessian increments
+between neighbouring degrees of one family. Open are the optimal bound for
+the second coefficient at individually fixed block moments, the third
+coefficient, and the remainder at amplitude $O(1)$---for instance through
+the rank-one updates of the projections $\mathcal{P}_n-\mathcal{P}_{n-1}$ and
+the induced updates of their logarithmic-determinant Hessians---and a
+comparison with the moment sensitivity of orthogonal polynomials
+\cite{Gautschi}. OPEN.
+\end{openproblem}
+
+\begin{openproblem}[Adding atoms to the prime string]
+\label{op:toda}
+Proposition~\ref{prop:toda} settles the comparison of the Toda velocity
+with the Jacobi data. Describe how the string of $\nu_{P,X}$ changes as $X$
+grows and atoms are added, where the support changes while the Toda flow
+keeps it fixed. OPEN.
+\end{openproblem}
+
+\begin{openproblem}[Height dependence]
+\label{op:height}
+The direct-channel residual, the saturation ratio and the prime period
+move with the height. Quantify their dependence on the height at the
+scale of the published million-zero computations, and determine whether
+the drift expansion at amplitude $O(1)$ converges faster or slower with
+the height. OPEN.
+\end{openproblem}
+
+% ============================================================
+\section{Non-Circularity}
+\label{sec:nocirc}
+
+We document explicitly that the results of this paper do not rely on
+the objects they are directed toward.
+
+\textbf{Inputs; consume, contain, produce.} \S\S\,2--3 use only a finite
+positive measure on $(0,\infty)$ with distinct nodes and a block
+structure on its atoms, and Proposition~\ref{prop:A} holds for every
+measure in $\mathcal{S}_N$. The case study consumes two lists of numbers,
+the ordinates of a window and the moduli of $\zeta'$ at the
+corresponding zeros, identified by hash in \S\,\ref{sec:methods}; the
+definitions do not contain them beyond that declared input; no constant
+is fitted to window IV, calibration choices and acceptance bands used the
+previously consumed windows as stated in the protocol, and no claim to
+produce a zero, or to constrain the position of one, is made. The predictions of
+\S\,\ref{sec:bls} use the primes, the smooth counting function and the
+exact number variance of the ensemble, and no zero.
+
+\textbf{No RH as input.} At no point is the Riemann Hypothesis assumed;
+the ordinates are numerically specified inputs, no property of their
+distribution requiring the hypothesis is used, and the finite measure of
+a window is a Stieltjes measure whatever its truth.
+
+\textbf{No random-matrix hypothesis.} The Gaussian unitary ensemble
+appears only as a control class and as a measurement outcome, never as
+an assumption. This is inverse spectral information analysis, not a
+Hilbert--P\'olya model: the construction consumes the ordinates, its
+definitions do not contain them beyond that declared input, and no claim
+to produce them is made.
+
+\textbf{Symmetry barrier.} No inference from even observables to zero
+locations is made anywhere in this paper.
+
+% ============================================================
+\section{Methods and verification}
+\label{sec:methods}
+
+\emph{Exact certification.} Every PROVED statement of this paper---
+Lemma~\ref{lem:third}, Proposition~\ref{prop:A}, Corollaries~\ref{cor:seed}
+and~\ref{cor:lev} with the remark after it, Lemma~\ref{lem:second} and
+Proposition~\ref{prop:toda}---is certified at $N = 6$ on rational nodes and
+weights in rational arithmetic against an independent route (among them a
+symbolic derivative, the exact Stieltjes procedure with the even
+contraction \cite[Ch.~VI, \S\,28]{Wall}, the mean over all $36$ block
+permutations and exact $LDL^{\top}$ tests), with every reported difference
+exactly zero and with negative probes that fail as they must. The manifest
+of the repository lists each check with its script, parameters and log.
+
+\emph{Strings and worlds.} Ordinates are read from a cached list of the
+first $2055$ zeros to $45$ digits, SHA-256 prefix \texttt{511a7c14}, and
+the moduli $|\zeta'(\rho_j)|$ from a cached list for the first $2030$
+zeros, prefix \texttt{75d957e8}. Strings are reconstructed by the stable
+Jacobi reconstruction of Gragg and Harrod \cite{GraggHarrod} at $80$
+decimal digits, in both gauges; the block permutations come from seeds
+$700+s$, $s = 0,\dots,31$, the same on every field and control world.
+Leverage tables are formed from the orthonormal polynomials of the
+block-mean measure at $120$ digits; kernel contractions and profile
+statistics use double precision. The polynomial of
+Corollary~\ref{cor:seed} uses the sample means of the $32$ permutations
+in all three orders. Control worlds use the tridiagonal
+$\beta = 2$ model of \cite{DE} of size $3000$ with seeds
+$3000+\mathrm{sd}$ (window III) and $8000+\mathrm{sd}$ (window IV),
+$\mathrm{sd} = 0,\dots,31$; fake frequency sets use seeds $9000+s$, the
+surrogate band $10000+s$; the class decision was checked against a
+second, polynomial unfolding on both windows.
+
+\emph{Preregistration.} The designs, bands and criteria of
+\S\S\,\ref{sec:class}--\ref{sec:blind} and \S\,\ref{sec:direct} for window IV were fixed in a document whose
+SHA-256 is
+\begin{center}\small\texttt{b08b49c2d423c4291325eedfeb998cc5f422958551d15b04bb52b89447317e60},\end{center}
+and the prediction curves of \S\,\ref{sec:bls} were frozen in a file whose
+SHA-256 begins \texttt{37ea571f} and ends \texttt{151b}; both were sealed
+before window IV was opened, and the curves were read, not regenerated,
+at the decision. The validation design for window IV was fixed before
+that window was opened. Calibration choices and acceptance bands used the
+previously consumed windows as stated in the protocol; no criterion was
+adjusted using window IV. Window IV was opened exactly once; the zeros
+$\#1$--$\#2055$ are consumed by this programme. To the authors'
+knowledge, preregistered validation is not established practice in this
+area; the design follows the general principle of fixing the analysis
+before the data are seen.
+
+\emph{Status of the statements.} The following table lists the
+statements of this paper with their status.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{p{0.36\linewidth}p{0.27\linewidth}l}
+\toprule
+Statement & Basis & Status \\
+\midrule
+Lemma~\ref{lem:third} & trace calculus; exact certification & PROVED \\
+Proposition~\ref{prop:A} & chain rule, block combinatorics; exact certification & PROVED \\
+Corollary~\ref{cor:seed} & same, sample mean & PROVED \\
+Corollary~\ref{cor:lev} and the remark after it & projection, Schur product, block traces; exact certification & PROVED \\
+Toda velocity, Proposition~\ref{prop:toda} (\S\,\ref{sec:outlook}) & chain rule, Christoffel transform; exact certification & PROVED \\
+Lemma~\ref{lem:second} & monotonicity between poles; exact certification & PROVED \\
+Closure curve, three fields, bound ratios (\S\,\ref{sec:closure}, \ref{sec:worlds}) & numerical; full sample polynomial & VERIFIED-NUM \\
+Local-field correlation, variance ratio, $\theta$, prime-sum correlation, second-spectrum comparison (\S\,\ref{sec:case}) & numerical & VERIFIED-NUM \\
+Class tests (\S\,\ref{sec:class}) & design sealed before contact & PREREGISTERED, inside \\
+Shape and saturation (\S\,\ref{sec:bls}) & design and curves sealed before contact & PREREGISTERED, hits \\
+Blind prediction, $\theta$ band (\S\,\ref{sec:blind}) & design sealed before contact & PREREGISTERED, confirmed \\
+Direct channel rank (\S\,\ref{sec:direct}) & design sealed before contact & FALSIFIED \\
+Holm convention (\S\,\ref{sec:holm}) & design error, recorded & OPEN \\
+Open Problems (\S\,\ref{sec:open}) & --- & OPEN \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{Code and data.} The certification script, the world builders, the
+expansion scripts, the reference implementations of the case-study
+statistics, the figure scripts and both cached lists are available in
+the folder \texttt{krein/} of the repository
+\url{https://github.com/utehrani/krein-strings}; the scripts of the
+calculus itself are those of \cite{SatzI}.
+
+% ============================================================
+\section*{Acknowledgments}
+
+The author thanks the readers of earlier versions, whose suggestions
+include the separation of group and sample means in
+Corollary~\ref{cor:seed}, the operator-norm form of
+Corollary~\ref{cor:lev}(ii), the Hessian-increment identity, the finite
+formulation of Lemma~\ref{lem:second} and the Toda velocities of
+\S\,\ref{sec:outlook}.
+
+% ============================================================
+\section*{Call for Feedback}
+
+This paper is part of an ongoing open research programme on inverse
+spectral information analysis. All papers are freely available on Zenodo
+under CC~BY~4.0, and the accompanying verification code is hosted on
+GitHub.
+
+{\small\sloppy
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\%\do\_\do\?\do\=\do\,}%
+\settowidth{\dimen0}{Zenodo:\ }%
+\noindent\hangindent=\dimen0 \hangafter=1
+Zenodo:\ \url{https://zenodo.org/search?q=metadata.creators.person_or_org.name\%3A\%22Tehrani\%2C\%20Ulrich\%22}\par
+\noindent\hangindent=\dimen0 \hangafter=1
+GitHub:\ \url{https://github.com/utehrani/krein-strings}\par}
+
+Topics of particular interest: earlier appearances of the cyclic kernel of
+Lemma~\ref{lem:third} in Christoffel--Darboux form, and sharp constants
+for the bounds of Corollary~\ref{cor:lev}.
+
+% ============================================================
+% References — first-citation order
+% ============================================================
+{\footnotesize\setlength{\parskip}{0pt}
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}
+
+\bibitem{SatzI}
+U.~Tehrani,
+``An Exact Derivative Calculus for Discrete Krein Strings: Hankel
+Quotients, Leverage Telescopes, and Weight Sensitivities'',
+Research Note v1.0, Zenodo, 2026,
+\url{https://doi.org/10.5281/zenodo.22847188};
+code: \url{https://github.com/utehrani/krein-strings}, tag v1.0.0.
+
+\bibitem{KacKrein}
+I.~S.~Kac and M.~G.~Krein,
+``On the spectral functions of the string'',
+\emph{Amer.\ Math.\ Soc.\ Transl.} (2) \textbf{103} (1974), 19--102,
+\url{https://doi.org/10.1090/trans2/103/02}.
+
+\bibitem{Woracek}
+H.~Woracek,
+``An inverse spectral theorem for Kre\u{\i}n strings with a negative
+eigenvalue'',
+\emph{Monatsh.\ Math.} \textbf{167} (2012), 105--149,
+\url{https://doi.org/10.1007/s00605-011-0351-z}.
+
+\bibitem{BLS}
+O.~Bohigas, P.~Leboeuf and M.-J.~S\'anchez,
+``Spectral spacing correlations for chaotic and disordered systems'',
+\emph{Found.\ Phys.} \textbf{31} (2001), 489--517,
+\url{https://doi.org/10.1023/A:1017569612944};
+equation numbers as in arXiv:nlin/0012049.
+
+\bibitem{Berry1988}
+M.~V.~Berry,
+``Semiclassical formula for the number variance of the Riemann zeros'',
+\emph{Nonlinearity} \textbf{1} (1988), no.~3, 399--407,
+\url{https://doi.org/10.1088/0951-7715/1/3/001}.
+
+\bibitem{Odlyzko}
+A.~M.~Odlyzko,
+``On the distribution of spacings between zeros of the zeta function'',
+\emph{Math.\ Comp.} \textbf{48} (1987), no.~177, 273--308,
+\url{https://doi.org/10.1090/S0025-5718-1987-0866115-0}.
+
+\bibitem{Suzuki2023}
+M.~Suzuki,
+``Aspects of the screw function corresponding to the Riemann
+zeta-function'',
+\emph{J.\ London Math.\ Soc.} (2) \textbf{108} (2023), no.~4, 1448--1487,
+\url{https://doi.org/10.1112/jlms.12785}.
+
+\bibitem{MikhaylovMikhaylov}
+A.~S.~Mikhaylov and V.~S.~Mikhaylov,
+``Discrete dynamical systems: inverse problems and related topics'',
+\emph{J.\ Inverse Ill-Posed Probl.} (2024),
+\url{https://doi.org/10.1515/jiip-2024-0062}.
+
+\bibitem{LeeSidford}
+Y.~T.~Lee and A.~Sidford,
+``Solving linear programs with $\tilde O(\sqrt{\mathrm{rank}})$ linear
+system solves'',
+arXiv:1910.08033 (2019).
+
+\bibitem{FLPS}
+M.~Fazel, Y.~T.~Lee, S.~Padmanabhan and A.~Sidford,
+``Computing Lewis weights to high precision'',
+\emph{Proc.\ ACM--SIAM Symp.\ Discrete Algorithms (SODA)} 2022;
+arXiv:2110.15563.
+
+\bibitem{BPSS}
+B.~Beckermann, M.~Putinar, E.~B.~Saff and N.~Stylianopoulos,
+``Perturbations of Christoffel--Darboux kernels: detection of outliers'',
+\emph{Found.\ Comput.\ Math.} \textbf{21} (2021), 71--124,
+\url{https://doi.org/10.1007/s10208-020-09458-9}.
+
+\bibitem{Soshnikov}
+A.~Soshnikov,
+``Determinantal random point fields'',
+\emph{Russian Math.\ Surveys} \textbf{55} (2000), no.~5, 923--975,
+\url{https://doi.org/10.1070/RM2000v055n05ABEH000321}.
+
+\bibitem{Zhou2013}
+Y.-H.~Zhou, G.~Mayhew, Z.~Sun, X.~Xu, F.~Zou and F.~A.~Wright,
+``Space--time clustering and the permutation moments of quadratic
+forms'',
+\emph{Stat} \textbf{2} (2013), no.~1, 292--302,
+\url{https://doi.org/10.1002/sta4.37}.
+
+\bibitem{ZhouBlock}
+C.~Zhou, C.~E.~Zwilling, V.~D.~Calhoun and M.~Y.~Wang,
+``Efficient blockwise permutation tests preserving exchangeability'',
+\emph{Int.\ J.\ Statist.\ Med.\ Res.} \textbf{3} (2014), no.~2,
+\url{https://doi.org/10.6000/1929-6029.2014.03.02.8}.
+
+\bibitem{BK1999}
+M.~V.~Berry and J.~P.~Keating,
+``The Riemann zeros and eigenvalue asymptotics'',
+\emph{SIAM Rev.} \textbf{41} (1999), no.~2, 236--266,
+\url{https://doi.org/10.1137/S0036144598347497}.
+
+\bibitem{BK1995}
+E.~B.~Bogomolny and J.~P.~Keating,
+``Random matrix theory and the Riemann zeros. I. Three- and four-point
+correlations'',
+\emph{Nonlinearity} \textbf{8} (1995), no.~6, 1115--1131,
+\url{https://doi.org/10.1088/0951-7715/8/6/013}.
+
+\bibitem{BK1996}
+E.~B.~Bogomolny and J.~P.~Keating,
+``Random matrix theory and the Riemann zeros II: $n$-point
+correlations'',
+\emph{Nonlinearity} \textbf{9} (1996), no.~4, 911--935,
+\url{https://doi.org/10.1088/0951-7715/9/4/006}.
+
+\bibitem{BKprl}
+E.~B.~Bogomolny and J.~P.~Keating,
+``Gutzwiller's trace formula and spectral statistics: beyond the
+diagonal approximation'',
+\emph{Phys.\ Rev.\ Lett.} \textbf{77} (1996), 1472--1475,
+\url{https://doi.org/10.1103/PhysRevLett.77.1472}.
+
+\bibitem{RTK}
+R.~Riser, P.~Tian and E.~Kanzieper,
+``Power spectra and autocovariances of level spacings beyond the Dyson
+conjecture'',
+\emph{Phys.\ Rev.\ E} \textbf{107} (2023), L032201,
+\url{https://doi.org/10.1103/PhysRevE.107.L032201}.
+
+\bibitem{RiserKanzieper}
+R.~Riser and E.~Kanzieper,
+``Power spectrum of the circular unitary ensemble'',
+\emph{Physica D} \textbf{444} (2023), 133599; arXiv:2209.04723.
+
+\bibitem{LMQ}
+M.~M.~Lugar, M.~B.~Milinovich and E.~Quesada-Herrera,
+``On the number variance of zeta zeros and a conjecture of Berry'',
+\emph{Mathematika} \textbf{69} (2023), no.~2, 303--348,
+\url{https://doi.org/10.1112/mtk.12184}.
+
+\bibitem{Suzuki2025}
+M.~Suzuki,
+``Screw functions of Dirichlet series in the extended Selberg class'',
+\emph{Int.\ J.\ Number Theory} \textbf{21} (2025), no.~8, 1815--1823.
+
+\bibitem{Suzuki2026}
+M.~Suzuki,
+``Weil's quadratic form via the screw function'',
+arXiv:2606.09096 (2026).
+
+\bibitem{CCM}
+A.~Connes, C.~Consani and H.~Moscovici,
+``On $q$-series and the moment problem associated to local factors'',
+arXiv:2403.01247 (2024).
+
+\bibitem{BGM}
+H.~M.~Bui, S.~M.~Gonek and M.~B.~Milinovich,
+``A hybrid Euler--Hadamard product and moments of $\zeta'(\rho)$'',
+\emph{Forum Math.} \textbf{27} (2015), no.~3, 1799--1828,
+\url{https://doi.org/10.1515/forum-2013-6011}.
+
+\bibitem{BFM}
+H.~M.~Bui, A.~Florea and M.~B.~Milinovich,
+``Negative discrete moments of the derivative of the Riemann
+zeta-function'',
+\emph{Bull.\ London Math.\ Soc.} \textbf{56} (2024), no.~8, 2680--2703,
+\url{https://doi.org/10.1112/blms.13092}.
+
+\bibitem{HPC}
+C.~P.~Hughes and A.~Pearce-Crump,
+``Moments of derivatives of the Riemann zeta function: characteristic
+polynomials and the hybrid formula'',
+arXiv:2406.08121 (2024).
+
+\bibitem{Titchmarsh}
+E.~C.~Titchmarsh,
+\emph{The Theory of the Riemann Zeta-Function},
+2nd ed., revised by D.~R.~Heath-Brown, Clarendon Press, Oxford, 1986.
+
+\bibitem{GHK}
+S.~M.~Gonek, C.~P.~Hughes and J.~P.~Keating,
+``A hybrid Euler--Hadamard product for the Riemann zeta function'',
+\emph{Duke Math.\ J.} \textbf{136} (2007), no.~3, 507--549,
+\url{https://doi.org/10.1215/S0012-7094-07-13634-2}.
+
+\bibitem{DE}
+I.~Dumitriu and A.~Edelman,
+``Matrix models for beta ensembles'',
+\emph{J.\ Math.\ Phys.} \textbf{43} (2002), no.~11, 5830--5847,
+\url{https://doi.org/10.1063/1.1507823}.
+
+\bibitem{SchreiberSchmitz}
+T.~Schreiber and A.~Schmitz,
+``Improved surrogate data for nonlinearity tests'',
+\emph{Phys.\ Rev.\ Lett.} \textbf{77} (1996), no.~4, 635--638,
+\url{https://doi.org/10.1103/PhysRevLett.77.635}.
+
+\bibitem{Holm}
+S.~Holm,
+``A simple sequentially rejective multiple test procedure'',
+\emph{Scand.\ J.\ Statist.} \textbf{6} (1979), no.~2, 65--70.
+
+\bibitem{OneSixth}
+P.~Tian, R.~Riser and E.~Kanzieper,
+``On the asymptotic duality of spectral variances in random matrix
+theory and the `$1/6$' formula'',
+arXiv:2604.17150 [math-ph] (2026).
+
+\bibitem{IK}
+H.~Iwaniec and E.~Kowalski,
+\emph{Analytic Number Theory},
+Amer.\ Math.\ Soc.\ Colloq.\ Publ.\ \textbf{53}, American Mathematical
+Society, Providence, RI, 2004,
+\url{https://doi.org/10.1090/coll/053}.
+
+\bibitem{Paper9}
+U.~Tehrani,
+``Scaling Laws, Class Invariance, and the Limits of Audibility of an
+Explicit Prime--Zero Coupling Operator'',
+Zenodo, \url{https://doi.org/10.5281/zenodo.21899170}, 2026.
+
+\bibitem{Nishigaki2024}
+S.~M.~Nishigaki,
+``Distributions of consecutive level spacings of Gaussian unitary
+ensemble and their ratio: ab initio derivation'',
+\emph{Prog.\ Theor.\ Exp.\ Phys.} \textbf{2024} (2024), no.~8, 081A01,
+\url{https://doi.org/10.1093/ptep/ptae120}.
+
+\bibitem{Nishigaki2026}
+S.~M.~Nishigaki,
+``Distributions of consecutive level spacings of circular unitary
+ensemble and their ratio: finite-size corrections and Riemann $\zeta$
+zeros'',
+\emph{Prog.\ Theor.\ Exp.\ Phys.} \textbf{2026} (2026), no.~2, 023A02,
+\url{https://doi.org/10.1093/ptep/ptag006}.
+
+\bibitem{AF26}
+L.~Alpöge and R.~Furman,
+``More than two thirds of the zeta zeros are simple and on the critical
+line'',
+arXiv:2608.13637 (2026).
+
+\bibitem{Lam26}
+Y.~Lamzouri,
+``A new proof that more than $2/3$ of the zeros of the Riemann zeta
+function are simple and on the critical line'',
+arXiv:2609.02882 (2026).
+
+\bibitem{Gautschi}
+W.~Gautschi,
+``On the sensitivity of orthogonal polynomials to perturbations in the
+moments'',
+\emph{Numer.\ Math.} \textbf{48} (1986), 369--382,
+\url{https://doi.org/10.1007/BF01389645}.
+
+\bibitem{Wall}
+H.~S.~Wall,
+\emph{Analytic Theory of Continued Fractions},
+D.~Van Nostrand, New York, 1948.
+
+\bibitem{GraggHarrod}
+W.~B.~Gragg and W.~J.~Harrod,
+``The numerically stable reconstruction of Jacobi matrices from spectral
+data'',
+\emph{Numer.\ Math.} \textbf{44} (1984), 317--335,
+\url{https://doi.org/10.1007/BF01405565}.
+
+\end{thebibliography}}
+
+% ============================================================
+% Footer — normative format
+% ============================================================
+\enlargethispage{3\baselineskip}
+\vspace*{\fill}
+\begin{minipage}{\linewidth}
+\rule{\linewidth}{0.4pt}\smallskip\\
+\small\emph{Krein programme, Paper~2, v1.0 \textperiodcentered\ September~2026
+\textperiodcentered\ Pauca sed matura}
+\end{minipage}
+
+\end{document}

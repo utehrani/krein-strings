@@ -1,0 +1,701 @@
+{
+  "meta": {
+    "project": "Krein-Projekt",
+    "version": "1.0",
+    "date": "2026-08",
+    "rule": "Anker werden NUR aus dieser Datei zitiert. Jede Zahl: value + label + certification + source (Runde/Skript). Aenderungen nur mit README-Runde.",
+    "labels": [
+      "PROVED",
+      "VERIFIED-NUM",
+      "CONDITIONAL",
+      "PREREGISTERED",
+      "OPEN",
+      "FALSIFIED"
+    ],
+    "register_status": "Neben den sechs Claim-Labels tragen Eintraege optional einen REGISTER-Status, der kein Label ist: SUPERSEDED (abgeloest, darf in Papers nicht zitiert werden; Nachfolger gleichartig benannt) und SPECIFICATION (Festlegung, keine Behauptung -- traegt daher kein Label). B30/B38, R50."
+  },
+  "satz1": {
+    "lemma0_residual": {
+      "value": 9.6e-44,
+      "label": "PROVED",
+      "certification": "Exakte Nachrechnung der c_k-Formeln, mpmath-Residuum 9.6e-44 (R14). NICHT im ausgelieferten Benchmark-Skript reproduzierbar (M1, R50) und durch die exakte Q-Zertifizierung von Lemma 3.1 inhaltlich ueberfluessig -- in Papers weglassen.",
+      "source": "R14; Satz_I_Fundament.md",
+      "register_status": "NICHT-ZITIEREN"
+    },
+    "lemma1": {
+      "value": 0,
+      "label": "PROVED",
+      "certification": "exakt in Q (Differenz == 0): Teleskop-Induktion (Schritt B) + Invarianten-Induktion (Schritt A, drei Ebenen b'/c'/e')",
+      "source": "R27; Lemma1_Induktion.md + Lemma1_SchrittA.md + schrittA_exakt.py + lemma1_exact.py"
+    },
+    "gradient_money_corr": {
+      "value": 0.99994,
+      "label": "VERIFIED-NUM",
+      "certification": "ABGELOEST R48. Historisch: corr(Formel-Gradient, einseitiger Differenzenquotient) = 0.999940 auf dem nicht spezifizierbaren Alt-Benchmark (B23). GLEICHARTIGER NACHFOLGER: corr = 1.0000000 auf benchmark_v1; das inhaltlich tragende Mass ist dort gradient_residual_rms.",
+      "source": "R14 Money-Test; Satz_I_Fundament.md",
+      "register_status": "SUPERSEDED"
+    },
+    "hesse_max_rel_dev": {
+      "value": 5.1e-06,
+      "label": "VERIFIED-NUM",
+      "certification": "ABGELOEST R48. Historisch: max. rel. Abweichung 5.1e-6, 8 Richtungspaare, Schrittweite undokumentiert (B22). GLEICHARTIGER NACHFOLGER: hesse_max_rel_dev_v1 = 5.860e-14 (gleiche Groesse, 8 Paare, h = 1e-6, dps 120).",
+      "source": "R23; Satz_I_Fundament.md",
+      "register_status": "SUPERSEDED"
+    },
+    "gradient_money_R2": {
+      "value": 0.999879,
+      "label": "VERIFIED-NUM",
+      "certification": "ABGELOEST R48. Historisch: R^2 = 0.999879. GLEICHARTIGER NACHFOLGER: R^2 = 1.0000000 auf benchmark_v1.",
+      "source": "R14; Satz_I_Fundament.md",
+      "register_status": "SUPERSEDED"
+    },
+    "benchmark_spec": {
+      "value": "N=200, Knoten aus W2 (#1001-1500), Gewichtsvektor",
+      "certification": "GESCHLOSSEN R48 durch Neuvermessung: siehe benchmark_v1. Alter, unspezifizierbarer Benchmark abgeloest.",
+      "source": "R46; Entscheidung Ali",
+      "resolution_required": false,
+      "register_status": "SPECIFICATION"
+    },
+    "benchmark_v1": {
+      "value": "Ordinaten #1001-1200; lam_j=(gamma_j/gamma_1200)^2 in (0,1]; w_j ~ 1/|zeta'(rho_j)|^2, sum w = 1; e=169; dps=120",
+      "certification": "Vollstaendige Spezifikation, reproduzierbar mit satz1_benchmark.py + zeros_cache_1500.json + zprime_cache_1500.json. Summenregel sum_j l0_{n,j}=n+1 haelt bis n=N-1 (Fehler < 6e-117).",
+      "source": "R48",
+      "register_status": "SPECIFICATION"
+    },
+    "gradient_residual_rms": {
+      "value": 3.002e-07,
+      "label": "VERIFIED-NUM",
+      "certification": "RMS-Residuum Formel-Gradient vs. einseitiger Differenzenquotient, h=1e-4, kanonische Gauge, N=200, e=169, dps 120; corr=1.0000000, R2=1.0000000. Total-mass-Gauge: 8.821e-07. UNABHAENGIG REPRODUZIERT (R63): zweite Umgebung -- CentOS 7, Python 3.13.1 (selbstgebaut), sympy 1.14.0, mpmath 1.3.0, numpy per --only-binary -- identischer Wert, bei der Hesse bis auf die float64-abhaengige letzte Stelle.",
+      "source": "R48; satz1_benchmark.py"
+    },
+    "gradient_oh_scaling": {
+      "value": [
+        1.987e-07,
+        1.988e-08,
+        1.988e-09
+      ],
+      "label": "VERIFIED-NUM",
+      "certification": "RMS-Residuum bei h=1e-4/1e-5/1e-6 (20 Komponenten, kanonisch): exakt O(h) -> das Residuum ist Diskretisierung, nicht Formelfehler.",
+      "source": "R48"
+    },
+    "hesse_max_rel_dev_v1": {
+      "value": 5.86e-14,
+      "label": "VERIFIED-NUM",
+      "certification": "Max. rel. Abweichung Formel-Hesse vs. 4-Punkt-Zentraldifferenz, h=1e-6, 8 Richtungspaare (default_rng(11), 3x u=v, 5 gemischt), kanonische Gauge, dps 120. HINWEIS R51: satz1_benchmark.py bildet das Verhaeltnis |Formel-gemessen|/|gemessen| in double und druckt 5.860e-14; hesse_precision_probe.py bildet DASSELBE Verhaeltnis in mpmath und druckt 5.859e-14. Gleiche Groesse, unterschiedlich ausgewertetes Verhaeltnis -- keine zweite Messung. Zertifiziert bleibt die Ausgabe des Benchmark-Skripts. UNABHAENGIG REPRODUZIERT (R63): zweite Umgebung -- CentOS 7, Python 3.13.1 (selbstgebaut), sympy 1.14.0, mpmath 1.3.0, numpy per --only-binary -- identischer Wert, bei der Hesse bis auf die float64-abhaengige letzte Stelle.",
+      "source": "R48; satz1_benchmark.py"
+    },
+    "hesse_precision_floor": {
+      "value": 3.078e-14,
+      "label": "VERIFIED-NUM",
+      "certification": "Max. rel. Abweichung, wenn die FORMEL-Hesse ebenfalls in mpmath (dps 120) gebaut wird -- also der Diskretisierungsboden ohne float64-Anteil; gleiche Richtungen, gleiches h, gleiche Messseite. Paper zitiert gerundet 3.1e-14 (zulaessig, als Naeherungsangabe deklariert). UNABHAENGIG REPRODUZIERT (R63): zweite Umgebung -- CentOS 7, Python 3.13.1 (selbstgebaut), sympy 1.14.0, mpmath 1.3.0, numpy per --only-binary -- identischer Wert, bei der Hesse bis auf die float64-abhaengige letzte Stelle.",
+      "source": "R51; hesse_precision_probe.py"
+    },
+    "node_derivatives_det": {
+      "value": "d_lam_j log Delta_n = 2 w_j vdot_j^T H_n^{-1} v_j; d_lam_j log Delta'_n = w_j v_j^T H1^{-1} v_j + 2 w_j lam_j vdot_j^T H1^{-1} v_j",
+      "label": "PROVED",
+      "certification": "Jacobi-Formel auf H_n bzw. H_n^(1); exakt verifiziert von Main (R50, 8/8) und unabhaengig von node_deriv_check.py (16/16, n=1,2, beide Familien, alle Knoten).",
+      "source": "R50/R51; Paper Gl. (32)"
+    },
+    "publication": {
+      "value": {
+        "repo": "https://github.com/utehrani/krein-strings",
+        "doi": "10.5281/zenodo.22847188",
+        "status": "PUBLIZIERT: Zenodo (September 2026, CC BY 4.0, DOI 10.5281/zenodo.22847188) und GitHub (github.com/utehrani/krein-strings, Tag v1.0.0, Code MIT / Paper+Daten CC BY 4.0)",
+        "offen": "arXiv math.SP (Endorsement laeuft); Outreach",
+        "zenodo_software": "Repository-URL github.com/utehrani/krein-strings, Python, Development Status Active; Related work 'Is supplemented by' -> tree/v1.0.0",
+        "doi_version_v1_0": "10.5281/zenodo.22854661 existiert (laut DR ChatGPT R94) -- WIRD NICHT ZITIERT: Zitate immer auf die versionsuebergreifende DOI 10.5281/zenodo.22847188 (Serienkonvention MPI par.11, R57b, R99)"
+      },
+      "register_status": "SPECIFICATION",
+      "certification": "Zenodo-DOI 10.5281/zenodo.22847188 -- laut Ali der UNVERAENDERLICHE, versionsuebergreifende Identifikator; damit ist der Paper-Header von Anfang an serienkonform (Papers 8/9 fuehren denselben Typ). Bestaetigung nach dem Publizieren ueber den 'Cite all versions'-Kasten der Record-Seite. Repository-Name entschieden R56: Programmname, alle Krein-Papers im selben Repo.",
+      "source": "R56/R57; Ali"
+    },
+    "prop_A_exact_certification": {
+      "value": 0,
+      "label": "PROVED",
+      "certification": "Proposition A (Drift-Entwicklung bis 3. Ordnung) exakt in Q an N=6, B=3: dritte Ableitung vs sympy (2592 Vergleiche, beide Hankel-Familien), Taylor-Koeffizienten beider Teleskope vs exakter Stieltjes-Prozess in Q[t]/(t^4) ohne Hankel-Determinante, Permutationsmittel vs alle 36 Blockpermutationen, Drift vs exakte Reihe; alle Differenzen == 0; Negativproben cyclic (FAIL 6/6, 4/4, d) und moment3 (FAIL) feuern. Main-Lauf R101: bcd PASS, Proben feuern.",
+      "source": "krein_prop_A_exact.py + Logs (Paper-Sprint)"
+    },
+    "toda_velocity_cfrac": {
+      "value": "d L^m_e/dtau = c_1 + c_{2e} - c_{2e+1} = 1/(m_0 l_0) + (1/m_e)(1/l_{e-1} - 1/l_e);  d L^l_e/dtau = c_2 - c_1 + c_{2e+1} - c_{2e+2}",
+      "label": "PROVED",
+      "certification": "Review Zyklus 4 (C2 U1) mit Beweis (Spur der komprimierten Multiplikation, Christoffel-Transformation J = R^T R -> R R^T); Main R109 exakt in Q geprueft (toda_cfrac_check.py: beide Identitaeten, zwei Gewichtssaetze, e = 1..5, Negativprobe 5/5) und Saitenlesart c_{2r} = 1/(m_r l_{r-1}), c_{2r+1} = 1/(m_r l_r) ergaenzt (Federungleichgewicht an der Masse e). Schliesst OP 7.2(a) des Krein-Papers.",
+      "source": "Krein-Paper v0.5 Prop. 6.1; toda_cfrac_check.py (R109)"
+    },
+    "prop61_toda_cf_exact": {
+      "value": 0,
+      "label": "PROVED",
+      "certification": "Krein-Paper Prop. 6.1: beide Teleskop-Geschwindigkeiten in S-Bruch-Koeffizienten, Saitenlesart (r = 0..N-1), Lax-Komponenten; exakt in Q, N = 6, zwei Gewichtssaetze, Probe toda_cf feuert (Paper-Sprint Z4). R113: Randgleichungen der Komponentenform (alpha_0' = beta_1, alpha_{N-1}' = -beta_{N-1}; beta_0 = s_0 bleibt Gesamtmasse) von Main exakt geprueft (toda_boundary_check.py, N = 2, 4, 5; v0.5-Form scheitert bei r = 0).",
+      "source": "krein_prop_A_exact.py --part toda_cf; toda_boundary_check.py (R113)"
+    }
+  },
+  "kern_empirie_W1_W3": {
+    "drift_z": {
+      "value": 14.62,
+      "label": "VERIFIED-NUM",
+      "certification": "32/32 permB-Seeds einseitig getrennt (W2, N=500, BS=25, cut=0.85N) | R67: GAUGE-INVARIANT. z wird aus np.std des Drift-Profils ueber r gebildet; eine Standardabweichung ist verschiebungsinvariant, der in r konstante Gauge-Versatz faellt heraus. Nachgerechnet in beiden Gauges mit dem aus dem Transkript rekonstruierten round7_window.py: 14.62 (32/32) identisch. Zugleich unabhaengige Reproduktion des Ankers (z, D(cut), Rate treffen die R7-Werte exakt). Die R66-Herabstufung auf CONDITIONAL ist ZURUECKGENOMMEN. | R69 DEUTUNG: z misst die Antwort der Saite auf die blockinterne Struktur des Gewichtsfelds; dichte- und varianzgematchte GUE-Welten zeigen sie gleich stark oder staerker (R10(c)). Die Drift ist KEINE arithmetische Signatur, sondern eine Instrumentantwort der GUE-Klasse.",
+      "source": "R4-R6; README"
+    },
+    "drift_rate_plateau": {
+      "value": 0.00205,
+      "label": "CONDITIONAL",
+      "certification": "DEFINITION GEKLAERT (R67, aus Transkript R7 + Nachlauf): Rate = D(cut)/cut, W2, Gewichte 1/|zeta'|^2, cut = 425, total-mass-Gauge: 0.8745/425 = +0.00206. Das ist eine NIVEAUGROESSE und daher gauge-abhaengig: gauge-invariant (Teleskop-Drift) betraegt sie -0.00051. Bleibt CONDITIONAL, Bedingung jetzt benannt: total-mass-Gauge.",
+      "source": "R6/R7 (round7_window.py); Definition R67",
+      "resolution_required": false
+    },
+    "blind_slope": {
+      "value": 1.077,
+      "label": "PREREGISTERED",
+      "certification": "bestaetigt; zeta'-freie Vorhersage mit Theorie-Trend wg ~ (log gamma/2pi)^-2 | R74: NIVEAUGROESSE mit permB-Null-Unsicherheit +-0.03 (SEM 0.056 bei 32 Seeds); Nachlauf 1.053 total-mass. Gauge-invariantes Verhaeltnis 1.001 (blind_ratio_gauge_invariant_W3) ist der W4-Anker.",
+      "source": "R9 (W3-Blindfenster); README"
+    },
+    "blind_corr": {
+      "value": 0.987,
+      "label": "PREREGISTERED",
+      "certification": "bestaetigt (W3) | W4 (R76): 0.9991 -> bestaetigt.",
+      "source": "R9; README"
+    },
+    "hadamard_local_corr": {
+      "value": 0.996,
+      "label": "VERIFIED-NUM",
+      "certification": "Hadamard-Lokalformel, K=25; Steigung 1.014 | W4 (R76): corr 0.99805, Steigung 1.0204 -> P1 BESTAETIGT (Band [0.977,1.000]); Main reproduziert. | R108 BILDUNGSWEG 1.014 (PFLICHT 5): R8A, Regression durch den Ursprung ueber die 475 Atome von Fenster III, deren 2K Nachbarn im damaligen 1500er-Cache lagen (den letzten 25 fehlten rechte Nachbarn); mit vollem Puffer (Cache 2055, 500 Atome) 1.0121; Regressionsart irrelevant (blockzentriert). Beide Werte richtig, verschiedene Atommengen. Skript hadamard_slope_R8A.py. Fenster-Hoehentrend corr(eta, eta_hat): I 0.49256, II 0.98725, III 0.99601, IV 0.99805 (krein_refs.py).",
+      "source": "R8; README"
+    },
+    "gue_var_ratio": {
+      "value": 4.39,
+      "label": "VERIFIED-NUM",
+      "certification": "RICHTUNG KORRIGIERT (R69): Var(nu_hat) GUE/zeta -- nicht zeta/GUE. Die zeta-Gewichte streuen SCHWAECHER (zeta steifer = Berry-Saettigung). Neumessung R10(c), 32 dichte-gematchte GUE-Welten, K = 25, BS = 25: Var zeta 1.0485, mittlere Var GUE 4.602, zeta unter allen 32. Vorgaenger 4.5 (8 Seeds, README R10(b): 1.05 / 4.70) hatte die Richtung im README richtig, im Anker falsch beschriftet; der Fehler pflanzte sich in claims und den R10C-Startprompt fort (Sprint-Befund B1). | W4 (R76): 4.176 (semi) / 4.162 (poly9a); parameterfreie Vorhersage 4.36.",
+      "source": "R10/R12 (Wert), Sprint R10C (Neumessung, Richtung)"
+    },
+    "theta_logit_corr": {
+      "value": -0.77,
+      "label": "VERIFIED-NUM",
+      "certification": "DEFINITION FIXIERT R74 (aus dem R17-Originalcode im Transkript 2026-08-14): ganzes Fenster (N-1 Luecken), mu_j = Eigenwerte von J^(1) aus RKPW bei dps 50, theta_j = (mu_j - lam_j)/(lam_{j+1} - lam_j), Statistik corr(bc logit theta, bc dlog w) mit BLOCKZENTRIERUNG BEIDER REIHEN. Original -0.7709 (Zentrierung nur der ersten 475 Werte), vollstaendige Zentrierung -0.7734; W3 -0.7487, W1' -0.8344. float64- und mpmath-Eigenwerte auf 6e-12 identisch. Referenz: theta_ref_R17.py. Der W4-PREP-Wert -0.696 entstand OHNE Blockzentrierung (Sprint-Implementierung, Zeile 211) -- kein Innenschnitt noetig. | W4 (R76): -0.7667 -> P4 BESTAETIGT (Band [-0.92,-0.62]); Kalibrierreihe W1' -0.834 / W3 -0.749 / W2 -0.773 / W4 -0.767; Main reproduziert.",
+      "source": "R17; theta_ref_R17.py (R74)"
+    },
+    "xi_prime_window_bias": {
+      "value": "6.4% +- 1.6%",
+      "label": "VERIFIED-NUM",
+      "certification": "DEFINITION (R17, rekonstruiert R108): Fenster III (#1001-#1500), gleiche Gewichte; t_j = gamma_max sqrt(mu_j), mu_j = Nullstellen von W_N = sum 1/(lambda_j - z) (Lemma 4.1(ii)); tau_j = stationaerer Punkt von Xi durch Bisektion von Xi'/Xi = -Im xi'/xi(1/2+it) in (gamma_j, gamma_{j+1}); 20 Luecken j = 199..218 (Nullstellen #1200/#1201 .. #1219/#1220); d_j = (tau_j - t_j)/(gamma_{j+1} - gamma_j); Mittel -0.0635, Standardabweichung (ddof 0) 0.0160 -> '6.4 +- 1.6 % der lokalen Luecke', VORZEICHEN NEGATIV (tau_j < t_j): kohaerenter Fernterm-Bias der Fenstertrunkierung. Skript: xi_prime_bias_R17.py (R108; mu_j direkt statt aus J^(1)-Eigenwerten, mathematisch identisch). PFLICHT-6-Schuld getilgt. | R109: EXTERN BESTAETIGT -- Review Zyklus 4 rechnete aus der Messdefinition des Papers unabhaengig mean -0.0634644491, std(ddof 0) 0.0159962749.",
+      "source": "R17; xi_prime_bias_R17.py (R108)"
+    },
+    "gauge_offset_W2": {
+      "value": {
+        "D_totalmass_cut": 0.7593,
+        "D_telescope_cut": -0.236,
+        "delta": 0.9953,
+        "delta_spread_r": 8.53e-13
+      },
+      "label": "VERIFIED-NUM",
+      "certification": "W2 (#1001-1500, K=25-Puffer bis #1525, W4 unberuehrt), eta_hat-Gewichte wie gue_fair.py, 8 permB-Seeds 700..707, dps 80, cut=0.85N. Versatz delta = 131 % von D(cut) und kehrt das Vorzeichen um; konstant in r (Lemma 2.4 numerisch bestaetigt). Signal/Streuung bei cut: total-mass +3.02, gauge-invariant -6.02 (8 Perm., grob). UNBETROFFEN (keine Gauge): Blindvorhersage, GHK-Bruecke, Hadamard, Berry-Saettigung, theta, Xi'-Bias. | R67-PRAEZISIERUNG: der Versatz betrifft NIVEAUGROESSEN (D(cut), Rate, den gue_fair-Ueberschuss A = D_zeta - E[D_GUE]), NICHT die std-basierte Signifikanz z; die dortige Groesse 'Signal/Streuung bei cut' war eine ad-hoc-Niveaustatistik.",
+      "source": "R66"
+    },
+    "drift_Dcut_W2": {
+      "value": {
+        "total_mass": 0.8745,
+        "telescope": -0.2149,
+        "rate_total_mass": 0.00206,
+        "rate_telescope": -0.00051
+      },
+      "label": "VERIFIED-NUM",
+      "certification": "Niveau der Drift bei cut, beide Gauges; round7_window.py-Setup, 32 permB-Seeds. Niveaugroessen sind gauge-abhaengig, die std-Statistik z nicht.",
+      "source": "R67"
+    },
+    "r10c_gue_class_W2": {
+      "value": {
+        "z_zeta_etahat": 13.89,
+        "z_gue_matched_mean": 21.88,
+        "z_gue_matched_std_ddof1": 4.37,
+        "n_gue": 32,
+        "A": -1.83,
+        "rank": "z_zeta > 2 von 32",
+        "decision": "kein Ueberschuss jenseits der GUE-Klasse"
+      },
+      "label": "PREREGISTERED",
+      "certification": "ENTSCHIEDEN (Modalausgang): Kriterium 'A >= 3 UND z_zeta ueber allen 32' nicht erfuellt; zeta liegt am UNTEREN Rand der Klasse. Design vor Datenkontakt fixiert (Startprompt par.3 + Konventionen K1-K9). W2, Puffer #976-#1525 (W4 unberuehrt), exp(eta_hat)-Gewichte, GUE-Seeds 3000..3031, eta_hat auf sigma der zeta-Welt skaliert, z nach round7_window. Main unabhaengig: A aus den Rohdaten nachgerechnet (-1.829), GUE-Welt sd24 auf zweiter Maschine exakt reproduziert (z 9.838).",
+      "source": "Sprint R10C; Main-Pruefung R69"
+    },
+    "drift_z_etahat_W2": {
+      "value": {
+        "z": 13.89,
+        "D_totalmass_cut": 0.8316,
+        "D_telescope_cut": -0.2073
+      },
+      "label": "VERIFIED-NUM",
+      "certification": "zeta-Welt W2 mit eta_hat-Gewichten, 32 permB-Seeds; z in beiden Gauges identisch (4e-12); Niveaugroessen gauge-abhaengig.",
+      "source": "Sprint R10C"
+    },
+    "blind_ratio_gauge_invariant_W3": {
+      "value": 1.001,
+      "label": "VERIFIED-NUM",
+      "certification": "D^L_pred(cut)/D^L_meas(cut), kanonische Gauge log(m_r/m_0), W3 #501-#1000 (Puffer #476-#1025), 32 permB-Seeds 700+s, cut 425; permB-8er-Teilmengen 0.981..1.036; W2: 0.963 (total-mass 0.952, corr 0.9973). Profil-corr 0.9868 in beiden Gauges. | W4 (R76): Verhaeltnis 0.9712, Profil-corr 0.9991 -> P3 BESTAETIGT.",
+      "source": "Sprint W4-PREP (w4prep_worlds.py blind, w4prep_analyze.py); Main-Pruefung R74"
+    },
+    "permB_null_level_uncertainty": {
+      "value": {
+        "SEM_D_tm_cut_32seeds": "0.045 (W2) / 0.056 (W3)",
+        "SEM_D_L_cut_32seeds": "0.012 (W2) / 0.017 (W3)"
+      },
+      "label": "VERIFIED-NUM",
+      "certification": "std ueber die 32 permB-Profile bei cut, geteilt durch sqrt(32). Niveaugroessen D(cut), Raten und Niveauverhaeltnisse tragen diese Unsicherheit; std-Statistik z nicht. Erklaert 1.077 (R8/R9) gegen 1.053 (Nachlauf) und gauge_offset_W2 0.7593 (8 Seeds) gegen 0.8745 (32 Seeds).",
+      "source": "Sprint W4-PREP; Main-Pruefung R74"
+    },
+    "r10c_unfolding_robustness_W2": {
+      "value": {
+        "A_poly9_R10C": -1.829,
+        "A_semi": -1.7958,
+        "A_poly9a": -1.826,
+        "rel_dev_semi": 0.018,
+        "rel_dev_poly9a": 0.002,
+        "rank": "2/32 in allen drei",
+        "D7_rho1_gue": "0.776 +- 0.025 in allen drei; zeta 0.416/0.417"
+      },
+      "label": "VERIFIED-NUM",
+      "certification": "identische Entfaltung beidseitig, Variante (i) Halbkreis-Zaehlfunktion/N(T), Variante (ii) polyfit Grad 9 (Pad 200/0) beidseitig; 32 GUE-Welten Seeds 3000+sd, dps 80, cut 425. R10C-Entscheidung und Spektral-Defizit ueberleben beide Varianten (20-%-Kriterium: 1.8 % / 0.2 %).",
+      "source": "Sprint W4-PREP (w4prep_worlds.py, w4prep_analyze.py); Main-Pruefung R74"
+    },
+    "bls_spacing_autocov_W2": {
+      "value": {
+        "rms_emp_minus_bls": 0.0051,
+        "rms_emp_minus_rmt": 0.0189,
+        "corr_emp_bls_n1_30": 0.983,
+        "gue_window_noise_floor": "0.0083 (5-95 %: 0.0063-0.0108)",
+        "W3": "0.0048 / 0.0157 / 0.979",
+        "W1s": "0.0030 / 0.0075 / 0.974",
+        "W23": "0.0027 / 0.0106 / 0.984"
+      },
+      "label": "VERIFIED-NUM",
+      "certification": "Bohigas-Leboeuf-Sanchez 2001 (arXiv:nlin/0012049) Gl. (2.6)/(2.7), (2.26)-(2.29), (3.1), Tabelle I: C(n) = C_rm + C_po(tau*) + C_*(tau*), tau* = 1, hoehengemittelt; empirisch: 549 entfaltete Abstaende je Fenster, n = 1..30. Effekt KNOWN (DR-Nachlese R71), hier Instrumentkalibrierung.",
+      "source": "Sprint W4-PREP (w4prep_bls.py); Main-Pruefung R74"
+    },
+    "etahat_linearization_W2": {
+      "value": {
+        "corr_field": 0.9002,
+        "resid_frac_sigma": 0.436,
+        "rel_error_R_k1_10": 0.242,
+        "W3": 0.18,
+        "W1s": 0.142
+      },
+      "label": "VERIFIED-NUM",
+      "certification": "eta_hat_lin = 4K bc(log rhobar) - 2 bc(sum_m h_m (delta_{J-m+1} + delta_{J+m})), h_m = sum_{d>=m} 1/d; Kovarianz exakt aus C(n). Relativer Fehler ||R_meas - R_lin||/||R_meas|| ueber k = 1..10.",
+      "source": "Sprint W4-PREP (w4prep_bls.py); Main-Pruefung R74"
+    },
+    "p6_prediction_W4": {
+      "value": {
+        "rho_prim_k1": 0.4746,
+        "rho_gue_k1": 0.8103,
+        "var_prim": 0.939,
+        "var_gue": 4.092,
+        "heights": "t_j = nbar^-1(j - 1/2), j = 1531..2030: 2014.72..2546.84"
+      },
+      "label": "PREREGISTERED",
+      "certification": "eingefroren in w4_prediction_curves.json (sha256 im Report); Eingaben: Primzahlen p^r <= t/2pi, glatte Zaehlfunktion, exakte GUE-Zahlvarianz, K = BS = 25. Keine Nullstelle in der Vorhersage.",
+      "source": "Sprint W4-PREP; Main-Pruefung R74"
+    },
+    "p6_gue_null_W2": {
+      "value": {
+        "d_prim_rho_min_32": 1.514,
+        "d_prim_rho_q05": 1.57,
+        "d_prim_rho_q50": 1.75,
+        "d_gue_rho_q50": 0.155,
+        "zeta_W2": {
+          "d_prim_rho": 0.418,
+          "d_gue_rho": 1.474
+        },
+        "zeta_W3": {
+          "d_prim_rho": 0.384,
+          "d_gue_rho": 1.448
+        }
+      },
+      "label": "VERIFIED-NUM",
+      "certification": "normierte Autokorrelation rho(k) = R(k)/R(0), k = 1..10, innerhalb der 25er-Bloecke; GUE-Welten aller drei Entfaltungen liefern identische Nullverteilung (min 1.514/1.515/1.516).",
+      "source": "Sprint W4-PREP (w4prep_analyze.py, w4prep_bls.py); Main-Pruefung R74"
+    },
+    "p2_prime_period_W2": {
+      "value": {
+        "P_pred_mean": 8.076,
+        "P_peak_spacings": 8.08,
+        "P_peak_etahat": 8.08,
+        "W3": "7.46 vorhergesagt / 7.50 gemessen",
+        "shift_W2_to_W4_pred": 0.425
+      },
+      "label": "VERIFIED-NUM",
+      "certification": "Periodogramm der entfalteten Abstandsfolge (Hann, NFFT 32768), Peak im p=2-Band; Periode log(t/2pi)/log 2 gemittelt ueber das Fenster. Alle Primlinien p^r <= 17 auf W2 mit <= 0.04 Niveaus Abweichung. | W4 (R76): vorhergesagt 8.502, gemessen 8.503; Verschiebung 0.423 (vorhergesagt 0.425).",
+      "source": "Sprint W4-PREP (w4prep_power.py); Main-Pruefung R74"
+    },
+    "s3_power": {
+      "value": {
+        "dprime_periodogram": 4.61,
+        "err_periodogram": 0.025,
+        "err_template": 0.0,
+        "n_per_hypothesis": 320
+      },
+      "label": "VERIFIED-NUM",
+      "certification": "Simulation GUE-Abstandsfolgen (32 R10C-Welten) + synthetische Primlinien f < 0.5 (BLS-konsistente Amplituden), 10 Hoehenversaetze je Welt, Seeds 7000+; konservativ (GUE-Kontinuum fehlt bei zeta in diesen Hoehen: Periodogramm-Median im p=2-Band 0.10 gegen GUE 11).",
+      "source": "Sprint W4-PREP (w4prep_power.py); Main-Pruefung R74"
+    },
+    "zeros_cache_2055": {
+      "value": "sha256 511a7c14626841a4ab0381bf54a8c7f428cc89f91f30459dee3d0e4cc1fc5820",
+      "label": "VERIFIED-NUM",
+      "certification": "mp.dps 50, zetazero(k).imag, 45 Stellen; Herkunftsprobe #1/#1000/#1499/#1500/#1525 zeichengenau; mpmath nzeros 4/4 an 1525|1526, 1530|1531, 2030|2031, 2054|2055",
+      "source": "Sprint W4, w4_make_cache.py; Main-Pruefung R76 (Praefix, Monotonie, mpmath #1531/#2030/#2055, |zeta'| #1531/#2030)"
+    },
+    "zprime_cache_2030": {
+      "value": "sha256 75d957e8f0f3d52b69f3d141685c6585953183ef9c08af9db8c662814092001e",
+      "label": "VERIFIED-NUM",
+      "certification": "zprime.py-Verfahren (dps 45, 35 Stellen) fuer #1501-#2030; #1-#1500 unveraendert aus zprime_cache_1500 (Hybrid, Report B2); Kreuzcheck |Z'| 4.95e-35",
+      "source": "Sprint W4, w4_zprime.py; Main-Pruefung R76 (Praefix, Monotonie, mpmath #1531/#2030/#2055, |zeta'| #1531/#2030)"
+    },
+    "ghk_bridge_corr": {
+      "value": {
+        "W2": 0.917,
+        "W3": 0.92,
+        "W4": 0.92583
+      },
+      "label": "VERIFIED-NUM",
+      "certification": "corr(eta, eta_prim), eta = bc(log w), eta_prim = -2 bc(sum_{p^k<=200} cos(gamma log p^k)/(k p^{k/2})); Nebenwert corr(eta_hat, eta_prim) 0.915/0.913/0.928. P2-corr auf W4 BESTAETIGT (Band [0.896,0.938]); Main reproduziert. Historisch: nu ~ nu_prim Uebereinstimmung 91% (explizite Primsumme); Fake-p-Kontrolle Rang 1/201; Steigung 0.75-0.81 | R74 DEFINITION: README R11 '0.915' = corr(eta_gap = eta_hat, eta_prim); corr(eta, eta_prim) = | W4 volle Praezision 0.92583 (Sprint W4 und Main-Nachrechnung R76).",
+      "source": "R11; W4-PREP; Sprint W4; R76"
+    },
+    "ghk_direct_channel_rank": {
+      "value": {
+        "W2": "1/201",
+        "W3": "1/201",
+        "W4": "120/201 (119 von 200 Fakes >= echt)",
+        "W1_prime": "1/201 (krein_refs.py, Paper-Sprint Z1; R107 registriert)"
+      },
+      "label": "FALSIFIED",
+      "certification": "FALSIFIED-on-W4 (R76, praeregistriert PREREG_W4 P2): dR^2 der Partialregression eta ~ eta_hat + eta_prim gegen 200 Fake-Frequenzsaetze (gleiche Amplituden, log-Frequenzen uniform [log 2, log 200], Seeds 9000+s). Der Direktkanal jenseits der Hadamard-Lokalformel verschwindet mit der Hoehe: dR^2 0.602 (W1') / 2.1e-3 (W3) / 1.95e-4 (W2) / 1.3e-6 (W4), konsistent mit corr(eta, eta_hat) -> 0.998. Der Sprint meldete die knappe W2-Marge (Faktor 1.7) VOR der Oeffnung; das Kriterium wurde nicht angepasst. Main reproduziert 119/200 unabhaengig. | R107: Marge W2 ueber dem zweitbesten Fake = 2.19 (krein_refs.py, Seeds 9000+); der fruehere Wert 1.7 (W4-Sprint) stammt aus dem W4-PREP-Fake-Schema mit anderen Seeds und ist abgeloest.",
+      "source": "R11 (1/201 W2/W3); Sprint W4 (FALSIFIED); R76"
+    },
+    "r10c_gue_class_W4": {
+      "value": {
+        "z_zeta_etahat": 21.1454,
+        "z_gue_mean": 22.0038,
+        "z_gue_std_ddof1": 5.1785,
+        "n_gue": 32,
+        "seeds": "8000+sd",
+        "A_semi": -0.1658,
+        "A_poly9a": -0.2244,
+        "rank": "z_zeta > 15/32, < 17/32 (beide Entfaltungen)",
+        "decision": "innerhalb der Klasse"
+      },
+      "label": "PREREGISTERED",
+      "certification": "P5 nach PREREG_W4 v1.0 par.3 entschieden (Entfaltung (i) primaer, (ii) Robustheit); Replikation von R10(c) auf frischen Daten; Zusatzerwartung 'unterer Rand' nicht erfuellt (beschreibend)",
+      "source": "Sprint W4, w4_worlds.py + w4_analyze.py P5; Main-Pruefung R76"
+    },
+    "drift_z_etahat_W4": {
+      "value": {
+        "z": 21.1454,
+        "D_totalmass_cut": 1.1919,
+        "D_telescope_cut": -0.2162,
+        "sigma_eta_hat": 1.05022
+      },
+      "label": "VERIFIED-NUM",
+      "certification": "zeta-Welt W4 mit eta_hat-Gewichten, 32 permB-Seeds 700+s, dps 80, cut 425; z in beiden Gauges identisch (2.5e-11)",
+      "source": "Sprint W4; Main-Pruefung R76"
+    },
+    "drift_z_zprime_W4": {
+      "value": {
+        "z": 20.8104,
+        "D_totalmass_cut": 1.1873,
+        "D_telescope_cut": -0.2228
+      },
+      "label": "VERIFIED-NUM",
+      "certification": "zeta'-Welt W4 (1/|zeta'|^2), 32 permB-Seeds 700+s (= blind_W4_meas)",
+      "source": "Sprint W4 (S4); Main-Pruefung R76"
+    },
+    "p6_result_W4": {
+      "value": {
+        "d_prim_rho": 0.3653,
+        "d_gue_rho": 1.4547,
+        "d_prim_rho_gue_min_32": 1.4961,
+        "P6a": "trifft (Regel)",
+        "holm": "OPEN: Gauss-Konvention p 3.2e-29 bestanden; exakte Rang-Konvention (n = 32) strukturell unerfuellbar (1/33 > 0.025)",
+        "var_eta_hat_W4": 1.103,
+        "P6b": "Saettigung wie vorhergesagt (< 1.96)",
+        "S5_poly9a": {
+          "d_prim_rho": 0.365,
+          "var": 1.1033
+        },
+        "iaaft_band_percentile_of_actual": "24 % (Sprint_Report_W4 Kalibrierband; kein Kriterium)"
+      },
+      "label": "PREREGISTERED",
+      "certification": "gegen w4_prediction_curves.json (sha256 37ea571f...151b, gelesen, nicht neu erzeugt); IAAFT-Kalibrierband (200, Seeds 10000+s) d_prim 5/50/95 % 0.320/0.418/0.544 (nicht Kriterium) | MAIN-ENTSCHEID R76 zur Holm-Klausel: PREREG nannte weder alpha noch p-Konstruktion (Konstruktionsfehler Main); die Entscheidung 'trifft' steht NACH DER VORREGISTRIERTEN REGEL (drei Bedingungen erfuellt: d_prim 0.3653 gegen d_gue 1.4547 (Faktor 4.0), gegen Kontrollminimum 1.4961 (4.1), gegen Schranke 0.84 (2.3) -- Registertext 'Faktor >= 4' korrigiert R101); keine Konvention wird nach Datenkontakt gewaehlt; beide berichtet (Gauss 3.2e-29; exakter Rang 1/33, strukturell nie < 0.025 bei 32 Welten). Lehre: alpha und p-Konstruktion vorab fixieren; Rang-p ist durch 1/(n+1) nach unten beschraenkt.",
+      "source": "Sprint W4, w4_analyze.py P6/S; Main-Pruefung R76"
+    },
+    "spectral_deficit_W4": {
+      "value": {
+        "rho1_zeta": 0.436,
+        "rho1_gue": "0.778 +- 0.028",
+        "zscore_rho1": -12.1,
+        "lowfrac_zeta": 0.101,
+        "lowfrac_gue": "0.626 +- 0.062",
+        "var_s_zeta": 0.1513,
+        "var_s_gue": "0.1773 +- 0.0127"
+      },
+      "label": "VERIFIED-NUM",
+      "certification": "R10C-D7/D6-Deskriptiva auf W4 (S4, explorativ); bekannte prim-getriebene Steifheit (DR-Nachlese R71) auf frischen Daten wiedergefunden",
+      "source": "Sprint W4 (S4); Main-Pruefung R76"
+    },
+    "drift_from_satz1_W2": {
+      "value": {
+        "profile_corr_order2": 0.9753,
+        "profile_corr_order1": 0.8516,
+        "D_cut_measured": -0.2073,
+        "D_cut_pred_order2": -0.2501,
+        "D_cut_pred_order1": -0.1124,
+        "rms_resid_order2": 0.0437,
+        "profile_std": 0.1287,
+        "profile_corr_order3": 0.9811,
+        "D_cut_pred_order3": -0.2622,
+        "seed_offset_order1_cut": "-g.delta_bar_S = +0.0213 (Korollar-Definition; Skript-Groesse E1 = g.delta_bar_S = -0.0213)",
+        "closure_t03_MIXED_superseded": {
+          "pred_3o_for_seeds": -0.03992,
+          "measured": -0.0397,
+          "rest": 0.00022
+        },
+        "closure_t06_MIXED_superseded": {
+          "pred_3o_for_seeds": -0.10629,
+          "measured": -0.10155,
+          "rest": 0.00474
+        },
+        "closure_t10_MIXED_superseded": {
+          "pred_3o_for_seeds": -0.23935,
+          "measured": -0.2073,
+          "rest": 0.03205
+        },
+        "closure_t03": {
+          "pred_3o_full_sample": -0.040167,
+          "measured": -0.0397,
+          "rest": 0.000472
+        },
+        "closure_t06": {
+          "pred_3o_full_sample": -0.108298,
+          "measured": -0.10155,
+          "rest": 0.006743
+        },
+        "closure_t10": {
+          "pred_3o_full_sample": -0.248633,
+          "measured": -0.2073,
+          "rest": 0.041329
+        },
+        "cubic_coeff_cut": {
+          "exact_mean": -0.012131,
+          "sample_mean_32": -0.021414
+        },
+        "profile_corr_order3_seeds_MIXED_superseded": 0.9848,
+        "corr_o3_full_sample": 0.9852,
+        "D_cut_o3_full_sample": -0.2486,
+        "offset_o1_corollary_def": 0.0213
+      },
+      "label": "VERIFIED-NUM",
+      "certification": "Drift als Hesse-Kontraktion um die uniforme Saite (Satz I, kanonische Gauge): D_pred(e) = g_e.eta + 1/2[eta^T H_e eta - E_perm(delta^T H_e delta)], E_perm exakt kombinatorisch. W2, eta_hat-Gewichte (R10C-Welt), ONP dps 120, Kernel float64, cut 425. Zweite Ordnung reproduziert das gemessene Profil (corr 0.975), Niveau bei cut 20 % zu gross (Taylor-Rest bei Stoerung O(1)); erste Ordnung allein 0.85 / halbes Niveau -> der Leverage-Quadrat-Kernel ist wesentlich. ERSTE ANWENDUNG des Satz-I-Kalkuels auf eine Messung. Kandidat fuer den analytischen Kern des Krein-Papers (Proposition mit Schliessungsguete). | R79 DRITTE ORDNUNG + SCHLIESSUNGSTEST: dritte Ableitung von log det hergeleitet (zyklischer Dreifach-Kernel), gegen Differenzenquotienten verifiziert (5e-14); Permutationsmittel 3. Ordnung exakt (Block-Drittmomente). Profil-corr 0.981, Niveau -0.262. Der scheinbare 20-%-Ueberschuss zerfaellt in (a) den Stichproben-Versatz der 32 Seeds, 1. Ordnung, exakt g.delta_bar = -0.0213 bei cut (~10 % der gemessenen Drift; realisierter Wert der B3-Niveauunsicherheit), und (b) den Taylor-Rest hoeherer Ordnung bei Stoerung O(1): +0.032. BELEG: Vorhersage FUER DIESELBEN 32 PERMUTATIONEN trifft die Messung des skalierten Felds 0.3*eta_hat auf 2e-4 (0.5 %), bei 0.6 auf 5e-3, bei 1.0 bleibt 0.032. DER KALKUEL IST EXAKT; die Reihe konvergiert bei O(1) nicht-monoton (3.O ueberschiesst, hoehere korrigieren). Skripte drift_hesse_probe3.py, drift_closure_check.py. | R107 KORREKTUR (Reviewer H2, von Main bestaetigt): die 3. Ordnung 'mit Seeds' war GEMISCHT (Stichprobenmittel 1./2. Ordnung, exaktes E3 in 3.); mit dem kubischen Stichprobenmittel: Rest bei t=0.3 4.7e-4 (1.2 %), nicht 2.2e-4. Werte 'MIXED_superseded' bleiben als Beleg; Profil-corr 3.O+Seeds fuer alle Welten wird nach Sprint-Neurechnung ersetzt (--sample3). | R108: volles Stichprobenpolynom (Kor. 3.3) aus drift_satz1_apply.py --sample3 via krein_sample3_run.py (Paper-Sprint Z2); fuer III-zeta' und IV unabhaengig vom Reviewer (Zyklus 2) auf 6 Stellen bestimmt, fuer III-lokal von Main.",
+      "source": "R78; drift_hesse_probe.py"
+    },
+    "drift_from_satz1_zprime_W2": {
+      "value": {
+        "corr_o2": 0.9775,
+        "D_cut_measured": -0.2149,
+        "seed_offset_o1": -0.0233,
+        "std_delta": 1.04,
+        "corr_o1": 0.8541,
+        "corr_o3_exact": 0.9829,
+        "D_cut_o2_exact": -0.2586,
+        "D_cut_o3_exact": -0.2721,
+        "corr_o3_seeds_MIXED_superseded": 0.9863,
+        "D_cut_o3_seeds_MIXED_superseded": -0.2473,
+        "corr_o3_full_sample": 0.9865,
+        "D_cut_o3_full_sample": -0.2577,
+        "cubic_coeff_cut": {
+          "exact_mean": -0.013469,
+          "sample_mean_32": -0.023911
+        },
+        "offset_o1_corollary_def": 0.0233
+      },
+      "label": "VERIFIED-NUM",
+      "certification": "1/|zeta'|^2-Welt W2 (Anker-Welt der 14.62), Entwicklung um die BLOCKMITTEL-Saite (Feld nicht blockzentriert), Teleskop L^m_e, Gauge-Terme entfallen exakt; dps 120, cut 425, Seeds 700+s. | R107: 3.O-mit-Seeds-Werte GEMISCHT (H2) -> superseded; Neurechnung mit --sample3 ausstehend. | R108: volles Stichprobenpolynom (Kor. 3.3) aus drift_satz1_apply.py --sample3 via krein_sample3_run.py (Paper-Sprint Z2); fuer III-zeta' und IV unabhaengig vom Reviewer (Zyklus 2) auf 6 Stellen bestimmt, fuer III-lokal von Main.",
+      "source": "R80; drift_satz1_apply.py"
+    },
+    "drift_from_satz1_etahat_W4": {
+      "value": {
+        "corr_o2": 0.9772,
+        "D_cut_measured": -0.2162,
+        "seed_offset_o1": 0.0127,
+        "std_delta": 1.05,
+        "corr_o1": 0.8566,
+        "corr_o3_exact": 0.9861,
+        "D_cut_o2_exact": -0.1869,
+        "D_cut_o3_exact": -0.2203,
+        "corr_o3_seeds_MIXED_superseded": 0.9887,
+        "D_cut_o3_seeds_MIXED_superseded": -0.2447,
+        "corr_o3_full_sample": 0.9889,
+        "D_cut_o3_full_sample": -0.2393,
+        "cubic_coeff_cut": {
+          "exact_mean": -0.033338,
+          "sample_mean_32": -0.027937
+        },
+        "offset_o1_corollary_def": -0.0127
+      },
+      "label": "VERIFIED-NUM",
+      "certification": "eta_hat-Welt W4 (#1531-2030, konsumiert), Entwicklung um die uniforme Saite; Welt aus zeros_cache_2055 neu gebaut (D^L(cut) -0.2162 = Sprint W4). Seed-Versatz mit umgekehrtem Vorzeichen (Zufallsrealisierung). | R107: 3.O-mit-Seeds-Werte GEMISCHT (H2) -> superseded; Neurechnung mit --sample3 ausstehend. | R108: volles Stichprobenpolynom (Kor. 3.3) aus drift_satz1_apply.py --sample3 via krein_sample3_run.py (Paper-Sprint Z2); fuer III-zeta' und IV unabhaengig vom Reviewer (Zyklus 2) auf 6 Stellen bestimmt, fuer III-lokal von Main.",
+      "source": "R80; drift_satz1_apply.py"
+    },
+    "gue_control_spacing_stats_W2": {
+      "value": {
+        "var_s": "0.1831 +- 0.0123",
+        "cov1": "-0.0581 +- 0.0077",
+        "rmt_var_s": 0.1775,
+        "rmt_cov1": -0.053,
+        "unfolding": "semi",
+        "n_worlds": 32,
+        "n_spacings": 549
+      },
+      "label": "VERIFIED-NUM",
+      "certification": "32 GUE-Kontrollwelten (Dumitriu-Edelman beta=2, M=3000, Seeds 3000+sd), Bausteine woertlich aus w4prep_worlds/w4prep_bls; ersetzt die skriptlose R74-Notiz.",
+      "source": "krein_gue_spacing.py (Paper-Sprint R101)"
+    },
+    "cor34_opnorm_bound_ratio": {
+      "value": {
+        "III_local": {
+          "e": [
+            1,
+            10,
+            50,
+            100,
+            200,
+            300,
+            424
+          ],
+          "ratio": [
+            54.2,
+            170.0,
+            45.8,
+            24.4,
+            326.1,
+            74.7,
+            45.2
+          ]
+        },
+        "III_zprime": {
+          "ratio": [
+            68.9,
+            195.0,
+            44.7,
+            24.9,
+            259.0,
+            76.1,
+            44.5
+          ]
+        },
+        "IV_local": {
+          "ratio": [
+            173.1,
+            221.2,
+            95.2,
+            60.5,
+            37.3,
+            133.0,
+            83.8
+          ]
+        },
+        "superseded_blockmax_form_at_cut": [
+          2170.9,
+          2175.9,
+          3194.6
+        ],
+        "profile_all_e": {
+          "III_local": {
+            "min": 18.6,
+            "median": 84.0,
+            "cut": 45.2
+          },
+          "III_zprime": {
+            "min": 18.6,
+            "median": 84.5,
+            "cut": 44.5
+          },
+          "IV_local": {
+            "min": 19.5,
+            "median": 83.1,
+            "cut": 83.8
+          }
+        }
+      },
+      "label": "VERIFIED-NUM",
+      "certification": "Verhaeltnis (Q_tot/2)||Hhat_e|_U||_op / |d_{2,e}| (Review C5, Zyklus 3) am Blockmittel-Basispunkt; d_2 = 1/2 delta^T Hhat delta gegen exaktes Permutationsmittel (forms) auf 1e-14. Ersetzt die Blockmaxima-Form von Kor. 3.4(ii) (Faktor 2171-3195). Main-Rechnung an sieben e; vollstaendiges Profil liefert der Sprint. | R109: Profil ueber alle e (Paper-Sprint --part bound); Main reproduziert III-lokal und IV mit c5_profile_check.py (18.6/84.0/45.2; 19.5/83.1/83.8). Maximum wegen Nulldurchgaengen von d_2 nicht aussagekraeftig (nur Manifest).",
+      "source": "c5_bound_check.py (Main R108); c5_profile_check.py (R109)"
+    }
+  },
+  "serie_paper9_referenz": {
+    "comment": "Serien-Anker (eingefroren); Gate: verify_paper9.py",
+    "margin_low": {
+      "value": 5343.9,
+      "certification": "downward-rounded certified (v0.31)"
+    },
+    "margin_high": {
+      "value": 5416.28,
+      "certification": "downward-rounded certified (v0.31)"
+    },
+    "threshold_prereg": {
+      "value": 32.78,
+      "certification": "5000/d_BL"
+    },
+    "threshold_high": {
+      "value": 35.51,
+      "certification": "5416.28/d_BL"
+    },
+    "d_BL": {
+      "value": 152.529455,
+      "certification": "zweiseitig zertifiziert (lem:dbl; LP Kantorovich-Rubinstein, Ball-Arithmetik, ||r||_1 = 1.8e-14)"
+    },
+    "further": {
+      "value": [
+        0.0840112,
+        146521,
+        0.63
+      ],
+      "certification": "siehe verify_paper9.py REQUIRED"
+    },
+    "doi_paper9": "10.5281/zenodo.21899170 (versionsuebergreifend; Ali bestaetigt R106)"
+  },
+  "preregistered_pending": {
+    "comment": "Fixierte Erwartungen VOR Datenkontakt; Aufloesung erst in der jeweiligen Pipeline-Stufe.",
+    "W4": {
+      "content": "PREREG_W4 v1.0 (sha256 b08b49c2...); GEOEFFNET und KONSUMIERT 2026-09-23 (#1-#2055). Entscheidungen: P1/P3/P4 BESTAETIGT, P2 corr bestaetigt / Rang FALSIFIED-on-W4, P5 innerhalb (A -0.17), P6a trifft (Regel), P6b Saettigung wie vorhergesagt. 'Instrument bestaetigt' (alle vier) NICHT erreicht.",
+      "label": "PREREGISTERED",
+      "status": "ENTSCHIEDEN R76",
+      "source": "PREREG_W4 v1.0; Sprint W4"
+    },
+    "W_inf_predictions": {
+      "content": "Var-Saettigung ~ (1/2)loglog T; Trend-Steigung -1.78 -> -2; nu_gap-Anteil sinkt; GUE-Verhaeltnis faellt langsam",
+      "status": "PREREGISTERED (R19)"
+    },
+    "gen2_refit": {
+      "content": "T', T~' mit gemessenen Intra-Gewichten; Vergleich Gen-1 vs Gen-2; Fake-Gewichte-Pflichtkontrolle",
+      "status": "PREREGISTERED (R28g/h); Designwahl offen"
+    },
+    "prereg_w4": {
+      "value": {
+        "file": "PREREG_W4.md v1.0",
+        "sha256": "b08b49c2d423c4291325eedfeb998cc5f422958551d15b04bb52b89447317e60",
+        "final": "Ali, 2026-09-23"
+      },
+      "label": "PREREGISTERED",
+      "certification": "Versiegelt R75. Design unveraenderlich; W4 (#1531-2030) wird vom W4-Sprint mit Sprint_W4_Startprompt.md genau einmal geoeffnet (Cache-Erweiterung #1526-#2055 als erster Akt nach Waechter W3).",
+      "source": "R74/R75"
+    }
+  },
+  "krein_paper": {
+    "publication": {
+      "value": {
+        "doi": "10.5281/zenodo.23038257",
+        "status": "RESERVIERT (Zenodo-Entwurf, nicht veroeffentlicht)",
+        "reserved": "2026-09-29",
+        "planned_version": "v1.0",
+        "repo_tag": "v2.0.0 (krein-strings/krein/)"
+      },
+      "label": "SPECIFICATION",
+      "certification": "Von Ali im Zenodo-Entwurf reserviert (R114). Nach dem Veroeffentlichen Zehn-Sekunden-Kontrolle: der Kasten 'Cite all versions?' muss dieselbe Nummer zeigen (R57b); sonst v1.1 mit dem versionsuebergreifenden DOI. Reservierte DOI loest erst nach Veroeffentlichung auf -> arXiv erst danach.",
+      "source": "Ali, R114"
+    }
+  }
+}

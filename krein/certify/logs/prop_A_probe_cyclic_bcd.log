@@ -1,0 +1,12 @@
+krein_prop_A_exact · N = 6, B = 3, blocks = 2, probe = cyclic, part = bcd
+  FAIL  (b) L^m_e Taylor coefficients (orders 1-3, e = 1..5) closed vs string route, generic base point, generic direction  max|diff| = 156248198085770211277144653845253624116612120416253304874322376893989763/1356338320221064385521276323342560565783682782926068975893747733060500000
+  FAIL  (b) L^l_e Taylor coefficients (orders 1-3, e = 1..5) closed vs string route, generic base point, generic direction  max|diff| = 64398541207704431895139587947487795021686351120964585740964085183/761701528008114153073262686083367085011700466191910021667552170996
+  PASS  (b) sanity: alpha_0(t=0) = s_1/s_0 and beta_0 = s_0 (generic base point, generic direction)
+  FAIL  (b) L^m_e Taylor coefficients (orders 1-3, e = 1..5) closed vs string route, block-constant base point, block-centred direction  max|diff| = 156693379783648261406333620689193509172388437/2255000247731813794699119437376458747138269152
+  FAIL  (b) L^l_e Taylor coefficients (orders 1-3, e = 1..5) closed vs string route, block-constant base point, block-centred direction  max|diff| = 154967450680687816203710148823271174246680158543125105240305881535643/2406826966672875784188578352712837874459946034711605127156407002496000
+  PASS  (b) sanity: alpha_0(t=0) = s_1/s_0 and beta_0 = s_0 (block-constant base point, block-centred direction)
+  PASS  (c) E_pi[quadratic form of L^m_e]: block moments (1/B, -1/(B(B-1))) vs all 36 permutations  max|diff| = 0
+  PASS  (c) E_pi[cubic form of L^m_e]: block moments (1/B, -1/(B(B-1)), 2/(B(B-1)(B-2))) vs all 36 permutations  max|diff| = 0
+  PASS  (d) permuted mean has no first-order term (block-centred delta)  max|coeff| = 0
+  FAIL  (d) drift D_e(t) exact (36 permutations, string route) vs Proposition A coefficients, orders 1-3  max|diff| = 5976777897333784997421269289725614308984391/46020413219016608055084070150539974431393248
+  => 5 FAIL   [2s]

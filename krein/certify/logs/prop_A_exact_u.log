@@ -1,0 +1,9 @@
+krein_prop_A_exact · N = 6, B = 3, blocks = 2, probe = None, part = u1,u2
+  PASS  (u1) |d_1,e| <= sum_b ||bc(g_e)_b|| sqrt(Q_b) on the drift example, e = 1..5 (mpmath 50 digits)  ratios 19.83 1.09 1.84 5.61 2.35
+  PASS  (u1) |d_2,e| <= (U_e + V_e)/2, b_n = min(sum_b Q_b max_b l, sum_b Q_b max_b (1-l)), drift example, e = 1..5 (exact)  ratios 1485.74 278.66 308.02 229.94 30.60
+  PASS  (u1) refined variant <= Corollary bound and >= |d_2,e| (sprint proposal, exact)  ratios 1317.94 210.16 177.23 126.50 16.01
+  PASS  (u2) N W_N(z) p_N(z) + p_N'(z) = 0 identically (equal weights)
+  PASS  (u2) exactly one root of p_N' in each gap (lambda_j, lambda_{j+1}); p_N'(lambda_j) != 0 (strict interlacing)  counts [1, 1, 1, 1, 1]
+  PASS  (u2) arbitrary positive weights: exactly one zero of W_N in each gap (numerator of degree N-1)  counts [1, 1, 1, 1, 1]
+  PASS  (u2) dP_N/dt = (-1)^N (2t/gamma_max^2) p_N'(t^2/gamma_max^2) / prod lambda_j, P_N(t) = prod(1 - t^2/gamma_j^2)
+  => ALL PASS   [1s]

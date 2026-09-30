@@ -1,0 +1,10 @@
+krein_prop_A_exact · N = 6, B = 3, blocks = 2, probe = None, part = a1
+  PASS  (a) d^3 log det, family Delta_prime, n = 0: 216 triples  max|diff| = 0
+  PASS  (a) d^3 log det, family Delta_prime, n = 1: 216 triples  max|diff| = 0
+  PASS  (a) d^3 log det, family Delta_prime, n = 2: 216 triples  max|diff| = 0
+  PASS  (a) d^3 log det, family Delta_prime, n = 3: 216 triples  max|diff| = 0
+  PASS  (a) d^3 log det, family Delta_prime, n = 4: 216 triples  max|diff| = 0
+  PASS  (a) d^3 log det, family Delta_prime, n = 5: 216 triples  max|diff| = 0
+  PASS  (a) first/second derivatives (Satz I layer) at the same point, all n, both families  max|diff| = 0
+  [(a) done, 241s]
+  => ALL PASS   [241s]

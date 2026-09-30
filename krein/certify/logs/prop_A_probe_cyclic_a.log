@@ -1,0 +1,10 @@
+krein_prop_A_exact · N = 6, B = 3, blocks = 2, probe = cyclic, part = a
+  FAIL  (a) d^3 log det, family Delta, n = 0: 216 triples  max|diff| = 42883060500/299552597371
+  FAIL  (a) d^3 log det, family Delta, n = 1: 216 triples  max|diff| = 87406890714022068/128629319382365257
+  FAIL  (a) d^3 log det, family Delta, n = 2: 216 triples  max|diff| = 109214121459712000/48228941489092001
+  FAIL  (a) d^3 log det, family Delta_prime, n = 0: 216 triples  max|diff| = 13500000000/67967263441
+  FAIL  (a) d^3 log det, family Delta_prime, n = 1: 216 triples  max|diff| = 184157512873780572/243245237474177875
+  FAIL  (a) d^3 log det, family Delta_prime, n = 2: 216 triples  max|diff| = 541312288448053248000/198622559332354086539
+  PASS  (a) first/second derivatives (Satz I layer) at the same point, all n, both families  max|diff| = 0
+  [(a) done, 19s]
+  => 6 FAIL   [19s]

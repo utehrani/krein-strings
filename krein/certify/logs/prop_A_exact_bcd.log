@@ -1,0 +1,12 @@
+krein_prop_A_exact · N = 6, B = 3, blocks = 2, probe = None, part = bcd
+  PASS  (b) L^m_e Taylor coefficients (orders 1-3, e = 1..5) closed vs string route, generic base point, generic direction  max|diff| = 0
+  PASS  (b) L^l_e Taylor coefficients (orders 1-3, e = 1..5) closed vs string route, generic base point, generic direction  max|diff| = 0
+  PASS  (b) sanity: alpha_0(t=0) = s_1/s_0 and beta_0 = s_0 (generic base point, generic direction)
+  PASS  (b) L^m_e Taylor coefficients (orders 1-3, e = 1..5) closed vs string route, block-constant base point, block-centred direction  max|diff| = 0
+  PASS  (b) L^l_e Taylor coefficients (orders 1-3, e = 1..5) closed vs string route, block-constant base point, block-centred direction  max|diff| = 0
+  PASS  (b) sanity: alpha_0(t=0) = s_1/s_0 and beta_0 = s_0 (block-constant base point, block-centred direction)
+  PASS  (c) E_pi[quadratic form of L^m_e]: block moments (1/B, -1/(B(B-1))) vs all 36 permutations  max|diff| = 0
+  PASS  (c) E_pi[cubic form of L^m_e]: block moments (1/B, -1/(B(B-1)), 2/(B(B-1)(B-2))) vs all 36 permutations  max|diff| = 0
+  PASS  (d) permuted mean has no first-order term (block-centred delta)  max|coeff| = 0
+  PASS  (d) drift D_e(t) exact (36 permutations, string route) vs Proposition A coefficients, orders 1-3  max|diff| = 0
+  => ALL PASS   [2s]

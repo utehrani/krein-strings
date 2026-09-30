@@ -1,0 +1,3 @@
+  FAIL  (toda_cf) d/dtau L^m_e = c_1 + c_2e - c_2e+1 (leverages and string route), e = 1..5, generic weights [probe: c_{2e} <-> c_{2e+1}]
+  FAIL  (toda_cf) d/dtau L^m_e = c_1 + c_2e - c_2e+1 (leverages and string route), e = 1..5, block-constant weights [probe: c_{2e} <-> c_{2e+1}]
+  => 2 FAIL   [0s]

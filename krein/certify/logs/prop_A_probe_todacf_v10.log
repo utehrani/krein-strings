@@ -1,0 +1,6 @@
+  FAIL  (toda_cf) d/dtau L^m_e = c_1 + c_2e - c_2e+1 (leverages and string route), e = 1..5, generic weights [probe: c_{2e} <-> c_{2e+1}]
+  FAIL  (toda_cf) d/dtau L^m_e = c_1 + c_2e - c_2e+1 (leverages and string route), e = 1..5, block-constant weights [probe: c_{2e} <-> c_{2e+1}]
+  => 2 FAIL   [0s]
+  FAIL  (toda_cf) Toda equations, beta_0 = s_0: alpha_0' = beta_1; alpha_r' = beta_r+1 - beta_r (1<=r<=N-2); alpha_N-1' = -beta_N-1; beta_r' = beta_r (alpha_r - alpha_r-1) (1<=r<=N-1), generic weights [probe: v0.5 form at r = 0]  left False, interior True, right True, beta True
+  FAIL  (toda_cf) Toda equations, beta_0 = s_0: alpha_0' = beta_1; alpha_r' = beta_r+1 - beta_r (1<=r<=N-2); alpha_N-1' = -beta_N-1; beta_r' = beta_r (alpha_r - alpha_r-1) (1<=r<=N-1), block-constant weights [probe: v0.5 form at r = 0]  left False, interior True, right True, beta True
+  => 2 FAIL   [0s]
