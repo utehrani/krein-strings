@@ -1,0 +1,5 @@
+family D, size 2: first, second and mixed node derivatives exact: True
+family D, size 3: first, second and mixed node derivatives exact: True
+family D', size 2: first, second and mixed node derivatives exact: True
+family D', size 3: first, second and mixed node derivatives exact: True
+ALL EXACT

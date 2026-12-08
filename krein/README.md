@@ -1,6 +1,6 @@
-# krein/ — "What a Krein String Sees in Its Weights" (v1.0)
+# krein/ — "What a Krein String Sees in Its Weights" (v1.1)
 
-Paper: `paper/krein_v1_0.tex` / `.pdf` (DOI 10.5281/zenodo.23038257). Applies the calculus of `satz1/`
+Paper: `paper/krein_v1_1.tex` / `.pdf` (DOI 10.5281/zenodo.23038257). Applies the calculus of `satz1/`
 (concept DOI 10.5281/zenodo.22847188) to the drift of Krein strings built from the Riemann zeros.
 
 | Folder | Content |
@@ -14,7 +14,9 @@ Paper: `paper/krein_v1_0.tex` / `.pdf` (DOI 10.5281/zenodo.23038257). Applies th
 | `data/` | zero cache #1–#2055 (511a7c14…), ζ′ cache #1–#2030 (75d957e8…), cache #1–#1525 for window III |
 | `checks/` | manifest, gate `verify_krein.py`, anchor and notation registers |
 
-Repository releases: v1.0.0 = `satz1/` (research note v1.0); v2.0.0 = adds `krein/` (this paper, v1.0).
+Repository releases: v1.0.0 = `satz1/` (research note v1.0); v2.0.0 = adds `krein/` (this paper, v1.0);
+v2.1.0 = both papers in version 1.1 (prior work corrected; `run_all.sh` names the new paper file;
+no other script, no data file and no number of this folder is changed).
 
 ## Requirements and use
 

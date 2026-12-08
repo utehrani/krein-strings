@@ -57,6 +57,8 @@ report satz1_check7.py $ok "without S fails, with S exact"
 
 summary node_deriv_check.py  "16/16 exakt null"
 summary two_spectra_check.py "17/17 exakt"
+summary node_calculus_check.py        "ALL EXACT"
+summary two_spectra_collapse_check.py "ALL EXACT"
 
 run satz1_w1probe.py     # falsification: exactly one candidate may vanish
 ok=1

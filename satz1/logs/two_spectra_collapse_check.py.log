@@ -1,0 +1,26 @@
+measure nu, z = 5/2, n = 0: (a), (b), (c) exact: True
+measure nu, z = 5/2, n = 1: (a), (b), (c) exact: True
+measure nu, z = 5/2, n = 2: (a), (b), (c) exact: True
+measure nu, z = 5/2, n = 3: (a), (b), (c) exact: True
+measure nu, z = -1/3, n = 0: (a), (b), (c) exact: True
+measure nu, z = -1/3, n = 1: (a), (b), (c) exact: True
+measure nu, z = -1/3, n = 2: (a), (b), (c) exact: True
+measure nu, z = -1/3, n = 3: (a), (b), (c) exact: True
+measure nu, z = 10, n = 0: (a), (b), (c) exact: True
+measure nu, z = 10, n = 1: (a), (b), (c) exact: True
+measure nu, z = 10, n = 2: (a), (b), (c) exact: True
+measure nu, z = 10, n = 3: (a), (b), (c) exact: True
+measure lam d nu, z = 5/2, n = 0: (a), (b), (c) exact: True
+measure lam d nu, z = 5/2, n = 1: (a), (b), (c) exact: True
+measure lam d nu, z = 5/2, n = 2: (a), (b), (c) exact: True
+measure lam d nu, z = 5/2, n = 3: (a), (b), (c) exact: True
+measure lam d nu, z = -1/3, n = 0: (a), (b), (c) exact: True
+measure lam d nu, z = -1/3, n = 1: (a), (b), (c) exact: True
+measure lam d nu, z = -1/3, n = 2: (a), (b), (c) exact: True
+measure lam d nu, z = -1/3, n = 3: (a), (b), (c) exact: True
+measure lam d nu, z = 10, n = 0: (a), (b), (c) exact: True
+measure lam d nu, z = 10, n = 1: (a), (b), (c) exact: True
+measure lam d nu, z = 10, n = 2: (a), (b), (c) exact: True
+measure lam d nu, z = 10, n = 3: (a), (b), (c) exact: True
+(d) s_0 det(z - J^(1)) = sum_j w_j prod_{i != j} (z - lam_i): True
+ALL EXACT

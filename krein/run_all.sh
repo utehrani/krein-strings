@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# run_all.sh -- reproduces every number of krein_v1_0 from the cached ordinates (krein-strings, release v2.0.0).
+# run_all.sh -- reproduces every number of krein_v1_1 from the cached ordinates (krein-strings, release v2.1.0).
 # Order: guard -> seal -> worlds -> drift -> case study -> certificates (with negative probes) -> figures -> gates.
 # Needs the repository root (lib/chain_lab.py, lib/string_lab.py, data/*_1500.json; release v1.0.0).
 # All outputs go to krein/run_output/ (git-ignored). Runtime on one core: about 1.5 h; --full adds about 5 h;
@@ -7,7 +7,7 @@
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); ROOT=$(cd "$HERE/.." && pwd); MODE=${1:-}
 cd "$HERE"
-python3 checks/verify_krein.py prepush paper/krein_v1_0.tex README.md       # FIRST, aborting (paper and README)
+python3 checks/verify_krein.py prepush paper/krein_v1_1.tex README.md       # FIRST, aborting (paper and README)
 sha256sum -c --quiet SHA256SUMS                                               # sealed tree unchanged
 W="$HERE/run_output"; rm -rf "$W"; mkdir -p "$W"
 for d in worlds drift casestudy certify certify/reference checks lib paper; do cp "$HERE"/$d/*.py "$W"/; done
@@ -28,7 +28,7 @@ if [ "$MODE" != "--full-only" ]; then
   done
   for f in toda_cfrac_check.py toda_boundary_check.py z3_exact_checks.py; do python3 "$f"; done             # reference checks
   python3 krein_figures.py
-  python3 verify_krein.py paper "$HERE/paper/krein_v1_0.tex" --require 0.9753 0.9775 0.9772 0.99805 0.92583 0.3653 \
+  python3 verify_krein.py paper "$HERE/paper/krein_v1_1.tex" --require 0.9753 0.9775 0.9772 0.99805 0.92583 0.3653 \
     1.103 14.62 21.1454 -1.83 -0.17 0.9991 -0.7667 1.001 4.39 4.36
   python3 verify_krein.py notation; python3 verify_krein.py selftest
 fi
