@@ -2,8 +2,8 @@
 % What a Krein String Sees in Its Weights: An Application of the
 % Exact Derivative Calculus, with the Riemann Zeros as a Case Study
 % Author:   Ulrich Tehrani
-% Date:     September 2026
-% Version:  1.0
+% Date:     December 2026
+% Version:  1.1 (prior-work correction; v1.0: September 2026)
 % Zenodo:   https://doi.org/10.5281/zenodo.23038257
 % License:  CC BY 4.0
 % ============================================================
@@ -73,8 +73,8 @@
 An Application of the Exact Derivative Calculus, with the Riemann Zeros
 as a Case Study}
 \author{Ulrich Tehrani}
-\date{Research Note \textperiodcentered\ September 2026
-      \textperiodcentered\ v1.0}
+\date{Research Note \textperiodcentered\ December 2026
+      \textperiodcentered\ v1.1}
 
 % ============================================================
 \begin{document}
@@ -236,9 +236,11 @@ coordinates are log-linear combinations of Hankel determinants, and their
 gradient and Hessian in the logarithmic weights are closed combinations
 of Christoffel--Darboux leverages and kernel squares, gauge-invariant up
 to one explicit gauge term. That paper proved and certified the formulas,
-but did not apply them.
+but did not apply them; their ingredients are standard, and the
+first-order part follows from a lemma of Fischer by the chain rule (see
+\emph{Positioning} below).
 
-Before the calculus existed, the author had measured how far the string
+Before that calculus was written down, the author had measured how far the string
 of the actual weights of the zeros drifts from the strings of
 block-permuted weights: the standardized drift was large, exceeding all
 sampled permutations, and, against variance-matched random-matrix control
@@ -279,7 +281,12 @@ arbitrary positive weights, and the case study uses two specific fields,
 the reciprocal squared-derivative weights $1/|\zeta'(\rho_j)|^2$ and a
 local log-spacing field. And it carries a calculus: the string is not
 only constructed but differentiated, and the derivative is what makes
-the drift computable. No claim to a first connection between the zeros
+the drift computable. The ingredients of that calculus are standard:
+first derivatives of the Jacobi data in a single weight are a lemma of
+Fischer \cite[Lemma~5]{Fischer1998}, the derivatives of the logarithmic
+determinants are those cited in the next paragraph, and \cite{SatzI}
+assembles them in the string coordinates; version~1.0 of the present
+paper did not cite Fischer's lemma. No claim to a first connection between the zeros
 and Krein strings is made. For the inverse problem of finite discrete
 strings in its own right, and for the boundary-control approach to it,
 we refer to the review of Mikhaylov and Mikhaylov \cite{MikhaylovMikhaylov}.
@@ -1391,7 +1398,8 @@ coefficient, and the remainder at amplitude $O(1)$---for instance through
 the rank-one updates of the projections $\mathcal{P}_n-\mathcal{P}_{n-1}$ and
 the induced updates of their logarithmic-determinant Hessians---and a
 comparison with the moment sensitivity of orthogonal polynomials
-\cite{Gautschi}. OPEN.
+\cite{Gautschi} and with Fischer's derivative formulas for the
+recurrence coefficients \cite{Fischer1998}. OPEN.
 \end{openproblem}
 
 \begin{openproblem}[Adding atoms to the prime string]
@@ -1530,6 +1538,18 @@ the folder \texttt{krein/} of the repository
 calculus itself are those of \cite{SatzI}.
 
 % ============================================================
+\section*{Version note}
+
+Version~1.1 (December 2026) corrects the account of prior work given in
+version~1.0 (September 2026): it adds the reference \cite{Fischer1998}
+and states, in \S\,1 and in Open Problem~\ref{op:stab}, that the
+ingredients of the calculus of \cite{SatzI} are standard and that its
+first-order part follows from Fischer's lemma by the chain rule. No
+definition, statement, proof, formula, number, figure or script is
+changed, and the numbering of statements and equations is that of
+version~1.0.
+
+% ============================================================
 \section*{Acknowledgments}
 
 The author thanks the readers of earlier versions, whose suggestions
@@ -1569,7 +1589,7 @@ for the bounds of Corollary~\ref{cor:lev}.
 U.~Tehrani,
 ``An Exact Derivative Calculus for Discrete Krein Strings: Hankel
 Quotients, Leverage Telescopes, and Weight Sensitivities'',
-Research Note v1.0, Zenodo, 2026,
+Research Note v1.1, Zenodo, 2026,
 \url{https://doi.org/10.5281/zenodo.22847188};
 code: \url{https://github.com/utehrani/krein-strings}, tag v1.0.0.
 
@@ -1611,6 +1631,12 @@ M.~Suzuki,
 zeta-function'',
 \emph{J.\ London Math.\ Soc.} (2) \textbf{108} (2023), no.~4, 1448--1487,
 \url{https://doi.org/10.1112/jlms.12785}.
+
+\bibitem{Fischer1998}
+H.-J.~Fischer,
+``On generating orthogonal polynomials for discrete measures'',
+\emph{Z.\ Anal.\ Anwend.} \textbf{17} (1998), no.~1, 183--205,
+\url{https://doi.org/10.4171/ZAA/815}.
 
 \bibitem{MikhaylovMikhaylov}
 A.~S.~Mikhaylov and V.~S.~Mikhaylov,
@@ -1836,7 +1862,7 @@ data'',
 \vspace*{\fill}
 \begin{minipage}{\linewidth}
 \rule{\linewidth}{0.4pt}\smallskip\\
-\small\emph{Krein programme, Paper~2, v1.0 \textperiodcentered\ September~2026
+\small\emph{Krein programme, Paper~2, v1.1 \textperiodcentered\ December~2026
 \textperiodcentered\ Pauca sed matura}
 \end{minipage}
 

@@ -2,8 +2,8 @@
 % An Exact Derivative Calculus for Discrete Krein Strings:
 % Hankel Quotients, Leverage Telescopes, and Weight Sensitivities
 % Author:   Ulrich Tehrani
-% Date:     September 2026
-% Version:  1.0
+% Date:     December 2026
+% Version:  1.1 (prior-work correction; v1.0: September 2026)
 % Zenodo:   https://doi.org/10.5281/zenodo.22847188
 % License:  CC BY 4.0
 
@@ -63,8 +63,8 @@
 Krein Strings: Hankel Quotients, Leverage Telescopes,
 and Weight Sensitivities}
 \author{Ulrich Tehrani}
-\date{Research Note \textperiodcentered\ September 2026
-      \textperiodcentered\ v1.0}
+\date{Research Note \textperiodcentered\ December 2026
+      \textperiodcentered\ v1.1}
 
 % ============================================================
 \begin{document}
@@ -97,18 +97,33 @@ $-(\operatorname{diag}\pi - \pi\pi^{\!\top})$; in the total-mass gauge the
 gauge term of the gradient is $\pi - \bar g$, where $\bar g$ is the
 softmax-weighted average of the telescope gradients.
 
+\textbf{What is known.}
+The ingredients are not new. First derivatives of the Jacobi data in a
+single weight and in a single node are a lemma of Fischer (1998), and the
+first-order formulas of this note follow from it by the chain rule. The
+gradient and the Hessian of a logarithmic Hankel determinant in the
+weights are the leverage-score and squared-projection identities of the
+interior-point literature (Lee and Sidford); in optimal experimental
+design the same determinant is the D-criterion and its gradient the
+variance function. What the note adds is the assembly of these
+ingredients in the string coordinates, with the gauge term made explicit,
+and its exact certification. Version~1.0 did not cite these sources.
+
 \textbf{What is numerical.}
 The closed formulas are certified against independent computations in
 exact rational arithmetic, and validated against difference quotients on
 a benchmark measure (\S\,5).
 
-\textbf{What remains open.}
-The first derivatives of the Hankel determinants in the nodes are given in
-closed form; whether they telescope as the weight derivatives do, and
-whether a comparable second-order formula follows, is open (\S\,7). The
-normalized weights are a classical explicit function of the two spectra;
-whether the resulting derivative in the second spectrum collapses
-structurally is open (\S\,7).
+\textbf{What was left open in version~1.0.}
+Two questions were stated as open problems: whether the first node
+derivatives of the Hankel determinants telescope as the weight derivatives
+do and whether a comparable second-order formula follows, and whether the
+derivative in the second spectrum collapses structurally. Both have short
+affirmative answers, given with proof in notes added to \S\,7: the node
+derivatives are derivatives of the leverage profile and of the squared
+kernel in the node variables, and the sum over the first spectrum
+collapses to a two-term Christoffel--Darboux expression in the
+orthonormal polynomials and their functions of the second kind.
 
 \textbf{Structure.}
 The formal core in \S\S\,2--5 is independent of the wider programme and
@@ -209,8 +224,8 @@ inside the theory of generalized indefinite strings and canonical systems
 \cite{Eckhardt2022} writes the coefficients of the relevant continued
 fractions explicitly as quotients of Hankel determinants.
 
-What is not classical is the \emph{derivative} of this correspondence in
-the weights. The inverse spectral map is known to be well behaved:
+The subject of this note is the \emph{derivative} of this correspondence
+in the weights. The inverse spectral map is known to be well behaved:
 P\"oschel and Trubowitz treat spectral data as coordinates on spaces of
 potentials \cite{PoeschelTrubowitz}, Hryniv establishes analyticity and
 uniform stability of the reconstruction \cite{Hryniv}, the
@@ -227,8 +242,30 @@ integrable-systems setting \cite{BSS2000}. Each of these is a genuine
 precursor of a different kind: a single-mass modification, a conditioning
 analysis in moment variables, and a special deformation.
 
-The present paper takes the finite, explicitly solvable case and computes
-the closed first- and second-order derivative tables in the atomic
+Two further sources bear directly on the formulas of \S\,4, and
+version~1.0 of this note did not cite them. The first is a lemma of
+Fischer \cite[Lemma~5]{Fischer1998}: for a measure
+$\sigma + \lambda\,\delta_\tau$ it gives, in closed form, the first
+derivatives of the recurrence coefficients with respect to the weight
+$\lambda$ and to the position $\tau$ of the mass point. With $\tau$ a
+node of $\nu$ these are first derivatives of the Jacobi data in an atomic
+weight, and since the string coordinates are explicit functions of the
+Jacobi data, the first-order part of the calculus of \S\,4 follows from
+Fischer's lemma by the chain rule (see the paragraph after
+Theorem~\ref{thm:A}). The second is the derivative structure of
+logarithmic Gram determinants. For a matrix $A$ and positive weights $w$,
+the gradient of $\log\det(A^{\!\top}\operatorname{diag}(w)A)$ in the
+logarithmic weights is the vector of leverage scores, and its Hessian is
+the diagonal matrix of leverage scores minus the entrywise square of the
+orthogonal projection; both are standard in the interior-point literature
+\cite{LeeSidford,FLPS}. In optimal experimental design the same
+determinant is the D-criterion of the information matrix, and its
+derivative in a weight is the variance function \cite{HFR}.
+Lemma~\ref{lem:lev} below is this structure for the two Hankel families.
+
+The present paper takes the finite, explicitly solvable case and writes
+out the closed first- and second-order derivative tables of the string
+coordinates in the atomic
 weights, the variables that are natural for a measurement problem, with
 the nodes held fixed.
 
@@ -275,22 +312,30 @@ corresponding formulas (Corollary~\ref{cor:len}). All statements are exact
 identities on the open positive weight orthant, for fixed nodes.
 
 \S\,5 gives the certification protocol, \S\,6 declares one input class of
-independent interest, and \S\,7 states two open problems.
+independent interest, and \S\,7 states the two open problems of
+version~1.0 together with their answers.
 
 The contribution is deliberately narrowly stated. It is not a new
 correspondence between measures and strings, not a new Hankel
 reconstruction, and not the first sensitivity analysis of any of these
 objects. It is an exact first- \emph{and} second-order calculus in
 independent atomic spectral-weight coordinates for a classically explicit
-discrete inverse spectral map. In particular, no claim of a first
-derivative formula is made: Eckhardt already differentiates Hankel
+discrete inverse spectral map, written in the string coordinates. In
+particular, no claim of a first derivative formula is made: the first
+derivatives of the Jacobi data in a single weight are Fischer's
+\cite{Fischer1998}, and Eckhardt differentiates Hankel
 determinants along a distinguished one-parameter deformation of the measure
-\cite{Eckhardt2022}. Nor is any novelty claimed for leverage or softmax
-structure as such; the connection between Christoffel functions and
+\cite{Eckhardt2022}. Nor is any novelty claimed for the leverage,
+squared-kernel or softmax structure as such; the derivatives of
+logarithmic Gram determinants are standard \cite{LeeSidford,FLPS}, the
+connection between Christoffel functions and
 statistical leverage is established \cite{BPSS}, and softmax derivatives
-arise generically from exponentially normalized weights. What is new is
-that these standard structures \emph{telescope exactly} in the string
-coordinates once the Hankel quotients are substituted.
+arise generically from exponentially normalized weights. What the note
+contributes is the assembly: once the Hankel quotients are substituted,
+these standard structures \emph{telescope exactly} in the string
+coordinates, the whole gauge dependence collects in one explicit term, and
+every identity is certified in exact arithmetic. No priority is claimed
+for any single formula.
 
 Three neighbouring lines of work should be distinguished explicitly.
 Makarov and Poltoratski \cite{MakarovPoltoratski}, and Poltoratski and
@@ -321,10 +366,11 @@ comparison is algebraic and against difference quotients where it is
 analytic (\S\,5). The numerics confirm the theorems; they do not carry
 them.
 
-This paper \emph{leaves open} the telescoping and second-order node
-calculus, and whether the explicit first derivative with respect to the
-second spectrum admits a comparably closed Christoffel--Darboux or leverage
-form (\S\,7).
+Version~1.0 of this paper \emph{left open} the telescoping and
+second-order node calculus, and whether the explicit first derivative with
+respect to the second spectrum admits a comparably closed
+Christoffel--Darboux or leverage form. Both questions are answered in the
+notes added to \S\,7.
 
 % ============================================================
 \section{Setting: discrete Stieltjes measures, the string, and the gauge}
@@ -693,6 +739,27 @@ At $n=0$ these are the normalized weight vectors of the two measures,
 \levo{0}{j} \;=\; \frac{w_j\lambda_j}{s_1} .
 \end{equation}
 
+The identities of the next lemma are standard; the proof is included to
+keep the note self-contained. Let $A$ be the $N\times(n+1)$ matrix with
+rows $v^{(n)\top}_j$ and $W = \operatorname{diag}(w)$, so that
+$H_n = A^{\!\top}WA$. Then the $\levz{n}{j}$ are the leverage scores of
+$W^{1/2}A$, and
+$P_{jk} = \sqrt{w_jw_k}\,K^{(0)}_n(\lambda_j,\lambda_k)$ is the orthogonal
+projection onto its column space. In this language the first identity in
+\eqref{eq:lev1} is \cite[Lemma~48]{LeeSidford}, the sum rule is the trace
+of $P$, and \eqref{eq:lev2} says that the derivative
+of the leverage scores in the logarithmic weights is $\Sigma - P^{(2)}$,
+the diagonal matrix of leverage scores minus the entrywise square of $P$
+\cite[\S\,2 and Lemma~49]{LeeSidford}; in the weights themselves the
+Hessian of $\log\det(A^{\!\top}WA)$ is $-W^{-1}P^{(2)}W^{-1}$
+\cite[Lemma~3]{FLPS}. In optimal experimental design, with $\nu$
+normalized to total mass one, $H_n$ is the information matrix of
+polynomial regression of degree $n$ under the design $\nu$,
+$\log\det H_n$ is the D-criterion, and $K^{(0)}_n(\lambda_j,\lambda_j)$
+is the variance function, which up to an additive constant is the
+directional derivative of the D-criterion towards the one-point design
+at $\lambda_j$ \cite[\S\,1]{HFR}.
+
 \begin{lemma}[Leverage identities]
 \label{lem:lev}
 For $0 \le n \le N-1$ and all $j,k$,
@@ -853,6 +920,40 @@ are defined on all
 of $\Rplus$ because $\Hank{n}$ and $\Hankp{n}$ are nonvanishing there by
 Lemma~\ref{lem:pos}.
 \end{proof}
+
+\emph{Relation to Fischer's lemma.} For a measure
+$\sigma + \lambda\,\delta_\tau$ with monic orthogonal polynomials $p_r$,
+recurrence coefficients $\alpha_r$, $\beta_r$ and
+$\gamma_r^{-2} = \int p_r^2$, Fischer
+\cite[Lemma~5, (25)--(26)]{Fischer1998} proves
+\[
+\frac{\partial\alpha_r}{\partial\lambda}
+ = \gamma_r^2\,p_r(\tau)\,p_{r+1}(\tau)
+   - \gamma_{r-1}^2\,p_{r-1}(\tau)\,p_r(\tau),
+\qquad
+\frac{\partial\beta_r}{\partial\lambda}
+ = \beta_r\big[\gamma_r^2\,p_r(\tau)^2
+   - \gamma_{r-1}^2\,p_{r-1}(\tau)^2\big].
+\]
+With $\tau = \lambda_j$ and $\lambda = w_j$ these are the first
+derivatives of the Jacobi data of $\nu$ in the atomic weight $w_j$.
+Since $\gamma_r^2\,p_r(\lambda_j)^2
+ = K^{(0)}_r(\lambda_j,\lambda_j) - K^{(0)}_{r-1}(\lambda_j,\lambda_j)$
+and $\beta_r = \Hank{r}\Hank{r-2}/\Hank{r-1}^{2}$, the second formula is
+the first identity of \eqref{eq:lev1} in differenced form,
+\[
+\partial_{\eta_j}\log\beta_r
+ = \levz{r}{j} - 2\,\levz{r-1}{j} + \levz{r-2}{j},
+\qquad \levz{-1}{j} := 0 .
+\]
+The string coordinates are explicit functions of the Jacobi data by
+\eqref{eq:D1}--\eqref{eq:D3} and the gauge condition. Hence the
+first-order statements of this section, Theorem~\ref{thm:A} and the
+gradient in Corollary~\ref{cor:len}, are consequences of Fischer's lemma
+and the chain rule. The form given here differs in the coordinates and
+not in content: it is written directly in the string coordinates,
+through the two Hankel families, without passing through the Jacobi
+data.
 
 \subsection{Hessian}
 
@@ -1068,7 +1169,8 @@ Theorem~\ref{thm:A} & chain rule on \eqref{eq:anchor}; exact certification & PRO
 Theorem~\ref{thm:B} & chain rule on \eqref{eq:anchor}; exact certification & PROVED \\
 Corollary~\ref{cor:len} & chain rule; exact certification & PROVED \\
 Determinant-level first node derivatives \eqref{eq:nodederiv} & Jacobi formula on $H_n$, $H^{(1)}_n$; exact & PROVED \\
-Telescoping / second-order node calculus (\S\,7) & --- & OPEN \\
+Node calculus, first and second order (note to Open Problem~\ref{op:nodes}) & Jacobi formula twice; exact & PROVED \\
+Two-spectrum collapse (note to Open Problem~\ref{op:two}) & orthogonality, Christoffel--Darboux; exact & PROVED \\
 \bottomrule
 \end{tabular}}
 \end{center}
@@ -1128,6 +1230,74 @@ Christoffel--Darboux-type telescope as they do in the weights, and whether a
 second-order formula of comparable closedness follows.
 \end{openproblem}
 
+\emph{Note added in v1.1 (answer).} Both questions have an affirmative
+answer. Let
+$K^{(0)}_n(x,y) = v^{(n)}(x)^{\!\top}H_n^{-1}v^{(n)}(y)$ with
+$v^{(n)}(x) = (1,x,\dots,x^{n})^{\!\top}$, and let
+$k_n(x) = K^{(0)}_n(x,x)$ be the leverage profile, so that
+$\levz{n}{j} = w_j\,k_n(\lambda_j)$. In the formulas below the derivatives
+in $x$ and $y$ act on the arguments of the kernel with $H_n$ held fixed,
+and the nodes are inserted afterwards. The first line of
+\eqref{eq:nodederiv} reads
+$\partial_{\lambda_j}\log\Hank{n} = w_j\,k_n'(\lambda_j)$, and
+differentiating once more gives
+\begin{align*}
+\partial_{\lambda_k}\partial_{\lambda_j}\log\Hank{n}
+ &= \delta_{jk}\,w_j\,k_n''(\lambda_j)
+   - w_jw_k\,\partial_x\partial_y\big[K^{(0)}_n(x,y)^{2}\big]_{(x,y)=(\lambda_j,\lambda_k)},\\
+\partial_{\eta_k}\partial_{\lambda_j}\log\Hank{n}
+ &= \delta_{jk}\,w_j\,k_n'(\lambda_j)
+   - w_jw_k\,\partial_x\big[K^{(0)}_n(x,y)^{2}\big]_{(x,y)=(\lambda_j,\lambda_k)} .
+\end{align*}
+For the proof, a variation $\delta H_n$ of the moment matrix changes the
+kernel on the diagonal by
+\[
+\delta K^{(0)}_n(x,x)
+ = -\,v^{(n)}(x)^{\!\top}H_n^{-1}\,\delta H_n\,H_n^{-1}v^{(n)}(x) .
+\]
+Moving the node $\lambda_k$ gives
+\[
+\delta H_n = w_k\,\partial_y\big[v^{(n)}(y)\,v^{(n)}(y)^{\!\top}\big]_{y=\lambda_k},
+\qquad
+\delta K^{(0)}_n(x,x) = -\,w_k\,\partial_y\big[K^{(0)}_n(x,y)^{2}\big]_{y=\lambda_k},
+\]
+and moving $\eta_k$ gives
+$\delta H_n = w_k\,v^{(n)}_kv^{(n)\top}_k$ and
+$\delta K^{(0)}_n(x,x) = -\,w_k\,K^{(0)}_n(x,\lambda_k)^{2}$. The terms
+with $\delta_{jk}$ come from the explicit dependence of
+$w_j\,k_n'(\lambda_j)$ on $\lambda_j$ and on $w_j$.
+For the shifted family the atoms $w_j\lambda_j$ of $\lambda\,d\nu$ move
+with the nodes. With $\kappa_n(x) = x\,K^{(1)}_n(x,x)$ the same computation
+gives the second line of \eqref{eq:nodederiv} as
+$\partial_{\lambda_j}\log\Hankp{n} = w_j\,\kappa_n'(\lambda_j)$, and
+\begin{align*}
+\partial_{\lambda_k}\partial_{\lambda_j}\log\Hankp{n}
+ &= \delta_{jk}\,w_j\,\kappa_n''(\lambda_j)
+   - w_jw_k\,\partial_x\partial_y\big[xy\,K^{(1)}_n(x,y)^{2}\big]_{(x,y)=(\lambda_j,\lambda_k)},\\
+\partial_{\eta_k}\partial_{\lambda_j}\log\Hankp{n}
+ &= \delta_{jk}\,w_j\,\kappa_n'(\lambda_j)
+   - w_jw_k\,\partial_x\big[xy\,K^{(1)}_n(x,y)^{2}\big]_{(x,y)=(\lambda_j,\lambda_k)} .
+\end{align*}
+Since $\Lmass{r}$ and $\Llen{r}$ are linear combinations of these
+logarithms by \eqref{eq:Lm}--\eqref{eq:Ll}, their node gradients are the
+same four- and five-term combinations as in \S\,4, with the leverage
+$w_j\,k_n(\lambda_j)$ replaced by $w_j\,k_n'(\lambda_j)$ in the first family
+and by $w_j\,\kappa_n'(\lambda_j)$ in the second, and their node Hessians
+and mixed Hessians are the corresponding combinations of the second-order
+expressions displayed above. In this sense the telescope survives the
+passage to the nodes, and the second-order formula is as closed as in the
+weights. The anchors are treated as in \S\,4: the term
+$\log\Hank{0} - \log\Hankp{0}$ of the lengths is the case $n = 0$, in the
+canonical gauge $\log m_0 = -\log s_0$ does not depend on the nodes, and
+in the total-mass gauge $\log m_0$ is $\log s_0$ minus the logarithm of a
+sum of exponentials of the telescopes. The identities above are
+certified in exact rational arithmetic by the script
+\texttt{node\_calculus\_check.py} that accompanies this version. No
+novelty is claimed: the computation is Jacobi's formula applied twice,
+and at first order the node derivatives of the Jacobi data are Fischer's
+\cite[Lemma~5, (27)--(28)]{Fischer1998}, from which first node derivatives
+of the string coordinates also follow by the chain rule.
+
 \begin{openproblem}[Two-spectrum form of the calculus]
 \label{op:two}
 Let $\lambda_1 < \cdots < \lambda_N$ be the spectrum of $J$ and let
@@ -1162,6 +1332,48 @@ closedness for derivatives with respect to the second spectrum; what
 remains open is whether this Cauchy-weighted leverage sum collapses
 structurally.
 \end{openproblem}
+
+\emph{Note added in v1.1 (answer).} The sum collapses. Let $p_i$,
+$0\le i\le N-1$, be the orthonormal polynomials of $\nu$, so that
+$K^{(0)}_n(x,y) = \sum_{i\le n}p_i(x)p_i(y)$, and let
+\[
+q_i(z) = \sum_{j=1}^{N}\frac{w_j\,p_i(\lambda_j)}{z-\lambda_j}
+\]
+be the associated functions of the second kind. Then for $0\le n\le N-2$
+and every $z$ outside the nodes,
+\[
+\sum_{j=1}^{N}\frac{\levz{n}{j}}{z-\lambda_j}
+ = \sum_{i=0}^{n}p_i(z)\,q_i(z)
+ = \sqrt{\beta_{n+1}}\,\big[p_{n+1}'(z)\,q_n(z) - p_n'(z)\,q_{n+1}(z)\big].
+\]
+For the proof, $(p_i(x)-p_i(z))/(x-z)$ is a polynomial of degree $i-1$ in
+$x$ and therefore orthogonal to $p_i$ in $L^2(\nu)$, which gives
+$\sum_j w_j\,p_i(\lambda_j)^2/(z-\lambda_j) = p_i(z)\,q_i(z)$; summing over
+$i\le n$ gives the first equality. The $q_i$ satisfy the three-term
+recurrence of the $p_i$ for $i\ge 1$, and
+$(z-\alpha_0)\,q_0(z) = \sqrt{\beta_1}\,q_1(z) + \sqrt{s_0}$. The
+Christoffel--Darboux computation for the pair $(p_i,q_i)$ therefore gives
+\[
+(x-y)\sum_{i=0}^{n}p_i(x)\,q_i(y)
+ = \sqrt{\beta_{n+1}}\,\big[p_{n+1}(x)\,q_n(y) - p_n(x)\,q_{n+1}(y)\big] - 1 ,
+\]
+and differentiating in $x$ at $x = y = z$ gives the second equality.
+With $z = \mu_k$ the left-hand side is
+$\partial\log\Hank{n}/\partial\mu_k$ at fixed $\lambda$ and $s_0$, so the
+sum over the first spectrum is replaced by a two-term expression. The
+same identity for the measure $\lambda\,d\nu$, with its own orthonormal
+polynomials and functions of the second kind, gives
+$\partial\log\Hankp{n}/\partial\mu_k$, and by
+\eqref{eq:Lm}--\eqref{eq:Ll} the derivatives of the telescopes are four-
+and five-term combinations of such expressions. For $n = N-1$ all
+leverages equal $1$ and the sum is $\sum_j (z-\lambda_j)^{-1}$. In the
+canonical gauge the gauge term contributes nothing, because
+$\sum_j \pi_j/(\mu_k-\lambda_j) = 0$: the $\mu_k$ are the zeros of the Weyl
+function \eqref{eq:weyl}. The identities are certified in exact
+arithmetic by the script \texttt{two\_spectra\_collapse\_check.py} that
+accompanies this version. No novelty is claimed: orthogonality and the
+Christoffel--Darboux identity for functions of the second kind are
+classical.
 
 % ============================================================
 \section{Non-Circularity}
@@ -1237,6 +1449,21 @@ benchmark script, and both cached lists are available in the repository
 given in the notation section.
 
 % ============================================================
+\section*{Version note}
+
+Version~1.1 (December 2026) corrects the account of prior work given in
+version~1.0 (September 2026). It adds the references
+\cite{Fischer1998,LeeSidford,FLPS,HFR}, states that the first-order
+formulas follow from Fischer's lemma by the chain rule and that
+Lemma~\ref{lem:lev} is standard, and restates the contribution
+accordingly (abstract, \S\,1, \S\,4). It also answers the two open
+problems of version~1.0 in notes added to \S\,7; the answers are short
+computations with classical tools, certified exactly by two new scripts,
+and no novelty is claimed for them. No definition, statement, proof,
+formula or number of version~1.0 is changed, and the numbering of
+statements and equations is that of version~1.0.
+
+% ============================================================
 \section*{Acknowledgments}
 
 The author thanks the readers who provided feedback on earlier versions of
@@ -1258,8 +1485,7 @@ Zenodo:\ \url{https://zenodo.org/search?q=metadata.creators.person_or_org.name\%
 \noindent\hangindent=\dimen0 \hangafter=1
 GitHub:\ \url{https://github.com/utehrani/krein-strings}\par}
 
-Topics of particular interest include: whether the telescoping structure of
-\S\,4 survives the passage to node derivatives; whether the four-term
+Topics of particular interest include: whether the four-term
 leverage combination in \eqref{eq:gradLm} can be collapsed by a Christoffel
 transform identity; and whether the leverage form of the gradient has a
 counterpart for the continuous string.
@@ -1376,6 +1602,32 @@ R.~Beals, D.~H.~Sattinger and J.~Szmigielski,
 \emph{Adv.\ Math.} \textbf{154} (2000), no.~2, 229--257,
 \url{https://doi.org/10.1006/aima.1999.1883}.
 
+\bibitem{Fischer1998}
+H.-J.~Fischer,
+``On generating orthogonal polynomials for discrete measures'',
+\emph{Z.\ Anal.\ Anwend.} \textbf{17} (1998), no.~1, 183--205,
+\url{https://doi.org/10.4171/ZAA/815}.
+
+\bibitem{LeeSidford}
+Y.~T.~Lee and A.~Sidford,
+``Solving linear programs with $\tilde O(\sqrt{\mathrm{rank}})$ linear
+system solves'',
+arXiv:1910.08033 (2019); lemma numbers as in version~2.
+
+\bibitem{FLPS}
+M.~Fazel, Y.~T.~Lee, S.~Padmanabhan and A.~Sidford,
+``Computing Lewis weights to high precision'',
+\emph{Proc.\ ACM--SIAM Symp.\ Discrete Algorithms (SODA)} 2022;
+arXiv:2110.15563.
+
+\bibitem{HFR}
+R.~Harman, L.~Filov\'a and P.~Richt\'arik,
+``A randomized exchange algorithm for computing optimal approximate
+designs of experiments'',
+\emph{J.\ Amer.\ Statist.\ Assoc.} \textbf{115} (2020), no.~529, 348--361,
+\url{https://doi.org/10.1080/01621459.2018.1546588};
+section numbers as in arXiv:1801.05661.
+
 \bibitem{BPSS}
 B.~Beckermann, M.~Putinar, E.~B.~Saff and N.~Stylianopoulos,
 ``Perturbations of Christoffel--Darboux kernels: detection of outliers'',
@@ -1418,7 +1670,7 @@ H.~Hochstadt,
 \vspace*{\fill}
 \begin{minipage}{\linewidth}
 \rule{\linewidth}{0.4pt}\smallskip\\
-\small\emph{v1.0 \textperiodcentered\ September~2026
+\small\emph{v1.1 \textperiodcentered\ December~2026
 \textperiodcentered\ Pauca sed matura}
 \end{minipage}
 

@@ -89,6 +89,13 @@ repository.
 - **v1.0.0** — `satz1/` (research note v1.0), with `lib/` and `data/`.
 - **v2.0.0** — adds `krein/` (research note v1.0); `satz1/`, `lib/`,
   `data/` and the top-level `run_all.sh` are unchanged.
+- **v2.1.0** — both research notes in version 1.1: the account of prior
+  work is corrected, and the two open problems of `satz1/` are answered.
+  `satz1/` gains `node_calculus_check.py` and
+  `two_spectra_collapse_check.py`, and the top-level `run_all.sh` runs
+  them; `krein/run_all.sh` names the new paper file. No other script,
+  no data file and no number is changed. Version 1.0 of both papers
+  remains available at the tags above and on Zenodo.
 
 ## Scope
 
